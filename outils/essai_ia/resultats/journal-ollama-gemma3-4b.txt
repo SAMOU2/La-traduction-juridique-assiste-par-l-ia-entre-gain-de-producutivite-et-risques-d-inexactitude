@@ -19,10 +19,10 @@
     dimensions          2560       
 
   Parameters
+    stop           "<end_of_turn>"    
     temperature    1                  
     top_k          64                 
     top_p          0.95               
-    stop           "<end_of_turn>"    
 
   License
     Gemma Terms of Use                  
@@ -31,7 +31,7 @@
 
 NAME         ID              SIZE      MODIFIED               
 gemma3:4b    68ceab7e468a    3.4 GB    Less than a second ago    
-=== ollama-gemma3-4b : 2026-12-01T20:24:37Z, 4 processeurs, 15 Go de mémoire
+=== ollama-gemma3-4b : 2026-12-01T21:11:11Z, 4 processeurs, 15 Go de mémoire
 IA « gemma3-4b » :
   gemma3-4b, du français vers l'arabe, variante « seule » : 60 réponses sur 60
   gemma3-4b, de l'arabe vers le français, variante « seule » : 60 réponses sur 60

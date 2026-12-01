@@ -2,9 +2,13 @@
 
 Ce fichier est écrit par `outils/essai_ia/essai.py` : ne le modifiez pas à la main.
 
-Pour chaque phrase : le texte, sa traduction officielle, puis la traduction de chaque IA. Les mesures
-comptent des lettres communes ; elles ne disent pas si le sens est juste. C'est à une personne de le
-dire : pour chaque IA, notez les phrases dont le sens est faux, et celles qu'il faudrait récrire.
+Pour chaque phrase : le texte, sa traduction officielle, puis la traduction de chaque IA.
+Les mesures comptent des lettres communes ; elles ne disent pas si le sens est juste. C'est à
+une personne de le dire. Pour chaque IA, notez les phrases dont le sens est faux, celles où
+un mot manque ou est ajouté, et celles qu'il faudrait récrire.
+
+Dix phrases vont du français vers l'arabe, dix de l'arabe vers le français. Les IA du service
+d'essai de NVIDIA n'y sont pas : leurs réponses ne sont pas gardées.
 
 ## Phrase 2, du français vers l'arabe
 
@@ -15,8 +19,8 @@ Constitution (Journal officiel n° 82 du 30 décembre 2020), art. 70, alinéa 2.
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | يجيز القانون حظر أو تقييد ممارسته في مجالات الدفاع الوطني والأمن، أو لجميع الخدمات والأنشطة العامة الضرورية للدولة. |
-| Gemma 3 4B + glossaire | يجيز القانون المنع أو تقييده في مجالات دفاع وطني و الأمن، أو لجميع الخدمات والأنشطة العامة ذات المصلحة الحيوية للأمة. |
+| Gemma 3 4B | يجيز القانون حظره أو تقييده في مجالات الدفاع الوطني والأمن، أو لجميع الخدمات والأنشطة العامة الضرورية للدولة. |
+| Gemma 3 4B + glossaire | يمكن للقانون أن يحظرها أو يحد من ممارستها في مجالات دفاع وطني وأمن، أو لجميع الخدمات والأنشطة العامة التي تخدم مصلحة أمة حيوية. |
 | L'application aujourd'hui (glossaire seul, sans IA) | القانون peut en interdire ou en limiter l'exercice dans les domaines de دفاع وطني et de sécurité، ou pour tous خدمات ou activités publics d'مصلحة vital pour الأمة. |
 | NLLB-200 (1,3 Md) | ويمكن للقانون أن يحظر أو يحد من ممارستها في مجالات الدفاع الوطني والأمن، أو في جميع الخدمات أو الأنشطة العامة ذات الأهمية الحيوية للدولة. |
 | NLLB-200 (600 M) | القانون قد يحظر أو يحد من ممارستها في مجالات الدفاع الوطني والأمن أو في جميع الخدمات أو الأنشطة العامة ذات الصلة الحيوية للأمة. |
@@ -34,8 +38,8 @@ Constitution (Journal officiel n° 82 du 30 décembre 2020), art. 179, alinéa 1
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | تمثل المحكمة العليا الهيئة القائمة على تقييم أعمال المجالس القضائية والمحاكم. |
-| Gemma 3 4B + glossaire | La Cour suprême représente l'organe chargé d'évaluer le travail des cours et des tribunaux. |
+| Gemma 3 4B | La Cour supérieure représente l'organe d'évaluation des activités des conseils de juridiction et des tribunaux. |
+| Gemma 3 4B + glossaire | La Cour suprême représente l'organe chargé d'évaluer les travaux des cours et des tribunaux. |
 | L'application aujourd'hui (glossaire seul, sans IA) | تمثل la Cour suprême l’organe المقومة لأعمال les cours و les tribunaux. |
 | NLLB-200 (1,3 Md) | La Cour suprême est l'organe directeur des cours et des tribunaux. |
 | NLLB-200 (600 M) | La Cour suprême représente l'organe constitutif des tribunaux et des tribunaux. |
@@ -53,8 +57,8 @@ Constitution (Journal officiel n° 82 du 30 décembre 2020), art. 198, alinéa 4
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | عندما تُصدر المحكمة الدستورية العليا أن أحكامًا تشريعية أو إدارية غير دستورية من حيث الأصل وفقًا لأمر 195 أعلاه، فإنها تفقد كل آثارها اعتبارًا من التاريخ المحدد في قرار المحكمة. |
-| Gemma 3 4B + glossaire | عندما تُصدر المحكمة الدستورية قرارًا بأن مادة تشريعية أو تنظيمية غير دستورية على أساس المادة 195 أعلاه، فإنها تفقد كل آثارها اعتبارًا من اليوم المحدد في قرار المحكمة. |
+| Gemma 3 4B | عندما تُصدر المحكمة الدستورية العليا حكمًا بأن نصًا تشريعيًا أو تنظيميًا ينتهك الدستور على أساس ما ورد في المادة 195 أعلاه، فإن هذا النص يفقد كل سَلاحٍ له، اعتبارًا من التاريخ المحدد في قرار المحكمة. |
+| Gemma 3 4B + glossaire | عندما تُصدر المحكمة الدستورية قرارًا بأن مادة تشريعية أو تنظيمية مخالفة للدستور على أساس المادة 195 أعلاه، فإنها تفقد كل آثارها اعتبارًا من التاريخ المحدد في قرار المحكمة. |
 | L'application aujourd'hui (glossaire seul, sans IA) | Lorsque المحكمة الدستورية قاضٍ qu’حكم législative ou réglementaire est inconstitutionnelle sur le fondement de المادة 195 ci-dessus، celle-ci perd tout effet، à compter du jour fixé par قرار المجلس القضائي. |
 | NLLB-200 (1,3 Md) | إذا قررت المحكمة الدستورية أن أحكام قانونية أو قانونية غير دستورية على أساس المادة 195 أعلاه، فإنها تفقد كل تأثير منها، بدءاً من اليوم المحدد في قرار المحكمة. |
 | NLLB-200 (600 M) | عندما تقر المحكمة الدستورية أن أحكام تشريعية أو تشريعية غير دستورية على أساس المادة 195 أعلاه، فإنها تفقد أي تأثير، اعتبارًا من اليوم الذي تحدده قرار المحكمة. |
@@ -72,8 +76,8 @@ Loi organique n° 22-10 relative à l'organisation judiciaire (Journal officiel 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | يشمل النظام القضائي العادي المحكمة العليا والمجالس القضائية والمحاكم. |
-| Gemma 3 4B + glossaire | نظام قضائي عادي يشمل المحكمة العليا والمجالس القضائية والمحاكم. |
+| Gemma 3 4B | Le système judiciaire ordinaire comprend la Cour Suprême, les Conseils de Judicare et les tribunaux. |
+| Gemma 3 4B + glossaire | Le système judiciaire ordinaire comprend la Cour suprême, les cours et les tribunaux. |
 | L'application aujourd'hui (glossaire seul, sans IA) | يشمل l’ordre judiciaire la Cour suprême و les cours و les tribunaux. |
 | NLLB-200 (1,3 Md) | Le système judiciaire ordinaire comprend la Cour suprême, les tribunaux et les tribunaux. |
 | NLLB-200 (600 M) | Le système judiciaire ordinaire comprend la Cour suprême, les tribunaux et les tribunaux. |
@@ -91,8 +95,8 @@ Loi organique n° 22-10 relative à l'organisation judiciaire (Journal officiel 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | يُمارِسُ النُّجبُ منَ المُحامينَ العامِّينِ، على مستوى المحكمةِ والمحاكمِ ذاتَ الصلةِ، المهامَ المُوَكَّلةَ إليهمْ بموجِبِ قانونِ الإجراءاتِ الجنائيةِ وقانونِ الإجراءاتِ المدنيةِ والإداريةِ والنُّصوصِ الخاصَّةِ. |
-| Gemma 3 4B + glossaire | قاضي النيابة، على مستوى مجلس قضائي ومحكمة مماثلة، يمارس المهام الموكلة إليه بموجب تقنين الإجراءات الجنائية وتقنين الإجراءات المدنية والإدارية والنصوص الخاصة. |
+| Gemma 3 4B | يُمارِسُ النُّجبُ منَ المُحامينَ العامِّينِ، في حدودِ المحاكمِ والدركاتِ القضائيةِ المتمثلةِ إيَّاهَا، المهامَ المُوَكَّلةَ إليهمْ بموجِبِ قانونِ الإجراءاتِ الجنائيةِ، وقانونِ الإجراءاتِ المدنيةِ والإداريةِ، والتشريعاتِ الخاصةِ. |
+| Gemma 3 4B + glossaire | يُمارِس قضاة النيابة، على مستوى مجلس قضائي ومحاكمهم ذات الصلة، المهام الموكلة إليهم بموجب تقنين الإجراءات الجنائية وتقنين الإجراءات المدنية والإدارية والنصوص الخاصة. |
 | L'application aujourd'hui (glossaire seul, sans IA) | قضاة النيابة exercent، au niveau de المجلس القضائي et محاكم en relevant، les missions qui leur sont dévolues par تقنين الإجراء pénale، تقنين الإجراء civile et administrative et النصوص particuliers. |
 | NLLB-200 (1,3 Md) | يقوم قضاة النيابة العامة، على مستوى المحكمة والهيئات القضائية التي تخضع لها، بتنفيذ المهام الموكلة إليهم بموجب قانون الإجراءات الجنائية وقانون الإجراءات المدنية والإدارية والأنظمة الخاصة. |
 | NLLB-200 (600 M) | يقوم القضاة في الوزارة العامة، على مستوى المحكمة والمحاكم ذات الصلة، بتنفيذ المهام التي تكلفهم بها قانون الإجراءات الجنائية، وقانون الإجراءات المدنية والإدارية والنصوص الخاصة. |
@@ -110,8 +114,8 @@ Loi organique n° 22-10 relative à l'organisation judiciaire (Journal officiel 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | تنص الأحكام المتعلقة بتحديد اختصاص الجهات القضائية العسكرية وتنظيمها وسيرها على قانون القضاء العسكري. |
-| Gemma 3 4B + glossaire | تنص القاعدة المتعلقة باختصاص الجهات القضائية العسكرية وتنظيمها وسيرها على ما يلي: قانون القضاء العسكري. |
+| Gemma 3 4B | Les règles relatives à l’attribution des compétences des juridictions militaires, à leur organisation et à leur fonctionnement sont définies par la loi applicable au domaine de l’ordre de sécurité intérieure. |
+| Gemma 3 4B + glossaire | Les règles relatives à l’attribution des compétences des juridictions militaires, à leur organisation et à leur fonctionnement sont définies par le droit applicable au domaine du pouvoir judiciaire militaire. |
 | L'application aujourd'hui (glossaire seul, sans IA) | تحدد les règles المتعلقة بـ la compétence des juridictions العسكرية و sa réglementation وسيرها بموجب le droit de la magistrature العسكري. |
 | NLLB-200 (1,3 Md) | Les règles relatives à la compétence, à l'organisation et au fonctionnement des tribunaux militaires sont définies par la loi sur la justice militaire. |
 | NLLB-200 (600 M) | Détermine les règles relatives à la compétence, à l'organisation et au fonctionnement des juridictions militaires en vertu de la loi sur la justice militaire. |
@@ -129,8 +133,8 @@ Loi n° 22-13 modifiant le Code de procédure civile et administrative (Journal 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | تبتلج المحاكم الإدارية كجهات قضائية من النظام العام في المسائل المتعلقة بالنزاعات الإدارية، مع استثناء ما أُحيل إلى جهات قضائية أخرى. |
-| Gemma 3 4B + glossaire | محكمة إدارية هي الجهة القضائية العادية في المنازعات الإدارية، مع استثناء ما أُحيل إلى جهات قضائية أخرى. |
+| Gemma 3 4B | تُعد المحاكم الإدارية هي المحاكم المختصة في المسائل المتعلقة بالنزاعات الإدارية، مع استثناء ما أُحيل إلى محاكم أخرى. |
+| Gemma 3 4B + glossaire | محكمة إدارية هي جهة قضائية عادية في مسائل المنازعات الإدارية، مع استثناء ما أُحيل إلى جهات قضائية أخرى. |
 | L'application aujourd'hui (glossaire seul, sans IA) | المحاكم الإدارية sont جهة قضائية عادية en matière de المنازعات الإدارية، à l’exclusion de ceux confiés à d’autres جهات قضائية. |
 | NLLB-200 (1,3 Md) | المحاكم الإدارية هي محاكم القانون العادي في قضايا النزاعات الإدارية، باستثناء تلك التي تم تكليفها بمحاكم أخرى. |
 | NLLB-200 (600 M) | المحاكم الإدارية هي المحاكم المشتركة في القضايا الإدارية، باستثناء المحاكم المكلفة من المحاكم الأخرى. |
@@ -148,8 +152,8 @@ Loi n° 22-13 modifiant le Code de procédure civile et administrative (Journal 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | Il est permis au requérant de former appel contre l'arrêt au niveau de la juridiction de première instance, même en cas d'irrélevance de son droit de former appel original. |
-| Gemma 3 4B + glossaire | Il est loisible pour l’intimé de faire appel de la disposition hiérarchique jusqu’au tribunal de première instance, même en cas de chute de son droit à former un appel principal. |
+| Gemma 3 4B | Il est loisible pour le défendeur de faire appel de l’ordonnance au fond, même en cas de perte de son droit d’introduire un recours en appel principal. |
+| Gemma 3 4B + glossaire | Il est loisible pour l’intimé de former un appel contre la disposition hiérarchique jusqu’à ce que son droit à former un appel principal soit déclaré nul. |
 | L'application aujourd'hui (glossaire seul, sans IA) | يجوز لـ l’intimé l’appel de la disposition فرعيا حتى في حالة سقوط حقه في رفع l’appel principal. |
 | NLLB-200 (1,3 Md) | L'appelant peut faire appel de l'arrêt partiel même si son droit d'appel initial a été bafoué. |
 | NLLB-200 (600 M) | L'appelant peut faire appel de l'arrêt judiciaire même en cas de perte de son droit d'appel original. |
@@ -167,7 +171,7 @@ Loi n° 20-05 sur la discrimination et le discours de haine (Journal officiel n�
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | يشكل المعهد منظمة وطنية تتمتع بالشخصية الاعتبارية والاستقلالية المالية والإدارية. |
+| Gemma 3 4B | يشكل المعهد كياناً وطنياً يتمتع بالشخصية الاعتبارية والاستقلالية المالية والإدارية. |
 | Gemma 3 4B + glossaire | يشكل المعهد كياناً وطنياً يتمتع بالشخصية الاعتبارية والاستقلال المالي والإداري. |
 | L'application aujourd'hui (glossaire seul, sans IA) | L’observatoire est un organisme national qui jouit de la personnalité morale et de الاستقلال المالي et administrative. |
 | NLLB-200 (1,3 Md) | المراقبة هي هيئة وطنية تتمتع بشخصية قانونية واستقلالية مالية وإدارية. |
@@ -186,8 +190,8 @@ Loi n° 20-05 sur la discrimination et le discours de haine (Journal officiel n�
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | بالإضافة إلى قواعد الاختصاص المنصوص عليها في قانون الإجراءات الجزائية، تختص الجهات القضائية الجزائرية بالنظر في الجرائم المنصوص عليها في هذا القانون، المرتكبة خارج الإقليم الوطني، إذا كانت الضحية جزائريا أو أجنبيا مقيما بالجزائر. |
-| Gemma 3 4B + glossaire | بالإضافة إلى قواعد الاختصاص المنصوص عليها في قانون الإجراءات الجزائية، تختص الجهات القضائية الجزائرية بالنظر في الجرائم المنصوص عليها في هذا القانون، المرتكبة خارج إقليم وطني، إذا كانت الضحية جزائريا أو أجنبيا مقيما بالجزائر. |
+| Gemma 3 4B | outre les règles d’attribution de compétence prévues du Code de procédure pénale, les juridictions algériennes sont compétentes pour connaître des crimes prévus par ce Code, commis en dehors du territoire national, lorsqu’il y a une victime algérienne ou ressortissante étrangère résidant en Algérie. |
+| Gemma 3 4B + glossaire | outre les règles d’attribution de compétence prévues du Code de procédure pénale, les juridictions algériennes sont compétentes pour connaître des infractions prévues par ce Code, commises en dehors du territoire national, lorsqu’il y a une victime algérienne ou un étranger résidant en Algérie. |
 | L'application aujourd'hui (glossaire seul, sans IA) | زيادة على les règles de la compétence المنصوص عليها في la loi des procédures الجزائية, تختص les juridictions الجزائرية بالنظر في les infractions المنصوص عليها في هذا la loi, المرتكبة خارج le territoire national, إذا كانت la victime جزائريا أو un étranger مقيما بالجزائر. |
 | NLLB-200 (1,3 Md) | En plus des règles de compétence énoncées dans le Code de procédure pénale, les juridictions algériennes sont compétentes pour examiner les crimes prévus dans ce Code, commis hors du territoire national, si la victime est algérienne ou étrangère résidant en Algérie. |
 | NLLB-200 (600 M) | En plus des règles de compétence prévues par la loi sur les procédures pénales, les juridictions algériennes se réservent aux crimes prévues par cette loi, commis en dehors du territoire national, si la victime est algérienne ou étrangère résidant en Algérie. |
@@ -205,8 +209,8 @@ Loi n° 20-05 sur la discrimination et le discours de haine (Journal officiel n�
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | تُلبِّي الطلبات المتعلقة بالتعاون القضائي الدولي ترمي إلى تبادل المعلومات أو اتخاذ أي إجراء تحفظي وفقًا للاتفاقيات الدولية ذات الصلة، والمعاهدات الثنائية، وبموجب مبدأ المتبادلية. |
-| Gemma 3 4B + glossaire | تُلبّي طلبات التعاون القضائي الدولي الموجهة نحو المقايضة بالمعلومات أو اتخاذ أي تدبير تحفظي وفقًا للاتفاقيات الدولية ذات الصلة، والاتفاقيات الثنائية، وبموجب مبدأ المعاملة بالمثل. |
+| Gemma 3 4B | تُلبى الطلبات المتعلقة بالتعاون القضائي الدولي ترمي إلى تبادل المعلومات أو اتخاذ أي إجراء تحفظي وفقًا للاتفاقيات الدولية ذات الصلة، والمعاهدات الثنائية، وبموجب مبدأ المتبادلية. |
+| Gemma 3 4B + glossaire | تُلبى طلبات التعاون القضائي الدولي الموجهة نحو المقايضة بالمعلومات أو اتخاذ أي تدبير تحفظي وفقًا للاتفاقيات الدولية ذات الصلة، والاتفاقيات الثنائية، وبموجب مبدأ المعاملة بالمثل. |
 | L'application aujourd'hui (glossaire seul, sans IA) | طلبات التعاون القضائي internationale tendant à المقايضة d’informations ou à la prise de toute تدبير تحفظي sont satisfaites conformément aux الاتفاقيات الدولية pertinentes، aux الاتفاقات bilatéraux et en application du مبدأ المعاملة بالمثل. |
 | NLLB-200 (1,3 Md) | يتم تلبية طلبات التعاون القضائي الدولي المتعلقة بتبادل المعلومات أو اتخاذ أي تدابير احتياطية وفقًا للاتفاقيات الدولية ذات الصلة والاتفاقيات الثنائية وتطبيقًا لمبدأ المبادلة. |
 | NLLB-200 (600 M) | يتم تلبية طلبات التعاون القضائي الدولي المتعلقة بتبادل المعلومات أو اتخاذ أي إجراءات احتياطية وفقًا للاتفاقيات الدولية ذات الصلة والاتفاقات الثنائية وتطبيق مبدأ التبادل. |
@@ -224,8 +228,8 @@ Loi n° 18-05 relative au commerce électronique (Journal officiel n° 28 du 16 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | لا يمكن للمستهلك الإلكتروني أن يرفض توقيع وصل الاستلام. |
-| Gemma 3 4B + glossaire | لا يمكن للمستهلك الإلكتروني أن يرفض توقيع وصل الاستلام. |
+| Gemma 3 4B | Le consommateur électronique ne peut refuser de signer le récépissé de réception. |
+| Gemma 3 4B + glossaire | Le consommateur électronique ne peut refuser de signer le récépissé de réception. |
 | L'application aujourd'hui (glossaire seul, sans IA) | لا يمكن le consommateur électronique أن يرفض signature وصل الاستلام. |
 | NLLB-200 (1,3 Md) | Le consommateur électronique ne peut pas refuser de signer un reçu. |
 | NLLB-200 (600 M) | Le consommateur ne peut pas refuser de signer la réception. |
@@ -243,8 +247,8 @@ Loi n° 18-05 relative au commerce électronique (Journal officiel n° 28 du 16 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | لا يجب على المورد تأكيد الطلب لمنتج غير متوفر في المخزون. |
-| Gemma 3 4B + glossaire | لا يجوز للمورد الإلكتروني المصادقة على طلب منتج غير متوفر في المخزون. |
+| Gemma 3 4B | لا يجوز للمورد عدم المصادقة على طلب شراء منتج غير متوفر في المخزون. |
+| Gemma 3 4B + glossaire | يجب ألا يوافق المورد الإلكتروني على طلب الحصول على منتج غير متوفر في المخزون. |
 | L'application aujourd'hui (glossaire seul, sans IA) | المورد الإلكتروني ne doit pas valider la commande d’un produit non disponible en stock. |
 | NLLB-200 (1,3 Md) | لا يجب على المورد الإلكتروني أن يؤكد طلب المنتج غير الموجود في المخزون. |
 | NLLB-200 (600 M) | لا يجب على المورد الإلكتروني أن يؤكد طلب منتج غير موجود في المخزون. |
@@ -262,8 +266,8 @@ Loi n° 18-07 sur les données à caractère personnel (Journal officiel n° 34 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | Il est exclu que les décisions judiciaires qui exigent un examen du comportement d'une personne fondent leur base sur le traitement automatisé des données à caractère personnel incluant une évaluation de certains aspects de sa personnalité. |
-| Gemma 3 4B + glossaire | لا يمكن أن تستند الأحكام القضائية التي تقتضي تقييم سلوك شخص، إلى المعالجة الآلية للمعطيات ذات الطابع الشخصي المتضمنة تقييم بعض جوانب شخصيته. |
+| Gemma 3 4B | Les jugements qui exigent un examen du comportement d'une personne ne peuvent être fondés sur le traitement automatisé des données à caractère personnel, incluant l'évaluation de certains aspects de sa personnalité. |
+| Gemma 3 4B + glossaire | لا يمكن أن تؤسس الأحكام القضائية التي تقتضي تقييما لسلوك شخص، على المعالجة الآلية للمعطيات ذات الطابع الشخصي المتضمنة تقييم بعض جوانب شخصيته. |
 | L'application aujourd'hui (glossaire seul, sans IA) | لا يمكن أن تؤسس les dispositions القضائية التي تقتضي une évaluation لسلوك personne, على المعالجة الآلية لـ les données à caractère personnel المتضمنة évaluation بعض جوانب شخصيته. |
 | NLLB-200 (1,3 Md) | Les décisions judiciaires qui demandent une évaluation du comportement d'une personne ne peuvent pas être fondées sur un traitement automatisé de données à caractère personnel impliquant une évaluation de certains aspects de sa personnalité. |
 | NLLB-200 (600 M) | Les décisions judiciaires qui exigent une évaluation du comportement d'une personne ne peuvent être fondées sur le traitement automatique des données personnelles impliquant une évaluation de certains aspects de sa personnalité. |
@@ -281,8 +285,8 @@ Loi n° 18-07 sur les données à caractère personnel (Journal officiel n° 34 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | يجب أن تضمن هذه التدابير مستوى أمن مناسب بالنظر إلى المخاطر التي يمثلها المعالجة وطبيعة البيانات المحمية. |
-| Gemma 3 4B + glossaire | يجب أن تضمن هذه التدابير مستوى مناسبًا من الأمان بما يتفق مع المخاطر المتمثلة في المعالجة وطبيعة البيانات المحمية. |
+| Gemma 3 4B | يجب أن تضمن هذه التدابير مستوىً من الأمان المناسب بالنظر إلى المخاطر التي يمثلها المعالجة وطبيعة البيانات المحمية. |
+| Gemma 3 4B + glossaire | يجب أن تضمن هذه التدابير مستوى مناسبًا من الأمان بالنظر إلى المخاطر التي يمثلها المعالجة وطبيعة البيانات المحمية. |
 | L'application aujourd'hui (glossaire seul, sans IA) | Ces mesures doivent assurer، un niveau de sécurité approprié au regard أخطار présentés par le traitement et de la nature des données à protéger. |
 | NLLB-200 (1,3 Md) | يجب أن تضمن هذه التدابير مستوى من الأمن المناسب في ضوء المخاطر التي يشكلها المعالجة وطبيعة البيانات التي يجب حمايتها. |
 | NLLB-200 (600 M) | يجب أن تضمن هذه التدابير مستوى مناسب من الأمان بالنظر إلى المخاطر التي تشكلها المعالجة وطبيعة البيانات التي يجب حمايتها. |
@@ -300,8 +304,8 @@ Loi n° 18-07 sur les données à caractère personnel (Journal officiel n° 34 
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | تختص الجهات القضائية الجزائرية بمتابعة الجرائم المنصوص عليها في هذا القانون، التي ترتكب خارج إقليم الجمهورية، من طرف جزائري أو شخص أجنبي مقيم في الجزائر أو شخص معنوي خاضع للقانون الجزائري. |
-| Gemma 3 4B + glossaire | Les juridictions algériennes sont compétentes pour poursuivre les infractions prévues par cette loi, commises en dehors du territoire de la République, par un Algérien ou une personne étrangère résidant en Algérie ou une personne morale soumise au droit algérien. |
+| Gemma 3 4B | Les juridictions algériennes sont compétentes pour poursuivre les infractions prévues dans ce texte, commises en dehors du territoire de la République, par un Algérien ou par une personne étrangère résidant en Algérie ou par une personne morale soumise au droit algérien. |
+| Gemma 3 4B + glossaire | Les juridictions algériennes sont compétentes pour poursuivre les infractions prévues par cette loi, qui sont commises en dehors du territoire de la République, par un Algérien ou une personne étrangère résidant en Algérie ou une personne morale soumise au droit algérien. |
 | L'application aujourd'hui (glossaire seul, sans IA) | تختص les juridictions الجزائرية بـ la poursuite des infractions المنصوص عليها في هذا la loi, التي ترتكب خارج le territoire de la république, من طرف جزائري أو personne d’étranger مقيم في الجزائر أو personne morale خاضع لـ la loi الجزائري. |
 | NLLB-200 (1,3 Md) | Les juridictions algériennes sont compétentes pour poursuivre les crimes visés par la présente loi, commis en dehors du territoire de la République, par un Algérien, un étranger résidant en Algérie ou une personne morale soumise à la loi algérienne. |
 | NLLB-200 (600 M) | Les juridictions algériennes prévoient de poursuivre les crimes prévus par la présente loi, commis hors du territoire de la République, par un Algérien ou une personne étrangère résidant en Algérie ou une personne morale soumise à la loi algérienne. |
@@ -319,8 +323,8 @@ Loi n° 22-18 relative à l'investissement (Journal officiel n° 50 du 28 juille
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | يضمن الدولة حماية حقوق الملكية الفكرية، بما ي concord avec la législation الحالية. |
-| Gemma 3 4B + glossaire | يضمن « الدولة » حماية « حقوق » « الملكية الفكرية »، بما يتماشى مع « التشريع » المعمول به. |
+| Gemma 3 4B | يضمن الدولة حماية حقوق الملكية الفكرية، وذلك وفقًا للإطار التشريعي الساري. |
+| Gemma 3 4B + glossaire | تضمن الدولة حماية حقوق الملكية الفكرية، بما يتماشى مع التشريع ساري المفعول. |
 | L'application aujourd'hui (glossaire seul, sans IA) | الدولة garantit حماية حقوق الملكية الفكرية، conformément à التشريع en vigueur. |
 | NLLB-200 (1,3 Md) | تضمن الدولة حماية حقوق الملكية الفكرية، وفقًا للتشريعات المعمول بها. |
 | NLLB-200 (600 M) | تضمن الدولة حماية حقوق الملكية الفكرية، وفقاً للتشريعات المعمول بها. |
@@ -338,8 +342,8 @@ Loi n° 22-18 relative à l'investissement (Journal officiel n° 50 du 28 juille
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | تحدد كيفيات تطبيق هذه المادة وكذا قائمة السلع والخدمات غير القابلة للاستفادة من المزايا المحددة في أحكام هذا القانون، عن طريق التنظيم. |
-| Gemma 3 4B + glossaire | La présente disposition définit les modalités d'application de cette article ainsi que la liste des biens et des services non admissibles aux avantages spécifiés dans les dispositions de cette loi, par le biais de la réglementation. |
+| Gemma 3 4B | Les modalités d'application de cette article ainsi que la liste des biens et des services non admissibles aux avantages prévus par les dispositions de ce décret seront déterminées par voie d'arrondissement. |
+| Gemma 3 4B + glossaire | Détermine les modalités d'application de cette mادة وكذا la liste des biens et des services non admissibles aux avantages spécifiés dans les dispositions de cette loi, par le biais de la réglementation. |
 | L'application aujourd'hui (glossaire seul, sans IA) | تحدد كيفيات تطبيق هذه l’article وكذا قائمة السلع و les services غير القابلة للاستفادة من المزايا المحددة في dispositions هذا la loi, عن طريق la réglementation. |
 | NLLB-200 (1,3 Md) | Les modalités d'application du présent article ainsi que la liste des biens et services ne pouvant pas bénéficier des avantages définis dans les dispositions de la présente loi sont déterminées par la réglementation. |
 | NLLB-200 (600 M) | Détermine comment cet article s'applique ainsi que la liste des biens et services qui ne peuvent pas bénéficier des avantages décrits dans les dispositions de cette loi, par la réglementation. |
@@ -357,8 +361,8 @@ Loi n° 23-12 sur les marchés publics (Journal officiel n° 51 du 6 août 2023)
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | يمكن للخدمة المتعاقدة أن تلجأ، حسب الحال، إلى إبرام عقود برامج أو عقود شراء أوامر. |
-| Gemma 3 4B + glossaire | يمكن للمصلحة المتعاقدة أن تلجأ، حسب الحال، إلى إبرام عقود برامج أو أسواق. |
+| Gemma 3 4B | يمكن للجهة المتعاقدة أن تلجأ، وفقًا للوقائع، إلى إبرام عقود برامج أو عقود شراء. |
+| Gemma 3 4B + glossaire | يمكن للمصلحة المتعاقدة أن تلجأ، وفقًا للوقائع، إلى إبرام عقود برامج أو أسواق طلبات. |
 | L'application aujourd'hui (glossaire seul, sans IA) | المصلحة المتعاقدة peut recourir، selon le cas، à la passation de contrats-programmes ou de أسواق à commandes. |
 | NLLB-200 (1,3 Md) | يمكن للخدمة التعاقدية أن تستخدم، حسب الحالة، عقد البرامج أو العقود حسب الطلب. |
 | NLLB-200 (600 M) | ويمكن للخدمة العاقبة أن تستخدم، حسبما هو الحال، عقد عقود البرنامج أو العقود التدريبية. |
@@ -376,8 +380,8 @@ Loi n° 23-12 sur les marchés publics (Journal officiel n° 51 du 6 août 2023)
 
 | IA | Traduction |
 | --- | --- |
-| Gemma 3 4B | تنشأ لجنة للتسوية الودية للنزاعات الناجمة عن تنفيذ الصفقات العمومية المبرمة مع المتعاملين المتعاقدين الوطنيين، على مستوى كل وزارة وولاية. |
-| Gemma 3 4B + glossaire | تنشأ لجنة للتسوية الودية للنزاعات الناجمة عن تنفيذ الصفقات العمومية المبرمة مع المتعاقدين المتعاقدين الوطنيين، على مستوى كل وزارة وولاية. |
+| Gemma 3 4B | Se met en place un comité pour la conciliation amiable des litiges découlant de l'exécution des contrats publics conclus avec les opérateurs économiques nationaux, au niveau de chaque ministère et de chaque wilaya. |
+| Gemma 3 4B + glossaire | « Néest une commission pour la conciliation amiable des différends découlant de l’exécution des marchés publics conclus avec les contractants nationaux, au niveau de chaque ministère et wilaya. » |
 | L'application aujourd'hui (glossaire seul, sans IA) | تنشأ لجنة للتسوية الودية لـ les litiges الناجمة عن l’exécution des marchés publics المبرمة مع المتعاملين les contractants الوطنيين, على مستوى كل ministère و wilaya. |
 | NLLB-200 (1,3 Md) | Un comité de règlement amiable des différends résultant de l'exécution de contrats publics conclus avec des sous-traitants nationaux est créé au niveau de chaque ministère et de chaque État. |
 | NLLB-200 (600 M) | Une commission de règlement amical des différends résultant de l'exécution des transactions publiques conclues avec les contractants nationaux est créée au niveau de chaque ministère et de chaque État. |
