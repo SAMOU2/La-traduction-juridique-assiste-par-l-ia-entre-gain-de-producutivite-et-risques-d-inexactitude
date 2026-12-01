@@ -460,7 +460,8 @@ Windows, avec la version 0.5.3 : elle montre l'ancienne fiche, à cinq colonnes.
 | Message au service informatique | Fait : l'application prépare le message, le logiciel de messagerie de l'ordinateur l'envoie. L'adresse du service est à saisir dans « Paramètres ». |
 | Liaison avec un service d'intelligence artificielle en ligne | Essayée dans la version 0.6, **retirée dans la version 0.7** : voir [L'essai d'un service d'IA (version 0.6)](#lessai-dun-service-dia-version-06). L'application ne se connecte à rien. |
 | Installeur pour Windows (fichier `.msi`) | Fait (version 0.5.3) : voir [Installation](#installation). Il est fabriqué et essayé automatiquement sur une machine Windows. **Personne ne l'a encore installé à la main** : voir les [limites connues](#limites-connues). |
-| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026) : les 808 tests réussissent sur les deux systèmes. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
+| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026) : les 862 tests réussissent sur les deux systèmes. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
+| Choix de l'IA de traduction (étape 2 du [plan](PLAN.md)) | **Commencé, pas fini.** Les IA installées sur l'ordinateur ont été essayées sur soixante phrases de textes officiels ; les IA en ligne attendent une clé d'essai ; personne n'a encore lu les traductions. Rien ne change dans l'application : voir [docs/essai-des-ia.md](docs/essai-des-ia.md). |
 
 ### Installation
 
@@ -1831,13 +1832,28 @@ outils/
   maquette/                  script qui dessine la proposition d'interface
   tests/
     verifier.py              lance les tests sur les machines de GitHub et écrit le résultat en clair
+  textes_officiels/          textes officiels publiés en français et en arabe (Journal officiel)
+    sources.csv              liste des textes et adresse de chaque fichier PDF
+    extraire.py              télécharge les PDF et en tire le texte, sur une machine de GitHub
+    textes/                  le texte tiré de chaque PDF, et ce que le téléchargement a donné (etat.md)
+  essai_ia/                  essai des IA de traduction (étape 2 du plan) : voir docs/essai-des-ia.md
+    composer.py              tire au sort les phrases d'essai dans les textes officiels
+    corpus.csv               les soixante phrases d'essai, en français et en arabe
+    moteurs.py               les IA à comparer, et la façon d'interroger chacune
+    mesures.py               ce qu'on mesure sur chaque traduction
+    essai.py                 fait traduire les phrases par chaque IA, puis mesure
+    demande.txt              les IA à essayer : l'essai démarre quand ce fichier change
+    resultats/               réponses de chaque IA, tableaux de mesures, feuille de lecture
 .github/workflows/
   installeur.yml             fabrication automatique de l'installeur sur une machine Windows de GitHub
   tests.yml                  tests automatiques, à chaque envoi de code, sous Windows et sous Linux
+  textes-officiels.yml       téléchargement des textes officiels
+  essai-des-ia.yml           essai des IA de traduction
 tests/                       tests automatiques
   donnees/                   petit glossaire de 40 entrées réservé aux tests
 docs/                        captures d'écran
   aide-installation/         images d'aide (dessins) : que faire si Windows 10 refuse d'ouvrir l'installeur
+  essai-des-ia.md            essai des IA de traduction : ce qui a été essayé, les mesures, ce qu'il reste à faire
 maquette/                    première maquette SVG des deux écrans (version 0.1)
   proposition/               proposition d'interface (version 0.3)
 ```
@@ -1846,6 +1862,11 @@ Les modules placés directement dans `traducteur/` n'utilisent pas l'interface g
 `application.py` et `controle.py`. La lecture et l'écriture des fichiers Word n'utilisent aucune bibliothèque
 supplémentaire.
 
+Les dossiers `outils/textes_officiels/` et `outils/essai_ia/` ne font pas partie de
+l'application : l'installeur ne les contient pas, et l'application installée ne se connecte
+toujours à rien. Ils servent à choisir l'IA de la version 1.0 : voir le [plan](PLAN.md),
+étape 2.
+
 ### Tests
 
 ```
@@ -1853,7 +1874,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-Les 808 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
+Les 862 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
 40 entrées (`tests/donnees/glossaire_essai.csv`), pour que leurs résultats ne dépendent pas du
 contenu du glossaire fourni. Les tests de `tests/test_glossaire_fourni.py` portent sur ce
 dernier : ils contiennent des nombres (5 000 entrées, 70 résultats pour « contrat ») à mettre
@@ -1870,14 +1891,25 @@ machines** (fichier `.github/workflows/tests.yml`) :
 La machine Windows et son Python sont ceux qui fabriquent l'installeur. Sur les deux machines,
 Qt (PySide6 6.11.3) est celui de l'installeur. Une coche verte ou une croix rouge s'affiche à
 côté de chaque commit ; le détail est dans l'onglet « Actions » du dépôt, sous « Tests ». Le
-1er décembre 2026, les 808 tests ont réussi sur les deux machines (commit `59d7992`) : en
-2 min 43 s sous Windows, en 2 min 53 s sous Linux.
+1er décembre 2026, les 808 tests d'alors ont réussi sur les deux machines (commit `59d7992`) :
+en 2 min 43 s sous Windows, en 2 min 53 s sous Linux. Le même jour, avec les premiers tests de
+l'essai des IA, 860 tests ont réussi (commit `a825a25`) : en 5 min 07 s sous Windows, en
+3 min 29 s sous Linux.
+
+Le même jour, un test a échoué une fois sous Windows sans que le code ait changé : il supposait
+que la fenêtre se construit en moins de 0,3 seconde, et la machine était occupée. Ce test et un
+autre du même genre ne dépendent plus de la vitesse de la machine.
 
 Sur ces machines, le script `outils/tests/verifier.py` lance pytest, puis écrit le résultat en
 clair : combien de tests, lesquels ont échoué, sur quel système, avec quelle police. Il échoue
 aussi quand un test est ignoré (sur ces machines, tout doit s'exécuter), quand les tests ne
 vont pas au bout et quand ils durent plus de 25 minutes. Les 29 tests de
 `tests/test_outil_tests.py` portent sur ce script ; quatre d'entre eux le lancent pour de bon.
+
+Les 54 tests de `tests/test_essai_ia.py` portent sur l'essai des IA : les mesures, la façon
+d'interroger chaque IA, les phrases d'essai. Ils n'ont besoin ni d'internet, ni d'une clé, ni
+d'une IA : un faux service répond à la place des vrais. L'un d'eux refait le fichier des phrases
+d'essai à partir des textes officiels et vérifie qu'il est identique à celui du dépôt.
 
 Trois réglages de `tests/conftest.py` font que le résultat ne dépend ni du système, ni du test
 précédent. Les 5 tests de `tests/test_reglages_des_tests.py` les surveillent.

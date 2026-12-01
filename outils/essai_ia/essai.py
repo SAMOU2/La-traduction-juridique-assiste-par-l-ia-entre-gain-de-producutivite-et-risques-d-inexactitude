@@ -390,9 +390,12 @@ def feuille_de_lecture(corpus: Sequence[Phrase], resultats: Sequence[dict]) -> s
     choisies = list(corpus[1::max(len(corpus) // PHRASES_A_LIRE, 1)])[:PHRASES_A_LIRE]
     lignes = ["# Essai des IA : vingt phrases à lire", "",
               "Ce fichier est écrit par `outils/essai_ia/essai.py` : ne le modifiez pas à la main.", "",
-              "Pour chaque phrase : le texte, sa traduction officielle, puis la traduction de chaque IA. Les mesures",
-              "comptent des lettres communes ; elles ne disent pas si le sens est juste. C'est à une personne de le",
-              "dire : pour chaque IA, notez les phrases dont le sens est faux, et celles qu'il faudrait récrire.", ""]
+              "Pour chaque phrase : le texte, sa traduction officielle, puis la traduction de chaque IA.",
+              "Les mesures comptent des lettres communes ; elles ne disent pas si le sens est juste. C'est à",
+              "une personne de le dire. Pour chaque IA, notez les phrases dont le sens est faux, celles où",
+              "un mot manque ou est ajouté, et celles qu'il faudrait récrire.", "",
+              "Dix phrases vont du français vers l'arabe, dix de l'arabe vers le français. Les IA du service",
+              "d'essai de NVIDIA n'y sont pas : leurs réponses ne sont pas gardées.", ""]
     for rang, phrase in enumerate(choisies):
         source, cible = SENS[rang % 2]
         sens = f"{source}-{cible}"

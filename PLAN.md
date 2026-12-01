@@ -7,10 +7,16 @@ mis à jour à chaque étape : une case cochée, c'est une chose faite et vérif
 **Le but.** Une IA traduit le texte entier. Le glossaire contrôle les termes. L'application
 montre ce qu'il faut relire. La personne qui traduit décide.
 
-**Où on en est (1er décembre 2026).** L'étape 1 est commencée. Une chose est faite : à chaque
-envoi de code, les tests s'exécutent sous Windows et sous Linux, et ils réussissent. Il reste
-vos essais de la version 0.17.0 sur un vrai ordinateur, la clé de NVIDIA à supprimer, votre
-décision sur la version 0.6.0, puis la fusion de la version 0.17 dans `main`.
+**Où on en est (1er décembre 2026).** Les étapes 1 et 2 sont commencées, aucune n'est finie.
+
+- Étape 1 : à chaque envoi de code, les tests s'exécutent sous Windows et sous Linux, et ils
+  réussissent. Il reste vos essais de la version 0.17.0 sur un vrai ordinateur, la clé de
+  NVIDIA à supprimer, votre décision sur la version 0.6.0, puis la fusion de la version 0.17
+  dans `main`.
+- Étape 2 : les IA installées sur l'ordinateur sont essayées sur soixante phrases de textes
+  officiels : voir [docs/essai-des-ia.md](docs/essai-des-ia.md). Il reste les IA en ligne
+  (elles attendent votre clé d'essai), votre lecture de vingt phrases, et vos réponses : le
+  budget, qui fournit la clé. Le choix n'est pas fait.
 
 **Pour lancer une étape**, il suffit d'écrire à l'assistant : « étape 1 », « étape 2 »…
 
@@ -170,21 +176,38 @@ Vous :
 - [ ] Créer les clés d'essai et les enregistrer dans les « secrets » du dépôt GitHub :
       l'assistant vous guidera. **Une clé ne s'écrit jamais dans la conversation, dans le code
       ou sur une capture d'écran.**
+      Les cinq gestes sont écrits dans [docs/essai-des-ia.md](docs/essai-des-ia.md). Une seule
+      clé suffit : celle du service d'essai de NVIDIA, sous le nom `NVIDIA_API_KEY`.
 - [ ] Lire, ou faire lire par un futur utilisateur, 20 phrases traduites par chaque IA. Le sens
       est-il gardé ? Les termes sont-ils justes ? Rien n'est-il oublié ?
+      La feuille est prête : `outils/essai_ia/resultats/lecture.md`.
 
 L'assistant :
 
-- [ ] Préparer les textes d'essai : environ 60 phrases de textes officiels publiés en français
+- [x] Préparer les textes d'essai : environ 60 phrases de textes officiels publiés en français
       et en arabe. La traduction officielle sert de référence.
-- [ ] Faire la liste des IA à comparer, de trois sortes : une IA généraliste en ligne, un
+      Fait le 1er décembre 2026 : soixante passages de la Constitution et de sept lois de 2018
+      à 2023, tirés au sort, relus par l'assistant dans les deux langues. Pas de Code civil :
+      le site du Journal officiel ne le propose plus en un fichier, et le texte arabe des
+      numéros de 2005 à 2015 ne se lit pas par un programme.
+- [x] Faire la liste des IA à comparer, de trois sortes : une IA généraliste en ligne, un
       service de traduction automatique, une IA installée sur l'ordinateur (sans internet). Ces
       services changent souvent : la liste est faite au début de l'étape.
-- [ ] Écrire le programme d'essai. Il s'exécute sur GitHub, pas sur votre ordinateur.
+      Fait le 1er décembre 2026. Le service « GitHub Models », prévu pour une IA en ligne sans
+      clé, a fermé en juillet 2026 : les IA en ligne de la liste sont celles du service d'essai
+      de NVIDIA.
+- [x] Écrire le programme d'essai. Il s'exécute sur GitHub, pas sur votre ordinateur.
+      Fait le 1er décembre 2026 : `outils/essai_ia/`, lancé par
+      `.github/workflows/essai-des-ia.yml`.
 - [ ] Mesurer, pour chaque IA : la ressemblance avec la traduction officielle, le respect des
       termes imposés, la vitesse, le prix, ce que le service fait des textes qu'il reçoit, et
       s'il s'utilise et se paie depuis l'Algérie.
+      En partie : les IA installées sur l'ordinateur sont mesurées. Les IA en ligne attendent
+      la clé. Le prix et le paiement depuis l'Algérie ne sont pas vérifiés pour les services
+      payants.
 - [ ] Écrire le résultat dans `docs/essai-des-ia.md` : un tableau et une recommandation.
+      En partie : le document et ses tableaux existent. La recommandation est provisoire tant
+      que les IA en ligne ne sont pas essayées et que personne n'a lu les traductions.
 
 **Fini quand :** vous avez choisi une IA principale et une IA de secours. Si aucune ne
 convient, c'est écrit, et le plan est revu : la version 1.0 garderait le glossaire seul.
@@ -213,7 +236,11 @@ Vous :
 
 - [ ] Télécharger un premier code dans ses deux versions, française et arabe (fichiers PDF du
       site du Journal officiel, joradp.dz), et les donner à l'assistant, en pièces jointes dans
-      la conversation. Proposition : commencer par le Code civil.
+      la conversation. Proposition : commencer par le Code civil. Appris à l'étape 2 : le site
+      ne propose plus les codes en un seul fichier, seulement la Constitution et les numéros du
+      Journal officiel. Si vous avez déjà ces fichiers, gardez-les. Le texte arabe des numéros
+      de 2005 à 2015 ne se lit pas par un programme : le premier code sera peut-être un texte
+      paru depuis 2018. À décider au début de l'étape 3.
 - [ ] Relire 30 termes « attestés » tirés au hasard (10 minutes), ou les faire relire : cela
       dit si la méthode se trompe.
 - [ ] Continuer à chercher une personne qui relit. Même deux heures sur les 200 termes les plus
@@ -360,7 +387,7 @@ Ensuite : demande de fusion, fusion dans `main`, publication de `v1.0.0`.
 | --- | --- |
 | Aucune IA n'est assez bonne, ou aucune ne s'utilise ni ne se paie depuis l'Algérie | L'étape 2 le dit avant qu'on programme. La version 1.0 garderait alors le glossaire seul, et le plan serait revu. |
 | **Confidentialité.** Avec une IA en ligne, le texte quitte l'ordinateur, souvent vers un autre pays. Un texte juridique contient des noms et des données personnelles. | L'application prévient et demande l'accord. Le mode sans internet reste. Une IA installée sur l'ordinateur est essayée à l'étape 2. **À faire vérifier par un juriste :** ce que permet la loi algérienne n° 18-07 du 10 juin 2018 sur les données personnelles pour un envoi vers l'étranger (voir les sources). L'assistant n'est pas juriste. |
-| Les PDF officiels se lisent mal (pages en image, arabe mal extrait) | L'essai sur un premier code le dit tôt. L'objectif chiffré de l'étape 3 s'adapte. |
+| Les PDF officiels se lisent mal (pages en image, arabe mal extrait) | L'essai sur un premier code le dit tôt. L'objectif chiffré de l'étape 3 s'adapte. **Constaté à l'étape 2 :** le texte arabe se lit bien dans les numéros parus depuis 2018, pas dans ceux de 2005 à 2015. |
 | Personne n'essaie l'application sur un vrai ordinateur | Pas de version 1.0 : c'est une case obligatoire de l'étape 7. |
 | Le service d'IA change (prix, qualité, arrêt) | L'utilisateur peut changer de service dans « Paramètres ». Les textes d'essai sont traduits de nouveau avant chaque version. |
 | Le glossaire attesté reste petit | Seuls les termes attestés contrôlent l'IA : moins de termes, moins de contrôles, mais pas de faux contrôles. |
