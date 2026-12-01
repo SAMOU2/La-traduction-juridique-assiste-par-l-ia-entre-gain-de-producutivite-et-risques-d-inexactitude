@@ -9,18 +9,9 @@
 #   - « limite : 6 » : ne traduire que les six premières phrases, pour essayer une installation ;
 #   - « passage : 2 » : ne sert qu'à changer ce fichier, pour relancer le même essai.
 
-passage : 2
+passage : 3
 
-catalogues
-glossaire-seul
-opus-mt
-nllb-600m
-nllb-1300m
-translategemma-4b
+# Passage 2 (1er décembre 2026) : toutes les IA de la liste, sur les soixante phrases.
+# Passage 3 : Gemma 3 4B seulement, avec une consigne corrigée. Au passage 2, elle a répondu en arabe
+# quand on lui demandait du français : la consigne nommait l'arabe dans les deux sens.
 gemma3-4b
-riva-translate-local
-riva-translate-direct
-nvidia-riva-translate
-nvidia-mistral-large
-nvidia-nemotron-ultra
-nvidia-gemma-12b

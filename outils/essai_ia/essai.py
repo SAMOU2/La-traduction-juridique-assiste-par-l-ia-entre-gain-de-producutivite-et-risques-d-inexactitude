@@ -63,6 +63,7 @@ FAIT = "fait"
 CLE_ABSENTE = "clé absente"
 NON_GARDE = "(réponse reçue, non gardée)"
 PERIME = "à refaire"
+EN_COURS = "arrêté avant la fin"
 
 
 # ---------------------------------------------------------------------- les phrases d'essai
@@ -107,8 +108,12 @@ def variantes_de(moteur: Moteur) -> tuple[str, ...]:
 
 
 def essayer(moteur: Moteur, traducteur, corpus: Sequence[Phrase], termes: mesures.Termes | None = None,
-            limite: int = 0) -> list[dict]:
-    """Fait traduire le corpus par une IA, dans les deux sens. Renvoie une ligne par phrase, sens et variante."""
+            limite: int = 0, au_fil_de_l_eau=None) -> list[dict]:
+    """Fait traduire le corpus par une IA, dans les deux sens. Renvoie une ligne par phrase, sens et variante.
+
+    ``au_fil_de_l_eau`` est appelé après chaque sens, avec les lignes déjà obtenues : une IA lente arrêtée par la
+    limite de temps de la machine garde ainsi ce qu'elle a fait.
+    """
     phrases = list(corpus[:limite] if limite else corpus)
     lignes = []
     for variante in variantes_de(moteur):
@@ -131,6 +136,8 @@ def essayer(moteur: Moteur, traducteur, corpus: Sequence[Phrase], termes: mesure
             recues = sum(1 for reponse in reponses if reponse.texte)
             print(f"  {moteur.cle}, {NOM_DU_SENS[(source, cible)]}, variante « {variante} » : "
                   f"{recues} réponses sur {len(demandes)}", flush=True)
+            if au_fil_de_l_eau is not None:
+                au_fil_de_l_eau(lignes)
     return lignes
 
 
@@ -161,11 +168,20 @@ def traduire_avec(cle: str, sortie: pathlib.Path, modeles: pathlib.Path | None, 
     resultat: dict = {"moteur": moteur.fiche(), "passage": circonstances(), "etat": FAIT,
                       "corpus": {"empreinte": empreinte(corpus), "phrases": len(corpus), "limite": limite},
                       "traductions": []}
+    sortie.mkdir(parents=True, exist_ok=True)
+    fichier = sortie / f"{moteur.cle}.json"
+
+    def noter_l_avancement(lignes: list[dict]) -> None:
+        # Seulement pour une IA dont les réponses peuvent être gardées.
+        if moteur.textes_publics:
+            fichier.write_text(json.dumps({**resultat, "etat": EN_COURS, "traductions": lignes}, ensure_ascii=False,
+                                          indent=1) + "\n", encoding="utf-8")
+
     try:
         traducteur = fabrique(moteur, modeles)
         if hasattr(traducteur, "preparer"):
             resultat["preparation"] = traducteur.preparer()
-        resultat["traductions"] = essayer(moteur, traducteur, corpus, termes, limite)
+        resultat["traductions"] = essayer(moteur, traducteur, corpus, termes, limite, noter_l_avancement)
         if not moteur.textes_publics:
             # Les réponses de ce service ne sont pas gardées : elles sont mesurées tout de suite, puis retirées.
             resultat["bilans"] = [
@@ -179,9 +195,7 @@ def traduire_avec(cle: str, sortie: pathlib.Path, modeles: pathlib.Path | None, 
     except Exception:
         resultat["etat"] = "erreur"
         resultat["detail"] = traceback.format_exc()[-3000:]
-    sortie.mkdir(parents=True, exist_ok=True)
-    (sortie / f"{moteur.cle}.json").write_text(json.dumps(resultat, ensure_ascii=False, indent=1) + "\n",
-                                               encoding="utf-8")
+    fichier.write_text(json.dumps(resultat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return resultat
 
 
@@ -481,7 +495,8 @@ def main(arguments: list[str] | None = None) -> int:
     resultats = lire_les_resultats(options.resultats)
     for resultat in resultats:
         # Un résultat obtenu sur d'autres phrases d'essai n'est pas mesuré : l'essai est à refaire.
-        if resultat["etat"] == FAIT and resultat.get("corpus", {}).get("empreinte") != empreinte(corpus):
+        if (resultat["etat"] in (FAIT, EN_COURS)
+                and resultat.get("corpus", {}).get("empreinte") != empreinte(corpus)):
             resultat["etat"] = PERIME
             resultat["detail"] = "Les phrases d'essai ont changé depuis cet essai : il est à refaire."
             resultat["traductions"] = []
@@ -498,10 +513,10 @@ def main(arguments: list[str] | None = None) -> int:
         tableaux += [f"### {NOM_DU_SENS[(source, cible)].capitalize()}", "", tableau(lignes, f"{source}-{cible}")]
     non_essayees = [etat for etat in etats if etat["etat"] != FAIT]
     if non_essayees:
-        tableaux += ["### IA qui n'ont pas pu être essayées", ""]
+        tableaux += ["### IA qui n'ont pas pu être essayées, ou pas jusqu'au bout", ""]
         for etat in non_essayees:
             raison = etat["detail"].strip().splitlines()[-1] if etat["detail"].strip() else ""
-            tableaux.append(f"- {etat['nom']} : {etat['etat']}. {raison}")
+            tableaux.append(f"- {etat['nom']} : {etat['etat']}. {raison}".rstrip())
         tableaux.append("")
     (options.resultats / NOM_DES_TABLEAUX).write_text("\n".join(tableaux), encoding="utf-8")
     (options.resultats / NOM_DE_LA_LECTURE).write_text(feuille_de_lecture(corpus, resultats), encoding="utf-8")

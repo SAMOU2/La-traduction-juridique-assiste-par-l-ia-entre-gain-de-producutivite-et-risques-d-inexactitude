@@ -170,7 +170,18 @@ def test_une_ia_generaliste_recoit_une_consigne_et_la_phrase():
     assert corps["model"] == "modele-d-essai" and corps["temperature"] == 0
     consigne, phrase = corps["messages"]
     assert consigne["role"] == "system" and "from French into Arabic" in consigne["content"]
-    assert phrase == {"role": "user", "content": "Le contrat fait la loi des parties."}
+    assert "Write Modern Standard Arabic" in consigne["content"] and "Reply in Arabic only" in consigne["content"]
+    assert phrase == {"role": "user", "content": "Translate into Arabic:\n\nLe contrat fait la loi des parties."}
+
+
+def test_la_consigne_ne_nomme_que_la_langue_demandee():
+    """Au premier essai, la consigne disait « In Arabic, write Modern Standard Arabic » dans les deux sens :
+    une petite IA à qui on demandait du français a répondu en arabe 49 fois sur 60."""
+    vers_le_francais = Conversation(une_ia(), cle="").messages([Demande(1, "العقد شريعة المتعاقدين.", AR, FR)])
+    consigne, phrase = (message["content"] for message in vers_le_francais)
+    assert "Write French" in consigne and "Reply in French only" in consigne
+    assert "Modern Standard Arabic" not in consigne and consigne.count("Arabic") == 1  # « from Arabic into French »
+    assert phrase == "Translate into French:\n\nالعقد شريعة المتعاقدين."
 
 
 def test_les_termes_du_glossaire_sont_donnes_dans_la_consigne():
@@ -254,7 +265,7 @@ def test_un_reglage_que_le_service_refuse_est_retire():
     reponse, = service.conversation(une_ia()).traduire([Demande(1, "La loi dispose.", FR, AR)])
     assert reponse.texte == "ينص القانون."
     assert "max_tokens" in service.demandes[0][1] and "max_tokens" not in service.demandes[1][1]
-    assert service.demandes[1][1]["max_completion_tokens"] == 2048
+    assert service.demandes[1][1]["max_completion_tokens"] == moteurs.LONGUEUR_MAXIMALE
 
 
 def test_sans_cle_une_ia_qui_en_demande_une_n_est_pas_essayee(monkeypatch):
@@ -384,6 +395,25 @@ def test_l_essai_d_une_ia_ecrit_ses_reponses_dans_un_fichier(tmp_path, phrases, 
     assert "| Opus-MT | 100,0 (de 100,0 à 100,0) | — |" in tableau and "0 sur 2" in tableau
     assert essai.tableau(lignes, "en-fr").startswith("Aucune IA")
     assert essai.en_json(lignes)[0]["ressemblance"] == 100.0 and "comptes" not in essai.en_json(lignes)[0]
+
+
+def test_une_ia_arretee_avant_la_fin_garde_ce_qu_elle_a_fait(tmp_path, phrases):
+    """La machine de GitHub arrête un essai trop long : le fichier est écrit après chaque sens."""
+    class IaInterrompue(IaParfaite):
+        def traduire(self, demandes):
+            if demandes[0].source == AR:  # le second sens n'arrive jamais au bout
+                raise KeyboardInterrupt
+            return super().traduire(demandes)
+
+    with pytest.raises(KeyboardInterrupt):
+        essai.traduire_avec("opus-mt", tmp_path, None, phrases, None,
+                            fabrique=lambda moteur, modeles: IaInterrompue(phrases))
+    ecrit = json.loads((tmp_path / "opus-mt.json").read_text(encoding="utf-8"))
+    assert ecrit["etat"] == essai.EN_COURS
+    assert [(ligne["numero"], ligne["sens"]) for ligne in ecrit["traductions"]] == [(1, "fr-ar"), (2, "fr-ar")]
+    # Un essai arrêté est mesuré sur ce qu'il a fait, et son état est dit.
+    lignes = essai.mesurer(phrases, [ecrit], None)
+    assert [(ligne["sens"], ligne["bilan"].phrases) for ligne in lignes] == [("fr-ar", 2)]
 
 
 def test_une_limite_ne_fait_traduire_que_les_premieres_phrases(tmp_path, phrases):

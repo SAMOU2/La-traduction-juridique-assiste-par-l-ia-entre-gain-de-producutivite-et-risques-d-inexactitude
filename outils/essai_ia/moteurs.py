@@ -44,21 +44,27 @@ SEULE = "seule"  # la phrase, sans rien d'autre
 GLOSSAIRE = "glossaire"  # la phrase et les termes du glossaire qu'elle contient
 
 ANGLAIS = "en"
+#: Longueur maximale de la réponse à une phrase, en « jetons » (morceaux de mots).
+LONGUEUR_MAXIMALE = 800
 NOMS = {FR: ("French", "fr"), AR: ("Arabic", "ar"), ANGLAIS: ("English", "en")}
 #: Noms des deux langues pour le modèle NLLB.
 LANGUES_NLLB = {FR: "fra_Latn", AR: "arb_Arab"}
 
 #: Consigne donnée aux IA généralistes. Elle est la même pour toutes : la comparaison porte sur les IA.
+#: La langue demandée y est dite trois fois, et rien n'y parle de l'autre langue : au premier essai, une ligne
+#: « In Arabic, write Modern Standard Arabic » a fait répondre en arabe une petite IA à qui on demandait du français.
 CONSIGNE = (
-    "You are a professional legal translator working between French and Arabic on Algerian legal texts "
-    "(laws, codes, contracts, court decisions).\n"
-    "Translate the text from {source} into {cible}.\n"
-    "- Use the formal register of Algerian legislation. In Arabic, write Modern Standard Arabic.\n"
+    "You are a professional legal translator. You translate Algerian legal texts (laws, codes, contracts, court "
+    "decisions) from {source} into {cible}.\n"
+    "- Write {registre}, in the formal register of Algerian legislation.\n"
     "- Translate everything. Do not summarise, explain or comment.\n"
     "- Keep numbers, dates and article references exactly as they are.\n"
-    "- Reply with the translation only."
+    "- Reply in {cible} only: the translation and nothing else."
 )
+REGISTRE = {FR: "French", AR: "Modern Standard Arabic", ANGLAIS: "English"}
 CONSIGNE_DES_TERMES = "Use these terms: {termes}."
+#: Ce qui précède la phrase dans le message : sans cela, une petite IA répond à la phrase au lieu de la traduire.
+AMORCE = "Translate into {cible}:\n\n{texte}"
 CONSIGNE_DU_LOT = (
     "\nThe user sends a JSON object: {\"phrases\": [{\"n\": 1, \"texte\": \"...\"}, ...]}. Each item is a separate "
     "sentence; some carry a \"termes\" object giving terms to use (source term: target term).\n"
@@ -223,7 +229,10 @@ class Conversation:
         self._envoi = envoi
         self._attendre = attendre
         #: Réglages de la question. Certains services en refusent un : il est alors retiré (voir ``_adapter``).
-        self._reglages: dict[str, object] = {"temperature": 0, "max_tokens": 2048 if moteur.lot == 1 else 6000}
+        # Longueur maximale d'une réponse : une phrase de loi traduite tient en quelques centaines de « jetons ».
+        # Sans cette limite, une IA qui se met à commenter occupe la machine plusieurs minutes par phrase.
+        self._reglages: dict[str, object] = {"temperature": 0,
+                                             "max_tokens": LONGUEUR_MAXIMALE if moteur.lot == 1 else 6000}
         self._derniere = 0.0
 
     def preparer(self) -> str:
@@ -250,7 +259,7 @@ class Conversation:
         if self.moteur.style == "translategemma":
             return [{"role": "user", "content": CONSIGNE_TRANSLATEGEMMA.format(
                 source=source, code_source=code_source, cible=cible, code_cible=code_cible, texte=premiere.texte)}]
-        consigne = CONSIGNE.format(source=source, cible=cible)
+        consigne = CONSIGNE.format(source=source, cible=cible, registre=REGISTRE[premiere.cible])
         if self.moteur.lot > 1:
             phrases = []
             for demande in demandes:
@@ -263,7 +272,8 @@ class Conversation:
         if premiere.termes:
             termes = "; ".join(f"« {terme} » = « {equivalent} »" for terme, equivalent in premiere.termes)
             consigne += "\n" + CONSIGNE_DES_TERMES.format(termes=termes)
-        return [{"role": "system", "content": consigne}, {"role": "user", "content": premiere.texte}]
+        return [{"role": "system", "content": consigne},
+                {"role": "user", "content": AMORCE.format(cible=cible, texte=premiere.texte)}]
 
     # ------------------------------------------------------------------ une question
     def _adapter(self, contenu: object) -> bool:
@@ -502,7 +512,7 @@ MOTEURS: tuple[Moteur, ...] = (
            remarque="Les termes du glossaire sont remplacés ; le reste de la phrase n'est pas traduit."),
     # --- sur l'ordinateur : petits modèles de traduction
     Moteur("opus-mt", "Opus-MT", LOCALE, "Université d'Helsinki", "Helsinki-NLP/opus-mt", "ctranslate2",
-           "ctranslate2", style="opus", licence="CC-BY 4.0",
+           "ctranslate2", style="opus", licence="licence libre (Apache 2.0 ou CC-BY 4.0 : à vérifier)",
            remarque="Deux petits modèles, un par sens (environ 80 Mo chacun une fois réduits)."),
     Moteur("nllb-600m", "NLLB-200 (600 M)", LOCALE, "Meta", "facebook/nllb-200-distilled-600M", "ctranslate2",
            "ctranslate2", style="nllb", licence="CC-BY-NC 4.0 (usage non commercial)",
