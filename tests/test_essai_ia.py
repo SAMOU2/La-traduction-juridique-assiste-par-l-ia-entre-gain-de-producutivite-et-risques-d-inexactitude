@@ -6,6 +6,7 @@ service répond à la place des vrais.
 """
 
 import json
+import re
 import sys
 import unicodedata
 
@@ -340,12 +341,43 @@ def test_chaque_ia_de_la_liste_peut_etre_installee_par_la_verification():
         moteurs.moteur("inconnue")
 
 
-def test_aucune_cle_n_est_ecrite_dans_les_scripts_ni_dans_la_verification():
+#: Ce à quoi ressemble une clé d'accès : celle de NVIDIA (« nvapi- » puis une soixantaine de caractères), et deux
+#: autres courantes. La fausse clé courte de tests/test_application.py (« nvapi-cle-… ») n'en est pas une.
+CLE_D_ACCES = re.compile(r"nvapi-[A-Za-z0-9_\-]{40,}|(?<![A-Za-z0-9])sk-[A-Za-z0-9]{40,}|ghp_[A-Za-z0-9]{30,}")
+#: Dossiers qui ne font pas partie du dépôt, et fichiers qui ne sont pas du texte.
+HORS_DEPOT = {".git", "build", "dist", ".venv", "venv", "env", "node_modules", "__pycache__", ".pytest_cache"}
+PAS_DU_TEXTE = {".png", ".ico", ".doc", ".docx", ".msi", ".pdf", ".pyc", ".jpg", ".jpeg", ".gif", ".zip"}
+
+
+def test_aucune_cle_d_acces_n_est_ecrite_dans_le_depot():
+    """Le dépôt est public : une clé écrite dans un fichier, quel qu'il soit, serait lue par tout le monde.
+
+    Si ce test échoue, la clé est déjà publique : supprimez-la tout de suite chez le fournisseur (pour NVIDIA,
+    sur build.nvidia.com), puis retirez-la du fichier. Une clé se range dans les « secrets » du dépôt GitHub.
+    """
     for fichier in [*DOSSIER.glob("*.py"), DOSSIER / "demande.txt", VERIFICATION]:
         texte = fichier.read_text(encoding="utf-8")
         assert "nvapi-" not in texte and "Bearer ey" not in texte and "ghp_" not in texte, fichier.name
+    # Tous les fichiers de texte du dépôt. Le message nomme le fichier, jamais la clé.
+    fautifs = []
+    for fichier in RACINE.rglob("*"):
+        if (fichier.is_file() and fichier.suffix.lower() not in PAS_DU_TEXTE
+                and not HORS_DEPOT.intersection(fichier.relative_to(RACINE).parts)
+                and CLE_D_ACCES.search(fichier.read_text(encoding="utf-8", errors="ignore"))):
+            fautifs.append(fichier.relative_to(RACINE).as_posix())
+    assert fautifs == [], f"une clé d'accès est écrite dans : {', '.join(fautifs)}"
     # La clé de NVIDIA ne vient que des secrets du dépôt.
     assert "NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}" in VERIFICATION.read_text(encoding="utf-8")
+    # Les fichiers où l'on écrit d'habitude une clé ne sont jamais envoyés au dépôt.
+    ecartes = (RACINE / ".gitignore").read_text(encoding="utf-8").split()
+    assert {".env", ".env.*", "*.enc"} <= set(ecartes)
+
+
+def test_une_cle_ecrite_dans_un_fichier_serait_reconnue():
+    """Le test précédent ne vaut que si son motif reconnaît une clé : essai sur une fausse clé, fabriquée ici."""
+    fausse = "nvapi-" + "Ab3_" * 16  # la forme d'une clé de NVIDIA, sans en être une
+    assert CLE_D_ACCES.search(f"NVIDIA_API_KEY={fausse}") and CLE_D_ACCES.search(f'cle = "{fausse}"')
+    assert not CLE_D_ACCES.search("la clé commence par « nvapi- »") and not CLE_D_ACCES.search("un risk-management")
 
 
 # ====================================================================== l'essai

@@ -334,14 +334,17 @@ téléchargé à la demande.
    internationale, tant par mois ».
 2. **Dire qui fournit la clé**, si une IA en ligne est retenue. Proposition : chaque
    utilisateur crée la sienne.
-3. **Créer une clé d'essai NVIDIA et la ranger dans le dépôt.** Sans elle, les IA en ligne ne
-   sont pas essayées.
+3. **Créer une clé d'essai NVIDIA et la ranger dans les « secrets » de GitHub.** Sans elle, les
+   IA en ligne ne sont pas essayées. La clé ne va pas dans un fichier : voir
+   [Pourquoi pas un fichier de clé](#pourquoi-pas-un-fichier-de-clé).
    1. Ouvrez <https://build.nvidia.com>, connectez-vous, puis créez une clé (« Get API Key »).
       Créez une clé neuve : celle de la version 0.6 est à supprimer.
    2. Copiez la clé. **Ne l'écrivez ni dans la conversation, ni dans un fichier, ni sur une
       capture d'écran.**
-   3. Sur la page du dépôt GitHub : « Settings », puis « Secrets and variables », puis
-      « Actions », puis « New repository secret ».
+   3. Ouvrez la page des secrets du dépôt, connecté à votre compte GitHub :
+      <https://github.com/SAMOU2/La-traduction-juridique-assiste-par-l-ia-entre-gain-de-producutivite-et-risques-d-inexactitude/settings/secrets/actions/new>.
+      Le même endroit par les menus : « Settings », « Secrets and variables », « Actions »,
+      « New repository secret ».
    4. Dans « Name », écrivez `NVIDIA_API_KEY`. Dans « Secret », collez la clé. Cliquez sur
       « Add secret ».
    5. Écrivez à l'assistant : « la clé est enregistrée ». Il relancera l'essai.
@@ -358,6 +361,31 @@ téléchargé à la demande.
 7. **Pour l'étape 3 :** si vous avez les deux fichiers PDF du Code civil (français et arabe),
    gardez-les. Le site officiel ne les propose plus, et l'édition de 2007 a sans doute la
    police ancienne qui ne se lit pas par un programme : il faudra le vérifier sur vos fichiers.
+
+## Pourquoi pas un fichier de clé
+
+Une clé s'écrit souvent dans un fichier : `.env` (en clair) ou `.enc` (chiffré). Ici, ce n'est
+pas la bonne place.
+
+- **Le dépôt est public.** Un fichier `.env` qui contient la clé serait lu par tout le monde.
+  N'importe qui pourrait alors se servir de la clé à votre nom.
+- **Un fichier chiffré ne s'ouvre qu'avec un mot de passe.** Les machines de GitHub qui font
+  l'essai devraient connaître ce mot de passe : il faudrait le ranger dans un « secret » de
+  GitHub. Cela ferait deux gestes au lieu d'un, pour la même protection.
+- **Le « secret » de GitHub est déjà ce coffre.** GitHub chiffre la clé. Personne ne peut la
+  relire ensuite : ni vous, ni l'assistant, ni un visiteur du dépôt. On peut seulement la
+  remplacer ou la supprimer. Seules les machines de l'essai la reçoivent, et GitHub la masque
+  dans leurs journaux.
+- **Deux garde-fous dans le dépôt.** Un fichier `.env` ou `.enc` posé dans le dossier du
+  projet n'est pas envoyé par l'assistant (fichier `.gitignore`). Et un test échoue si une clé
+  est écrite dans un fichier : si cela arrive, la clé est déjà publique, il faut la supprimer
+  tout de suite chez NVIDIA. Ces garde-fous n'arrêtent pas un fichier déposé à la main sur le
+  site de GitHub : n'y déposez jamais de clé.
+
+Pour l'application, plus tard (étape 4 du plan), c'est autre chose : si une IA en ligne est
+retenue, la clé de chaque utilisateur restera sur son ordinateur, chiffrée par Windows. Elle ne
+sera ni dans le dépôt, ni dans l'installeur. Une seule clé cachée dans l'application pour tous
+les utilisateurs ne serait pas protégée : le code est public, on y lirait comment l'ouvrir.
 
 ## Refaire l'essai
 
