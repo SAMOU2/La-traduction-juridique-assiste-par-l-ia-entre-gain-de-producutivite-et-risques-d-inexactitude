@@ -1,0 +1,206 @@
+[
+  {
+    "cle": "accueil",
+    "langue": "fr",
+    "titre": "Page d'accueil du site du Journal officiel",
+    "adresse": "https://www.joradp.dz/HFR/Index.htm",
+    "reponse": "HTTP 200",
+    "octets": 998,
+    "sha256": "2948242fb3204dc1250c2abf894399a8a7dbb9ce13afaa721063ac32a95a08f2",
+    "etat": "reçu, mais ce n'est pas un PDF",
+    "debut": "<html>\r\n <head>\r\n  <title>SGG Alg&eacute;rie</title>\r\n  <meta name=\"Description\" content=\"Journal Officiel de la R&eacute;publique Alg&eacute;rienne\">\r\n  <meta http-equiv=\"Content-Type\" content=\"text/",
+    "secondes": 47.4
+  },
+  {
+    "cle": "code_civil",
+    "langue": "fr",
+    "titre": "Code civil",
+    "adresse": "https://www.joradp.dz/TRV/FCivil.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 2.9
+  },
+  {
+    "cle": "code_civil",
+    "langue": "ar",
+    "titre": "القانون المدني",
+    "adresse": "https://www.joradp.dz/TRV/ACivil.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 47.6
+  },
+  {
+    "cle": "code_famille",
+    "langue": "fr",
+    "titre": "Code de la famille",
+    "adresse": "https://www.joradp.dz/TRV/FFam.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 46.8
+  },
+  {
+    "cle": "code_famille",
+    "langue": "ar",
+    "titre": "قانون الأسرة",
+    "adresse": "https://www.joradp.dz/TRV/AFam.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 47.0
+  },
+  {
+    "cle": "code_penal",
+    "langue": "fr",
+    "titre": "Code pénal",
+    "adresse": "https://www.joradp.dz/TRV/FPenal.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 1.9
+  },
+  {
+    "cle": "code_penal",
+    "langue": "ar",
+    "titre": "قانون العقوبات",
+    "adresse": "https://www.joradp.dz/TRV/APenal.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 5.3
+  },
+  {
+    "cle": "code_commerce",
+    "langue": "fr",
+    "titre": "Code de commerce",
+    "adresse": "https://www.joradp.dz/TRV/FCom.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 1.2
+  },
+  {
+    "cle": "code_commerce",
+    "langue": "ar",
+    "titre": "القانون التجاري",
+    "adresse": "https://www.joradp.dz/TRV/ACom.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 2.2
+  },
+  {
+    "cle": "procedure_civile",
+    "langue": "fr",
+    "titre": "Code de procédure civile et administrative",
+    "adresse": "https://www.joradp.dz/TRV/FPCivil.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 46.2
+  },
+  {
+    "cle": "procedure_civile",
+    "langue": "ar",
+    "titre": "قانون الإجراءات المدنية والإدارية",
+    "adresse": "https://www.joradp.dz/TRV/APCivil.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 46.1
+  },
+  {
+    "cle": "procedure_penale",
+    "langue": "fr",
+    "titre": "Code de procédure pénale",
+    "adresse": "https://www.joradp.dz/TRV/FPPenal.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 47.9
+  },
+  {
+    "cle": "procedure_penale",
+    "langue": "ar",
+    "titre": "قانون الإجراءات الجزائية",
+    "adresse": "https://www.joradp.dz/TRV/APPenal.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 2.6
+  },
+  {
+    "cle": "constitution",
+    "langue": "fr",
+    "titre": "Constitution",
+    "adresse": "https://www.joradp.dz/TRV/FConsti.pdf",
+    "reponse": "HTTP 200",
+    "octets": 234925,
+    "sha256": "5135a33b772e94612f52b61fe331d580ffb3b80bf5f7e71018ba7a4edc30c798",
+    "pages": 46,
+    "polices": {
+      "HORRNL+Times-Bold (Type1, sans encodage)": 46,
+      "XHQCZK+Times-Roman (Type1, sans encodage)": 46,
+      "AZTKEO+Times-Italic (Type1, sans encodage)": 4,
+      "UBQMKM+DamascusSemiBold (Type1, sans encodage)": 2,
+      "TURZKR+GeezaSGG-Bold (Type1, sans encodage)": 2
+    },
+    "images": 1,
+    "producteur": "Acrobat Distiller 6.0.0 pour Macintosh",
+    "createur": "",
+    "date": "D:20210102154107+01'00'",
+    "mesures": {
+      "caracteres": 112250,
+      "lettres": 88437,
+      "lettres_arabes": 720,
+      "formes_de_presentation": 0,
+      "lettres_latines": 87717,
+      "caracteres_inconnus": 0
+    },
+    "pages_sans_texte": 0,
+    "etat": "texte tiré",
+    "exemple": "=== page 1 ===\n19\nJOURNAL OFFICIEL DE LA REPUBLIQUE ALGERIENNE N° 82\n15 Joumada El Oula 1442\n30 décembre 2020\nArt. 75. — Les libertés académiques et la liberté de recherche scientifique sont garanties. \nL'Etat œuvre à la promotion et à la valorisation de la recherche scientifique au service du\ndéveloppement durable de la Nation.\nArt. 76. — Le droit à la culture est garanti.\nToute personne a un droit égal d’accès à la culture. \nL'Etat protège le patrimoine culturel national matériel et immatériel et œuvre à sa sauvegarde.\nArt. 77. — Tout citoyen a le droit de présenter à l’administration, individuellement ou\ncollectivement, des pétitions aux fins d’exposer des questions d’intérêt général ou des atteintes à\nses droits fondamentaux. \nL’administration concernée doit informer les pétitionnaires, dans un délai raisonnable, des suites\nréservées à leurs demandes.\nCHAPITRE 2\nDES DEVOIRS\nArt. 78. — Nul n'est censé ignorer la loi. \nLes lois et les règlements ne sont opposables qu’après leur publication par les voies officielles.\nToute personne est tenue de respecter la Constitution et de se conformer aux lois de la\nRépublique.\nArt. 79. — Tout citoyen a le devoir de protéger et de sauvegarder l'indépendance du pays, sa\nsouveraineté et l'intégrité de son territoire national, l'unité de son peuple, ainsi que tous les attributs\nde l'Etat.\nLa trahison, l'espionnage, le passage à l'ennemi, ainsi que toutes les infractions commises au\npréjudice de la sécurité de l'Etat, sont réprimés avec toute la rigueur de la loi.\nArt. 80. — Tout citoyen doit remplir loyalement ses obligations vis-à-vis de la collectivité\nnationale.\nL'engagement du citoyen envers la Patrie et l'obligation de contribuer à sa défense constituent\ndes devoirs sacrés et permanents.\nL'Etat garantit le respect des symboles de la Révolution, la mémoire des chouhada et la dignité\nde leurs ayants droit et des moudjahidine.\nL’Etat œuvre à la promotion de l'écriture de l'histoire de la Nation et de son enseignement aux\njeunes générations.\nArt. 81. — L'ensemble des libertés de chaque citoyen s'exerce dans le respect des droits reconnus\nà autrui par la Constitution, particulièrement dans le respect du droit à l'honneur, à la vie privée,\nà la protection de la famille et à celle de l'enfance et de la jeunesse.\n\n=== page 2 ===\n20\nJOURNAL OFFICIEL DE LA REPUBLIQUE ALGERIENNE N° 82\n15 Joumda El Oula 1442\n30 décembre 2020\nArt. 82. — Nul impôt ne peut être institué qu'en vertu de la loi.\nLes contribuables sont égaux devant l'impôt. La loi détermine les cas et les conditions\nd’exonération fiscale totale ou partielle.\nL’impôt est un devoir citoyen.\nNul impôt, contribution, taxe ou droit d'aucune sorte, ne peut être institué avec effet rétroactif.\nToute action visant à contourner l'égalité des contribuables devant l'impôt constitue une atteinte\naux intérêts de la collectivité nationale.\nLa loi sanctionne l'évasion et la fraude fiscales.\nArt. 83. — Tout citoyen a le devoir de protéger la propriété publique et les intérê",
+    "secondes": 47.6
+  },
+  {
+    "cle": "constitution",
+    "langue": "ar",
+    "titre": "الدستور",
+    "adresse": "https://www.joradp.dz/TRV/AConsti.pdf",
+    "reponse": "HTTP 200",
+    "octets": 356228,
+    "sha256": "6b4914ae40e3f5778e392f498e5423f08863c25ce3674ac812ea1c540a2c231f",
+    "pages": 44,
+    "polices": {
+      "AQDEFB+GeezaSGG-Regular (Type1, sans encodage)": 44,
+      "EIRNBP+GeezaSGG-Bold (Type1, sans encodage)": 44,
+      "MDUSIO+Times-Bold (Type1, sans encodage)": 44,
+      "PRMRLD+KufiBoldSGGAlgerie (Type1, sans encodage)": 2,
+      "NXFKIJ+DamascusSemiBold (Type1, sans encodage)": 2
+    },
+    "images": 1,
+    "producteur": "Acrobat Distiller 6.0.0 pour Macintosh",
+    "createur": "",
+    "date": "D:20210102154047+01'00'",
+    "mesures": {
+      "caracteres": 79229,
+      "lettres": 60594,
+      "lettres_arabes": 56776,
+      "formes_de_presentation": 3818,
+      "lettres_latines": 0,
+      "caracteres_inconnus": 0
+    },
+    "pages_sans_texte": 0,
+    "etat": "texte tiré",
+    "exemple": "=== page 1 ===\n18اﳉريدة الرسميّة للجمهوريّة اﳉزائريّة / العدد  2٨\n٥١ جمادى اﻷوﱃ عام 2٤٤١ هـ\n٠٣ ديسمبر سنة ٠2٠2م\nاﳌـــــادة 2\n7\n: تعمـــل الدولــة عــﲆ ضمــان إدمــاج الفئات اﶈرومــة ذات اﻻحتياجــات اﳋاصـــة ﰲ\nاﳊياة اﻻجتماعية.\nيحدد القانون شروط وكيفيات تطبيق هذا اﳊكم.\nاﳌـــــادة ٣7\n: تسهر الدولة عﲆ توفير الوسائل اﳌؤسساتية واﳌادية الكفيلة بتنمية قدرات\nالشباب، وﲢفيز طاقاتهم اﻹبداعية.\nتشجع الدولة الشباب عﲆ اﳌشاركة ﰲ اﳊياة السياسية.\nﲢمي الدولة الشباب من اﻵفات اﻻجتماعية.\nيحدد القانون شروط تطبيق هذه اﳌادة.\nاﳌـــــادة ٤7\n: حرية اﻹبداع الفكري، ﲟا ﰲ ذلك أبعاده العلمية والفنية، مضمونة.\nﻻ يمكن تقييد هذه اﳊرية إﻻّ عند اﳌساس بكرامة اﻷشخاص أو باﳌصالح العليا لﻸمة أو القيم\nوالثوابت الوطنية.\nيحمي القانون اﳊقوق اﳌترتبة عﲆ اﻹبداع الفكري.\nﰲ حالة نقل اﳊقوق الناجمة عن اﻹبداع الفكري، يمكن للدولة ﳑارسة حق الشفعة ﳊماية\nاﳌصلحة العامة.    \nاﳌـــــادة ٥7\n: اﳊريات اﻷكاديمية وحرية البحث العلمي مضمونة. \nتعمل الدولة عﲆ ترقية البحث العلمي وتثمينه خدمة للتنمية اﳌستدامة لﻸمة.\nاﳌـــــادة 6\n7\n: اﳊق ﰲ الثقافة مضمون. \nلكل شخص اﳊق ﰲ الثقافة بشكل متساوٍ مع اﻵخرين. \nﲢمي الدولة التراث الثقاﰲ الوطني اﳌادي وغير اﳌادي، وتعمل عﲆ اﳊفاظ عليه. \nاﳌـــــادة 7\n7\n: لكل مواطن اﳊق ﰲ تقدﱘ ملتمسات إﱃ اﻹدارة، بشكل فردي أو جماعي، لطرح\nانشغاﻻت تتعلق باﳌصلحة العامة أو بتصرفات ماسة بحقوقه اﻷساسية.\nيتعيّن عﲆ اﻹدارة اﳌعنية الرد عﲆ اﳌلتمسات ﰲ أجل معقول.\nالفصــــــــــــل الثانـــــــــــي\nالواجبـــــــات\nاﳌـــــادة ٨7\n: ﻻ يعذر أحد بجهل القانون. \nﻻ يُحتج بالقوانﲔ والتنظيمات إﻻّ بعد نشرها بالطرق الرسمية.\nيجب عﲆ كلّ شخص أن يحترم الدّستور، وأن يمتثل لقوانﲔ اﳉمهوريّة.\nاﳌـــــادة ٩7\n: يـــجــب عــﲆ كـلّ مـواطــن أن يــحــمـي ويــصون اســتقﻼل البــﻼد وســيـادتهــا وسﻼمة\nترابها الوطنيّ ووحدة شعبها وجميع رموز الدّولة. \nيعاقــب القانــون بكلّ صرامـــة عﲆ اﳋيانة والتجـــــسّس والوﻻء للعـــدوّ، وعﲆ جميع اﳉرائم\nاﳌرتكَبة ضدّ أمن الدّولة.\n\n=== page 2 ===\n19اﳉريدة الرسميّة للجمهوريّة اﳉزائريّة / العدد  2٨\n٥١ جمادى اﻷوﱃ عام 2٤٤١ هـ\n٠٣ ديسمبر سنة ٠2٠2م\nاﳌـــــادة ٠٨ : عﲆ كلّ مواطن أن يؤدّي بإخﻼص واجباته ﲡاه اﳌجموعة الوطنيّة. \nالتزام اﳌواطن إزاء الوطن وإجباريّة اﳌشاركة ﰲ الدّفاع عنه، واجبان مقدّسان دائمان.\nتضمن الدّولة احترام رموز الثّورة، وأرواح الشّهداء، وكرامة ذويهم، واﳌجاهدين.\nتعمل الدولة عﲆ ترقية كتابة تاريخ  اﻷمة وتعليمه لﻸجيال الناشئة.  \nاﳌـــــادة ١٨ : يمارس كل شخص جميع اﳊرّيات ﰲ إطار احترام اﳊقوق اﳌعترَف بها للغير ﰲ\nالـدّستور، ﻻسـيّـما منها احـتـرام الـحـق ﰲ الـشّرف، واﳊياة اﳋاصّة، وحماية اﻷسرة والطفولة\nوالشّباب. \nاﳌـــــادة 2٨ : ﻻ تُحدَث أيّة ضريبة إﻻّ ﲟقتضى القانون.\nكل اﳌكلفﲔ بالضريبة متساوون أمام الضريبة، ويحدد القانون حاﻻت وشروط اﻹعفاء الكﲇ\nأو اﳉزئي منها.\nالضريبة من واجبات اﳌواطنة.\nﻻ ﲢدث بأثر رجعي، أية ضريبة، أو جباية، أو رسم، أو أي حق كيفما كان نوعه.\nكل فعل يهدف إﱃ التحايل عﲆ مبدأ اﳌساواة بﲔ اﳌكلفﲔ بالضريبة، يعد مساسا ﲟصالح\nاﳌجموعة الوطنية.\nيعاقب القانون عﲆ التهرب والغش الضريبي.\nاﳌـــــادة ٣٨ : يــجــب عـــﲆ كـــل مــواطــن أن يــحــمـــي اﳌــلــكـيــة العــامــة ومــصالـــح اﳌجـموعـــة\nالوطنية، وأن يحترم ملكية الغير.\nالبــــــــــاب الثالـــــــث\nتنظيم السلطات والفصل بينها \nالفـصــــــــل اﻷول\nرئيس اﳉمهورية\nاﳌـــــا",
+    "secondes": 50.7
+  },
+  {
+    "cle": "nationalite",
+    "langue": "fr",
+    "titre": "Code de la nationalité",
+    "adresse": "https://www.joradp.dz/TRV/FNat.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 1.6
+  },
+  {
+    "cle": "nationalite",
+    "langue": "ar",
+    "titre": "قانون الجنسية",
+    "adresse": "https://www.joradp.dz/TRV/ANat.pdf",
+    "reponse": "HTTP 404",
+    "etat": "non reçu",
+    "secondes": 46.8
+  }
+]
