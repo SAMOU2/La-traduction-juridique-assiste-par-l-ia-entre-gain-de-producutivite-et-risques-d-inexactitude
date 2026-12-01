@@ -10,8 +10,10 @@ import pytest
 pytest.importorskip("PySide6")
 
 from conftest import GLOSSAIRE_D_ESSAI, RACINE
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QImage
 from PySide6.QtTest import QTest
+from test_interface_ecrans import attendre
 
 from traducteur import __version__, controle
 from traducteur.interface.details import CLES, DETAILS
@@ -142,11 +144,15 @@ def test_l_ecran_de_demarrage_est_photographie_sur_l_ecran_de_l_ordinateur(appli
     """L'image montre ce qu'il y a derrière le logo : c'est elle qui dit si le fond est transparent."""
     from traducteur.interface.demarrage import EcranDemarrage
 
-    monkeypatch.setattr(EcranDemarrage, "DUREE_MINIMALE", 600)
+    # L'écran de démarrage ne finit pas de lui-même pendant ce test : sur une machine lente, la fenêtre mettait
+    # plus de temps à se construire que l'écran n'en avait à rester, et il se fermait avant la photographie.
+    monkeypatch.setattr(EcranDemarrage, "DUREE_MINIMALE", 60_000)
     monkeypatch.setattr(controle, "MOMENT_DE_L_IMAGE_DU_DEMARRAGE", 100)
     monkeypatch.setattr(controle, "AFFICHAGES_SANS_ECRAN", ())  # les tests n'ont pas d'écran : on fait comme si
     suivi = controle.Controle(application, tmp_path)
     suivi.demarrer()
+    assert attendre(lambda: "image" in suivi.constats["demarrage"])
+    QTest.mouseClick(suivi.ecran, Qt.MouseButton.LeftButton)  # la photographie est faite : un clic ferme l'écran
     _attendre_la_fin(suivi)
 
     demarrage = _rapport(tmp_path)["demarrage"]
