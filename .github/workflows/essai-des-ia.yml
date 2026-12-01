@@ -11,8 +11,8 @@
 #   - Chaque groupe d'IA a sa machine. Les réponses sont enregistrées dans outils/essai_ia/resultats, par un
 #     commit signé « github-actions », avec les tableaux de mesures (tableaux.md).
 #
-# Clés : NVIDIA_API_KEY (service d'essai de NVIDIA) est lue dans les secrets du dépôt, si elle existe. Les modèles
-# de GitHub (« GitHub Models ») n'ont pas besoin de clé : la machine reçoit un jeton pour la durée de l'essai.
+# Clé : NVIDIA_API_KEY (service d'essai de NVIDIA) est lue dans les secrets du dépôt, si elle existe. Sans elle,
+# les IA de ce service sont notées « clé absente » et les autres sont essayées.
 name: Essai des IA
 
 on:
@@ -26,7 +26,6 @@ on:
 
 permissions:
   contents: write  # pour enregistrer les résultats dans le dépôt
-  models: read     # pour interroger les modèles de GitHub sans clé
 
 concurrency:
   group: essai-des-ia-${{ github.ref }}
@@ -178,9 +177,10 @@ jobs:
             > "$RUNNER_TEMP/llama.log" 2>&1 &
           pret=non
           for essai in $(seq 1 180); do
-            if curl -fsS http://127.0.0.1:8080/health > /dev/null 2>&1; then pret=oui; break; fi
-            if ! pgrep -f llama-server > /dev/null; then break; fi
             sleep 5
+            if curl -fsS http://127.0.0.1:8080/health > /dev/null 2>&1; then pret=oui; break; fi
+            # Le serveur s'est arrêté : inutile d'attendre.
+            if [ "$essai" -gt 3 ] && ! pgrep -f llama-server > /dev/null; then break; fi
           done
           echo "serveur prêt : $pret" | tee -a "$JOURNAL"
           tail -n 60 "$RUNNER_TEMP/llama.log" >> "$JOURNAL" || true
@@ -195,7 +195,6 @@ jobs:
         working-directory: ${{ env.PROJET }}
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           {
             echo "=== $GROUPE : $(date -u +%Y-%m-%dT%H:%M:%SZ), $(nproc) processeurs, $(free -g | awk '/^Mem:/ {print $2}') Go de mémoire"

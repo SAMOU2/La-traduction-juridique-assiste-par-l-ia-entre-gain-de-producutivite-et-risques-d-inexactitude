@@ -21,6 +21,7 @@ Ce fichier ne fait pas partie de l'application : l'application installée ne se 
 from __future__ import annotations
 
 import dataclasses
+import html
 import json
 import os
 import pathlib
@@ -42,7 +43,8 @@ SANS_IA = "sans IA"
 SEULE = "seule"  # la phrase, sans rien d'autre
 GLOSSAIRE = "glossaire"  # la phrase et les termes du glossaire qu'elle contient
 
-NOMS = {FR: ("French", "fr"), AR: ("Arabic", "ar")}
+ANGLAIS = "en"
+NOMS = {FR: ("French", "fr"), AR: ("Arabic", "ar"), ANGLAIS: ("English", "en")}
 #: Noms des deux langues pour le modèle NLLB.
 LANGUES_NLLB = {FR: "fra_Latn", AR: "arb_Arab"}
 
@@ -72,6 +74,7 @@ CONSIGNE_TRANSLATEGEMMA = (
     "the following {source} text into {cible}:\n\n\n{texte}"
 )
 
+_ARABE = re.compile("[\u0600-\u06ff]")
 _REFLEXION = re.compile(r"<think>.*?</think>", re.DOTALL)
 _CLOTURE = re.compile(r"^```[a-zA-Z]*\n|\n```$")
 
@@ -87,7 +90,8 @@ class Moteur:
     modele: str  #: nom du modèle chez le fournisseur
     installation: str  #: ce que la machine d'essai installe : « rien », « ollama », « llamacpp » ou « ctranslate2 »
     groupe: str  #: les IA d'un même groupe sont essayées l'une après l'autre, sur la même machine
-    style: str = "consigne"  #: « consigne », « riva », « translategemma », « opus », « nllb » ou « application »
+    #: « consigne », « riva-pivot », « riva-direct », « translategemma », « opus », « nllb » ou « application »
+    style: str = "consigne"
     adresse: str = ""  #: adresse du service (sans « /chat/completions »)
     variable_de_la_cle: str = ""  #: variable d'environnement qui porte la clé ; vide : aucune clé
     lot: int = 1  #: phrases envoyées par question
@@ -239,7 +243,7 @@ class Conversation:
         premiere = demandes[0]
         source, code_source = NOMS[premiere.source]
         cible, code_cible = NOMS[premiere.cible]
-        if self.moteur.style == "riva":
+        if self.moteur.style == "riva-pivot":
             # Modèle de traduction de NVIDIA : la consigne est le couple de langues, comme dans sa notice.
             return [{"role": "system", "content": f"{code_source}-{code_cible}"},
                     {"role": "user", "content": premiere.texte}]
@@ -274,8 +278,11 @@ class Conversation:
             return True
         return False
 
-    def demander(self, messages: list[dict[str, str]]) -> tuple[str, float, int]:
+    def demander(self, messages: list[dict[str, str]] | None = None, invite: str = "") -> tuple[str, float, int]:
         """Pose une question et renvoie le texte de la réponse, sa durée et le nombre d'essais.
+
+        La question est une suite de ``messages`` (forme ordinaire), ou une ``invite`` : un texte que le modèle
+        continue, pour un modèle interrogé hors de sa présentation habituelle.
 
         Lève ``Refus`` avec la raison quand aucune réponse utilisable n'est obtenue.
         """
@@ -284,10 +291,15 @@ class Conversation:
             attente = self._derniere + self.moteur.pause - time.monotonic()
             if attente > 0:
                 self._attendre(attente)
-            corps = {"model": self.moteur.modele, "messages": messages, **self._reglages}
+            if invite:
+                chemin = "/completions"
+                corps = {"model": self.moteur.modele, "prompt": invite, "stop": ["</s>"], **self._reglages}
+            else:
+                chemin = "/chat/completions"
+                corps = {"model": self.moteur.modele, "messages": messages, **self._reglages}
             debut = time.monotonic()
             try:
-                code, contenu, entetes = self._envoi(self.moteur.adresse.rstrip("/") + "/chat/completions", corps,
+                code, contenu, entetes = self._envoi(self.moteur.adresse.rstrip("/") + chemin, corps,
                                                      self._cle, self.moteur.delai)
             except (TimeoutError, urllib.error.URLError, OSError) as erreur:
                 self._derniere = time.monotonic()
@@ -297,7 +309,8 @@ class Conversation:
             self._derniere = time.monotonic()
             if code == 200 and isinstance(contenu, dict):
                 try:
-                    texte = contenu["choices"][0]["message"]["content"]
+                    choix = contenu["choices"][0]
+                    texte = choix["text"] if invite else choix["message"]["content"]
                 except (KeyError, IndexError, TypeError):
                     texte = None
                 if isinstance(texte, str) and nettoyer(texte):
@@ -325,7 +338,12 @@ class Conversation:
         for debut in range(0, len(demandes), taille):
             lot = demandes[debut:debut + taille]
             try:
-                texte, duree, essais = self.demander(self.messages(lot))
+                if self.moteur.style == "riva-pivot":
+                    texte, duree, essais = self._par_l_anglais(lot[0])
+                elif self.moteur.style == "riva-direct":
+                    texte, duree, essais = self.demander(invite=invite_riva(lot[0]))
+                else:
+                    texte, duree, essais = self.demander(self.messages(lot))
             except Refus as refus:
                 for demande in lot:
                     reponses[demande.numero] = Reponse(None, None, self.ESSAIS, str(refus))
@@ -342,6 +360,26 @@ class Conversation:
                     reponses[demande.numero] = Reponse(None, None, essais,
                                                        f"phrase absente de la réponse : {_extrait(texte, 160)}")
         return [reponses[demande.numero] for demande in demandes]
+
+    def _par_l_anglais(self, demande: Demande) -> tuple[str, float, int]:
+        """Traduit en deux fois, par l'anglais : le modèle Riva Translate ne connaît que les couples de langues
+        dont l'une est l'anglais (« fr-en », « en-ar »…). Le temps est celui des deux traductions."""
+        anglais, premiere, essais = self.demander(self.messages([Demande(0, demande.texte, demande.source, ANGLAIS)]))
+        texte, seconde, autres = self.demander(self.messages([Demande(0, anglais, ANGLAIS, demande.cible)]))
+        return texte, premiere + seconde, max(essais, autres)
+
+
+def invite_riva(demande: Demande) -> str:
+    """La question posée au modèle Riva Translate pour traduire sans passer par l'anglais.
+
+    C'est la présentation que le modèle a apprise (voir sa notice : « Chat Template Structure »), écrite à la
+    main avec deux langues qu'il n'a pas apprises ensemble : un usage hors notice, essayé pour savoir. Le signe
+    de début de texte (« <s> ») est ajouté par le logiciel qui fait tourner le modèle.
+    """
+    source, cible = NOMS[demande.source][0], NOMS[demande.cible][0]
+    return (f"System\nYou are an expert at translating text from {source} to {cible}.</s>\n"
+            f"<s>User\nWhat is the {cible} translation of the sentence: {demande.texte.strip()}</s>\n"
+            "<s>Assistant\n")
 
 
 # ---------------------------------------------------------------------- modèles de traduction sur l'ordinateur
@@ -395,7 +433,8 @@ class TraducteurLocal:
                                               max_decoding_length=512)[0].hypotheses[0]
         if prefixe:
             resultat = resultat[1:]  # le nom de la langue, que le modèle écrit en premier
-        return decoupeur.decode(decoupeur.convert_tokens_to_ids(resultat), skip_special_tokens=True).strip()
+        texte = decoupeur.decode(decoupeur.convert_tokens_to_ids(resultat), skip_special_tokens=True).strip()
+        return remettre_la_ponctuation(texte) if self.moteur.style == "opus" else texte
 
     def traduire(self, demandes: Sequence[Demande]) -> list[Reponse]:
         reponses = []
@@ -410,6 +449,14 @@ class TraducteurLocal:
             except Exception as erreur:  # une phrase qui échoue n'arrête pas les autres
                 reponses.append(Reponse(None, None, 1, f"{type(erreur).__name__} : {erreur}"[:300]))
         return reponses
+
+
+def remettre_la_ponctuation(texte: str) -> str:
+    """Le texte d'un modèle Opus-MT tel qu'on l'écrit : ces modèles rendent « l &apos; exercice » pour
+    « l'exercice ». Toute application qui les emploie fait cette remise en forme."""
+    texte = html.unescape(texte)
+    texte = re.sub(r"(\w) ?' ?(\w)", r"\1'\2", texte)
+    return re.sub(r" +([.,;:!?])(?= |$)", r"\1", texte) if not _ARABE.search(texte) else texte
 
 
 def phrases_de(texte: str) -> list[str]:
@@ -441,40 +488,65 @@ class GlossaireSeul:
 
 # ---------------------------------------------------------------------- la liste des IA
 ADRESSE_NVIDIA = "https://integrate.api.nvidia.com/v1"
-ADRESSE_GITHUB = "https://models.github.ai/inference"
 ADRESSE_OLLAMA = "http://127.0.0.1:11434/v1"
 ADRESSE_LLAMACPP = "http://127.0.0.1:8080/v1"
 CLE_NVIDIA = "NVIDIA_API_KEY"
-CLE_GITHUB = "GITHUB_TOKEN"
+RIVA_LOCAL = "bankiel-nv/Riva-Translate-4B-Instruct-v2-GGUF"
+ESSAI_NVIDIA = ("Les conditions du service d'essai de NVIDIA ne permettent pas de mettre ses réponses à la "
+                "disposition d'autres personnes : seules les mesures sont gardées.")
 
 MOTEURS: tuple[Moteur, ...] = (
     # --- point de départ : l'application d'aujourd'hui
     Moteur("glossaire-seul", "L'application aujourd'hui (glossaire seul, sans IA)", SANS_IA, "ce projet", "",
            "rien", "sans-ia", style="application",
            remarque="Les termes du glossaire sont remplacés ; le reste de la phrase n'est pas traduit."),
-    # --- sur l'ordinateur : modèles de traduction
+    # --- sur l'ordinateur : petits modèles de traduction
     Moteur("opus-mt", "Opus-MT", LOCALE, "Université d'Helsinki", "Helsinki-NLP/opus-mt", "ctranslate2",
            "ctranslate2", style="opus", licence="CC-BY 4.0",
-           remarque="Deux petits modèles, un par sens (environ 300 Mo chacun avant réduction)."),
+           remarque="Deux petits modèles, un par sens (environ 80 Mo chacun une fois réduits)."),
     Moteur("nllb-600m", "NLLB-200 (600 M)", LOCALE, "Meta", "facebook/nllb-200-distilled-600M", "ctranslate2",
-           "ctranslate2", style="nllb", licence="CC-BY-NC 4.0 (usage non commercial)"),
+           "ctranslate2", style="nllb", licence="CC-BY-NC 4.0 (usage non commercial)",
+           remarque="600 Mo une fois réduit."),
     Moteur("nllb-1300m", "NLLB-200 (1,3 Md)", LOCALE, "Meta", "facebook/nllb-200-distilled-1.3B", "ctranslate2",
-           "ctranslate2", style="nllb", licence="CC-BY-NC 4.0 (usage non commercial)"),
-    # --- sur l'ordinateur : modèles servis par Ollama
+           "ctranslate2-grand", style="nllb", licence="CC-BY-NC 4.0 (usage non commercial)",
+           remarque="1,3 Go une fois réduit."),
+    # --- sur l'ordinateur : modèles de 4 milliards de paramètres (environ 3 Go à télécharger)
     Moteur("translategemma-4b", "TranslateGemma 4B", LOCALE, "Google", "translategemma:4b", "ollama",
            "ollama-translategemma-4b", style="translategemma", adresse=ADRESSE_OLLAMA, delai=600,
-           licence="Conditions d'utilisation de Gemma", remarque="3,3 Go à télécharger."),
-    Moteur("riva-translate-local", "Riva Translate 4B v2, sur l'ordinateur", LOCALE, "NVIDIA",
-           "bankiel-nv/Riva-Translate-4B-Instruct-v2-GGUF", "llamacpp", "llamacpp-riva-translate",
-           style="riva", adresse=ADRESSE_LLAMACPP, delai=600, licence="NVIDIA Open Model License",
-           remarque="Le modèle de traduction de NVIDIA, téléchargé sur l'ordinateur (environ 2,8 Go)."),
-    # --- en ligne : NVIDIA (build.nvidia.com), avec une clé
-    Moteur("nvidia-riva-translate", "Riva Translate 4B v2, chez NVIDIA", TRADUCTION, "NVIDIA",
-           "nvidia/riva-translate-4b-instruct-v2", "rien", "nvidia", style="riva", adresse=ADRESSE_NVIDIA,
+           licence="Conditions d'utilisation de Gemma", remarque="Modèle fait pour traduire. 3,3 Go."),
+    Moteur("gemma3-4b", "Gemma 3 4B", LOCALE, "Google", "gemma3:4b", "ollama", "ollama-gemma3-4b",
+           adresse=ADRESSE_OLLAMA, delai=600, avec_glossaire=True, licence="Conditions d'utilisation de Gemma",
+           remarque="IA généraliste : elle suit une consigne, on peut lui donner les termes du glossaire. 3,3 Go."),
+    Moteur("gemma3-12b", "Gemma 3 12B", LOCALE, "Google", "gemma3:12b", "ollama", "ollama-gemma3-12b",
+           adresse=ADRESSE_OLLAMA, delai=900, licence="Conditions d'utilisation de Gemma",
+           remarque="IA généraliste plus grande : 8 Go à télécharger, 16 Go de mémoire conseillés."),
+    Moteur("riva-translate-local", "Riva Translate 4B v2, sur l'ordinateur, par l'anglais", LOCALE, "NVIDIA",
+           RIVA_LOCAL, "llamacpp", "llamacpp-riva-pivot", style="riva-pivot", adresse=ADRESSE_LLAMACPP, delai=600,
+           licence="NVIDIA Open Model License",
+           remarque="Le modèle ne connaît que les couples de langues avec l'anglais : deux traductions à la suite "
+                    "(français, anglais, arabe). 2,8 Go."),
+    Moteur("riva-translate-direct", "Riva Translate 4B v2, sur l'ordinateur, sans l'anglais (hors notice)", LOCALE,
+           "NVIDIA", RIVA_LOCAL, "llamacpp", "llamacpp-riva-direct", style="riva-direct", adresse=ADRESSE_LLAMACPP,
+           delai=600, licence="NVIDIA Open Model License",
+           remarque="Le même modèle, interrogé directement du français vers l'arabe : un usage que sa notice ne "
+                    "prévoit pas."),
+    # --- en ligne, chez NVIDIA (build.nvidia.com), avec une clé d'essai
+    Moteur("nvidia-riva-translate", "Riva Translate 4B v2, chez NVIDIA, par l'anglais", TRADUCTION, "NVIDIA",
+           "nvidia/riva-translate-4b-instruct-v2", "rien", "nvidia", style="riva-pivot", adresse=ADRESSE_NVIDIA,
            variable_de_la_cle=CLE_NVIDIA, pause=1.6, delai=60, textes_publics=False,
-           licence="Service d'essai de NVIDIA",
-           remarque="Les conditions du service d'essai ne permettent pas de mettre ses réponses à la disposition "
-                    "d'autres personnes : seules les mesures sont gardées."),
+           licence="Service d'essai de NVIDIA", remarque=ESSAI_NVIDIA),
+    Moteur("nvidia-mistral-large", "Mistral Large 4, chez NVIDIA", GENERALISTE, "NVIDIA (modèle de Mistral AI)",
+           "mistralai/mistral-large-4-1t-a52b", "rien", "nvidia", adresse=ADRESSE_NVIDIA,
+           variable_de_la_cle=CLE_NVIDIA, pause=1.6, delai=90, avec_glossaire=True, textes_publics=False,
+           licence="Service d'essai de NVIDIA", remarque=ESSAI_NVIDIA),
+    Moteur("nvidia-nemotron-ultra", "Nemotron 3 Ultra, chez NVIDIA", GENERALISTE, "NVIDIA",
+           "nvidia/nemotron-3-ultra-550b-a55b", "rien", "nvidia", adresse=ADRESSE_NVIDIA,
+           variable_de_la_cle=CLE_NVIDIA, pause=1.6, delai=90, avec_glossaire=True, textes_publics=False,
+           licence="Service d'essai de NVIDIA", remarque=ESSAI_NVIDIA),
+    Moteur("nvidia-gemma-12b", "Gemma 3 12B, chez NVIDIA", GENERALISTE, "NVIDIA (modèle de Google)",
+           "google/gemma-3-12b-it", "rien", "nvidia", adresse=ADRESSE_NVIDIA,
+           variable_de_la_cle=CLE_NVIDIA, pause=1.6, delai=90, avec_glossaire=True, textes_publics=False,
+           licence="Service d'essai de NVIDIA", remarque=ESSAI_NVIDIA),
 )
 
 

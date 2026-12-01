@@ -9,7 +9,7 @@ Quatre commandes :
 
     python outils/essai_ia/essai.py matrice              les machines à lancer, d'après demande.txt
     python outils/essai_ia/essai.py traduire --moteur X  fait traduire les phrases par l'IA « X »
-    python outils/essai_ia/essai.py catalogues           note les modèles que les services proposent
+    python outils/essai_ia/essai.py catalogues           note les modèles que propose le service de NVIDIA
     python outils/essai_ia/essai.py mesurer              calcule les mesures et écrit le tableau
 
 - Les phrases d'essai sont dans ``corpus.csv`` : des phrases de textes officiels, en français et en arabe.
@@ -226,12 +226,13 @@ def matrice(mots: Sequence[str]) -> list[dict]:
 
 # ---------------------------------------------------------------------- les catalogues des services
 def noter_les_catalogues(sortie: pathlib.Path, envoi=catalogue_des_moteurs.envoyer) -> dict:
-    """Note les modèles que proposent GitHub Models et NVIDIA : leurs noms changent souvent."""
+    """Note les modèles que propose le service d'essai de NVIDIA : leurs noms changent souvent.
+
+    (Le service « GitHub Models », qui se passait de clé, a fermé le 30 juillet 2026.)
+    """
     sortie.mkdir(parents=True, exist_ok=True)
     constats: dict = {"date": circonstances()["date"]}
     demandes = {
-        "github": ("https://models.github.ai/catalog/models", os.environ.get(catalogue_des_moteurs.CLE_GITHUB, ""),
-                   {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}),
         "nvidia": (catalogue_des_moteurs.ADRESSE_NVIDIA + "/models",
                    os.environ.get(catalogue_des_moteurs.CLE_NVIDIA, ""), {}),
     }
@@ -386,6 +387,8 @@ def comparer_avec_sacrebleu(corpus: Sequence[Phrase], resultats: Sequence[dict])
             pire = max(pire, abs(outil.corpus_score(hypotheses, [references]).score
                                  - mesures.ressemblance(hypotheses, references)))
             calculs += 1
+    if not calculs:
+        return "Aucune traduction à mesurer : calcul non comparé à sacreBLEU."
     return (f"Calcul comparé à sacreBLEU {sacrebleu.__version__} ({outil.get_signature()}) sur {calculs} ensembles "
             f"de phrases : écart maximal {pire:.2e}.")
 

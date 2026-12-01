@@ -152,27 +152,42 @@ def lignes_utiles(texte: str, langue: str) -> list[str]:
     if langue == "ar":
         texte = reparer_l_arabe(texte)
     lignes: list[str] = []
-    depuis_la_marque = 99
+    en_tete = False  # vrai tant qu'on lit l'en-tête de la page
+    lues = 0
     for ligne in texte.split("\n"):
         ligne = ligne.strip()
         if MARQUE_DE_PAGE.match(ligne):
-            depuis_la_marque = 0
+            en_tete, lues = True, 0
             continue
-        depuis_la_marque += 1
-        if depuis_la_marque <= 5 and _est_un_en_tete(ligne, langue):
-            continue
+        if en_tete:
+            lues += 1
+            if lues <= EN_TETE_MAXIMAL and _est_un_en_tete(ligne, langue):
+                continue
+            en_tete = False  # première ligne du texte : l'en-tête est fini
         if ligne:
             lignes.append(ligne)
     return lignes
 
 
+#: Nombre maximal de lignes d'un en-tête de page (le PDF arabe le coupe parfois en six morceaux).
+EN_TETE_MAXIMAL = 8
+_CALENDRIER = re.compile(
+    r"(^|[\s\d])(ه|م|عام|سنة|محرم|صفر|ربيع|جمادى|رجب|شعبان|رمضان|شوال|ذو|يناير|جانفي|فبراير|فيفري|مارس|أبريل|"
+    r"مايو|ماي|يونيو|جوان|يوليو|جويلية|غشت|أوت|سبتمبر|أكتوبر|نوفمبر|ديسمبر)([\s\d]|$)")
+
+
 def _est_un_en_tete(ligne: str, langue: str) -> bool:
+    """Vrai pour une ligne d'en-tête de page : numéro de page, titre du Journal officiel, dates."""
     if not ligne or ligne.isdigit():
         return True
     if langue == "fr":
         return ("JOURNAL OFFICIEL" in ligne.upper() or bool(re.fullmatch(r"\d{1,2}(er)?\s+\D+\s+\d{4}", ligne)))
     simple = sans_diacritiques(ligne)
-    return "الجريدة الرسمية" in simple or bool(re.search(r"(عام\s*\d+\s*ه|سنة\s*\d+\s*م)\s*\d*$", simple))
+    if "الجريدة الرسمية" in simple:
+        return True
+    # Un morceau de date : court, avec un chiffre et un mot du calendrier. Jamais un début d'article.
+    return (len(simple) <= 32 and not simple.startswith("المادة") and any(c.isdigit() for c in simple)
+            and bool(_CALENDRIER.search(simple)))
 
 
 # ---------------------------------------------------------------------- articles et alinéas

@@ -9,13 +9,18 @@
 #   - « limite : 6 » : ne traduire que les six premières phrases, pour essayer une installation ;
 #   - « passage : 2 » : ne sert qu'à changer ce fichier, pour relancer le même essai.
 
-passage : 1
-limite : 6
+passage : 2
 
 catalogues
 glossaire-seul
 opus-mt
 nllb-600m
+nllb-1300m
 translategemma-4b
+gemma3-4b
 riva-translate-local
+riva-translate-direct
 nvidia-riva-translate
+nvidia-mistral-large
+nvidia-nemotron-ultra
+nvidia-gemma-12b
