@@ -15,10 +15,12 @@
 # les IA de ce service sont notées « clé absente » et les autres sont essayées.
 name: Essai des IA
 
+# L'essai démarre de lui-même sur les branches de travail (« arena/... ») seulement. Sur la branche principale,
+# il ne démarre qu'à la main et n'enregistre rien dans le dépôt : rien n'entre dans la branche principale sans
+# passer par une « pull request ». Ses résultats se lisent alors dans le résumé de la vérification.
 on:
   push:
     branches:
-      - main
       - 'arena/**'
     paths:
       - 'outils/essai_ia/demande.txt'
@@ -256,6 +258,19 @@ jobs:
         working-directory: ${{ env.PROJET }}
         run: |
           ls -la "$RUNNER_TEMP/recus" || { echo "Aucun résultat reçu."; exit 0; }
+          case "$GITHUB_REF_NAME" in
+            arena/*) ;;
+            *)
+              # Hors d'une branche de travail, rien n'est enregistré : les résultats restent dans ce résumé et
+              # dans les fichiers gardés par les machines (« Artifacts »).
+              git fetch --quiet --depth 1 origin "$GITHUB_REF_NAME"
+              git checkout --quiet --detach FETCH_HEAD
+              mkdir -p outils/essai_ia/resultats
+              cp "$RUNNER_TEMP"/recus/* outils/essai_ia/resultats/
+              python outils/essai_ia/essai.py mesurer >> "$GITHUB_STEP_SUMMARY"
+              echo "Branche $GITHUB_REF_NAME : les résultats ne sont pas enregistrés dans le dépôt."
+              exit 0 ;;
+          esac
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           enregistre=non

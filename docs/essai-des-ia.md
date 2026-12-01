@@ -327,7 +327,8 @@ demande.
 ## Refaire l'essai
 
 - Les IA à essayer sont écrites dans `outils/essai_ia/demande.txt`, une par ligne. L'essai
-  démarre sur GitHub quand ce fichier change : onglet « Actions », « Essai des IA ».
+  démarre sur GitHub quand ce fichier change sur une branche de travail : onglet « Actions »,
+  « Essai des IA ». Sur la branche principale, il ne démarre qu'à la main et n'enregistre rien.
 - Chaque groupe d'IA a sa machine. À la fin, un commit signé « github-actions » enregistre dans
   `outils/essai_ia/resultats` : les réponses de chaque IA (`<nom>.json`), les tableaux
   (`tableaux.md`), la feuille de lecture (`lecture.md`) et un journal par machine.
