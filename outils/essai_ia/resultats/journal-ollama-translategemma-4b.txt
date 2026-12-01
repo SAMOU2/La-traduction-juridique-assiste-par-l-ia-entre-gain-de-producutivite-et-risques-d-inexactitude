@@ -1,0 +1,30 @@
+{"version":"0.40.19"}
+  Model
+    architecture        gemma3         
+    parameters          4.3B           
+    context length      131072         
+    embedding length    2560           
+    quantization        Q4_K_M         
+    template source     go_template    
+
+  Capabilities
+    completion    
+    vision        
+
+  Parameters
+    stop     "<end_of_turn>"    
+    top_k    64                 
+    top_p    0.95               
+
+  License
+    Gemma Terms of Use                  
+    Last modified: February 21, 2024    
+    ...                                 
+
+NAME                 ID              SIZE      MODIFIED               
+translategemma:4b    c49d986b0764    3.3 GB    Less than a second ago    
+=== ollama-translategemma-4b : 2026-12-01T20:16:01Z, 4 processeurs, 15 Go de mémoire
+IA « translategemma-4b » :
+  translategemma-4b, du français vers l'arabe, variante « seule » : 6 réponses sur 6
+  translategemma-4b, de l'arabe vers le français, variante « seule » : 6 réponses sur 6
+  état : fait ; 12 traductions sur 12

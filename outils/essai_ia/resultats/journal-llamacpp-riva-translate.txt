@@ -1,0 +1,8 @@
+serveur : /home/runner/work/_temp/llama/llama-b12900/llama-server
+serveur prêt : non
+
+=== llamacpp-riva-translate : 2026-12-01T20:14:30Z, 4 processeurs, 15 Go de mémoire
+IA « riva-translate-local » :
+  riva-translate-local, du français vers l'arabe, variante « seule » : 6 réponses sur 6
+  riva-translate-local, de l'arabe vers le français, variante « seule » : 6 réponses sur 6
+  état : fait ; 12 traductions sur 12

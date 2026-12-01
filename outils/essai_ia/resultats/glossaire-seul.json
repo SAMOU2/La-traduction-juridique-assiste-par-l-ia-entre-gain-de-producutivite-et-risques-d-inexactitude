@@ -1,0 +1,156 @@
+{
+ "moteur": {
+  "cle": "glossaire-seul",
+  "nom": "L'application aujourd'hui (glossaire seul, sans IA)",
+  "sorte": "sans IA",
+  "fournisseur": "ce projet",
+  "modele": "",
+  "installation": "rien",
+  "groupe": "sans-ia",
+  "style": "application",
+  "adresse": "",
+  "variable_de_la_cle": "",
+  "lot": 1,
+  "pause": 0.0,
+  "delai": 120,
+  "avec_glossaire": false,
+  "textes_publics": true,
+  "licence": "",
+  "remarque": "Les termes du glossaire sont remplacés ; le reste de la phrase n'est pas traduit."
+ },
+ "passage": {
+  "date": "2026-12-01T20:14:29Z",
+  "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46735356113",
+  "commit": "ff10d64"
+ },
+ "etat": "fait",
+ "corpus": {
+  "empreinte": "75e781244f264be3",
+  "phrases": 60,
+  "limite": 6
+ },
+ "traductions": [
+  {
+   "numero": 1,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "L'Algérie مصنف au renforcement de la coopération internationale et au développement des relations amicales entre الدول، sur la base de المساواة، de المصلحة mutuel et de عدم التدخل في الشؤون الداخلية. Elle souscrit aux المبادئ et objectifs de ميثاق منظمة الأمم المتحدة.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 2,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "القانون peut en interdire ou en limiter l'exercice dans les domaines de دفاع وطني et de sécurité، ou pour tous خدمات ou activités publics d'مصلحة vital pour الأمة.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 3,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "L'ensemble حريات de chaque مواطن s'exerce dans le respect حقوق reconnus à autrui par الدستور، particulièrement dans le respect du الحق في الشرف، à الحياة الخاصة، à حماية الأسرة et à celle de l'enfance et de la jeunesse.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 4,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Les modalités d’انتخاب النواب et celles relatives à الانتخاب ou à تعيين أعضاء مجلس الأمة، شروط قابلية الانتخاب، le régime عدم القابلية للانتخاب et تنافٍ et le régime تعويضة برلمانية sont fixés par قانون عضوي.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 5,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المحكمة العليا constitue الهيئة régulateur de l'activité مجالس قضائية et محاكم.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 6,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Il est pourvu aux fonctions judiciaires spécifiques par مرسوم رئاسي après avis conforme du المجلس الأعلى للقضاء.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 1,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تعمل الجزائر من أجل دعم التعاون الدولي, وتنمية العلاقات الودية بين les États, على أساس l’égalité, و l’intérêt المتبادلة, و la non-ingérence dans les affaires intérieures. وتتبنّى les principes de la charte de l’Organisation des Nations Unies وأهدافه.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 2,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يمكن أن يمنع la loi ممارسة هذا le droit, أو يجعل حدودا لممارسته في ميادين la défense nationale والأمن, أو في جميع les services أو الأنشطة العموميّة ذات l’intérêt الحيويّة لـ la nation.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 3,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يمارس كل personne جميع les libertés في إطار احترام les droits المعترف بها للغير في la constitution, لاسيّما منها احترام le droit à l'honneur, و la vie privée, و la protection de la famille والطفولة والشّباب.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 4,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تحدد كيفيات l’élection des députés وكيفيات l’élection des membres du Conseil de la Nation أو leur désignation, و conditions قابليّتهم لـ l’élection, ونظام عدم قابليّتهم لـ l’élection, و les cas d'incompatibilité, ونظام les réparations البرلمانية, بموجب loi organique.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 5,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تمثل la Cour suprême l’organe المقومة لأعمال les cours و les tribunaux.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 6,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يتم la désignation في الوظائف القضائية النوعية بموجب décret présidentiel بعد رأي مطابق لـ le Conseil supérieur de la magistrature.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  }
+ ]
+}

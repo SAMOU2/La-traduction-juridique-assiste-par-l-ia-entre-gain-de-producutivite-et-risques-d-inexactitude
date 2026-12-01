@@ -1,0 +1,156 @@
+{
+ "moteur": {
+  "cle": "nllb-600m",
+  "nom": "NLLB-200 (600 M)",
+  "sorte": "IA installée sur l'ordinateur",
+  "fournisseur": "Meta",
+  "modele": "facebook/nllb-200-distilled-600M",
+  "installation": "ctranslate2",
+  "groupe": "ctranslate2",
+  "style": "nllb",
+  "adresse": "",
+  "variable_de_la_cle": "",
+  "lot": 1,
+  "pause": 0.0,
+  "delai": 120,
+  "avec_glossaire": false,
+  "textes_publics": true,
+  "licence": "CC-BY-NC 4.0 (usage non commercial)",
+  "remarque": ""
+ },
+ "passage": {
+  "date": "2026-12-01T20:15:57Z",
+  "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46735356113",
+  "commit": "ff10d64"
+ },
+ "etat": "fait",
+ "corpus": {
+  "empreinte": "75e781244f264be3",
+  "phrases": 60,
+  "limite": 6
+ },
+ "traductions": [
+  {
+   "numero": 1,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تعمل الجزائر على تعزيز التعاون الدولي وتطوير العلاقات الصداقية بين الدول، على أساس المساواة والمصلحة المشتركة وعدم التدخل في الشؤون الداخلية. إنها تتفق مع مبادئ وأهداف ميثاق الأمم المتحدة.",
+   "secondes": 4.055,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 2,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "القانون قد يحظر أو يحد من ممارستها في مجالات الدفاع الوطني والأمن أو في جميع الخدمات أو الأنشطة العامة ذات الصلة الحيوية للأمة.",
+   "secondes": 1.681,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 3,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "جميع حريات كل مواطن تمارس مع احترام الحقوق التي يعترف بها الدستور للآخرين، وخاصة مع احترام الحق في الشرف والحياة الخاصة وحماية الأسرة وحماية الأطفال والشباب.",
+   "secondes": 1.928,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 4,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُحدد شروط انتخاب النواب والشروط المتعلقة بالانتخاب أو تعيين أعضاء مجلس الأمة، وشروط الكفاءة، ونظام عدم الكفاءة وعدم التوافق، ونظام التعويضات البرلمانية من خلال قانون عضوي.",
+   "secondes": 2.362,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 5,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المحكمة العليا هي الهيئة المنظمة للعمل في المحاكم والمحاكم.",
+   "secondes": 0.849,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 6,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يتم توفير الوظائف القضائية المحددة بواسطة مرسوم رئاسي بعد موافقة المجلس الأعلى للقضاء.",
+   "secondes": 1.231,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 1,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'Algérie travaille pour soutenir la coopération internationale et le développement des relations amicales entre les pays, sur la base de l'égalité, des intérêts mutuels et de l'intervention intérieure. Elle adopte les principes et les objectifs de la Charte des Nations Unies.",
+   "secondes": 3.785,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 2,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La loi peut interdire l'exercice de ce droit, ou limiter son exercice dans les domaines de la défense nationale et de la sécurité, ou dans tous les services ou activités publiques d'intérêt vital pour la nation.",
+   "secondes": 1.878,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 3,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Chacun exerce toutes les libertés dans le cadre du respect des droits reconnus par la Constitution aux autres, notamment le droit à l'honneur, à la vie privée, à la protection de la famille, de l'enfance et de la jeunesse.",
+   "secondes": 2.182,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 4,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Détermine comment les députés sont élus et comment les membres du Conseil de la Nation sont élus ou nommés, les conditions d'élection, le régime de non-élection, les situations de concurrence et le régime des indemnités parlementaires, en vertu d'une loi parlementaire.",
+   "secondes": 2.619,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 5,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La Cour suprême est l'organe constitutif des tribunaux et des tribunaux.",
+   "secondes": 0.766,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 6,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les fonctions judiciaires qualifiées sont nommées par décret présidentiel après un avis conforme du Conseil suprême de la justice.",
+   "secondes": 1.182,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "moteur": {
+  "cle": "riva-translate-local",
+  "nom": "Riva Translate 4B v2, sur l'ordinateur",
+  "sorte": "IA installée sur l'ordinateur",
+  "fournisseur": "NVIDIA",
+  "modele": "bankiel-nv/Riva-Translate-4B-Instruct-v2-GGUF",
+  "installation": "llamacpp",
+  "groupe": "llamacpp-riva-translate",
+  "style": "riva",
+  "adresse": "http://127.0.0.1:8080/v1",
+  "variable_de_la_cle": "",
+  "lot": 1,
+  "pause": 0.0,
+  "delai": 600,
+  "avec_glossaire": false,
+  "textes_publics": true,
+  "licence": "NVIDIA Open Model License",
+  "remarque": "Le modèle de traduction de NVIDIA, téléchargé sur l'ordinateur (environ 2,8 Go)."
+ },
+ "passage": {
+  "date": "2026-12-01T20:14:32Z",
+  "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46735356113",
+  "commit": "ff10d64"
+ },
+ "etat": "fait",
+ "corpus": {
+  "empreinte": "75e781244f264be3",
+  "phrases": 60,
+  "limite": 6
+ },
+ "traductions": [
+  {
+   "numero": 1,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Algeria is working to strengthen international cooperation and develop friendly relations among States, on the basis of equality, mutual interest and non-interference in the internal affairs of other States. It subscribes to the principles and objectives of the Charter of the United Nations.",
+   "secondes": 9.544,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 2,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "The law may prohibit or restrict the exercise of this right in the fields of national defence and security, or for all public services or activities of vital interest to the nation.",
+   "secondes": 6.02,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 3,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "All the freedoms of each citizen shall be exercised in accordance with the rights recognized to others by the Constitution, in particular the right to honour, to privacy, to the protection of the family and to the protection of children and young people.",
+   "secondes": 8.654,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 4,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "The procedures for the election of deputies and those relating to the election or appointment of members of the National Council, the conditions of eligibility, the rules on ineligibility and incompatibility, and the system of parliamentary allowances shall be laid down by an organic law.",
+   "secondes": 9.777,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 5,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "The Supreme Court is the regulatory body for the activities of the courts and tribunals.",
+   "secondes": 3.242,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 6,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "It is provided with specific judicial functions by presidential decree, following the consent of the Superior Council of the Judiciary.",
+   "secondes": 4.302,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 1,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Algeria is committed to supporting international cooperation and the development of friendly relations among States, on the basis of equality, mutual interest and non-interference in internal affairs. It upholds the principles and objectives of the Charter of the United Nations.",
+   "secondes": 9.033,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 2,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "The law may prohibit the exercise of this right or impose limits on its exercise in the fields of national defence and security, or in all public services or activities of vital interest to the nation.",
+   "secondes": 6.86,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 3,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Everyone shall exercise all freedoms within the framework of respect for the rights recognized to others in the Constitution, in particular respect for the right to honour, privacy, and the protection of the family, children, and youth.",
+   "secondes": 7.743,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 4,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "The methods of election of deputies and of election or appointment of members of the National Assembly, the conditions of eligibility, the system of ineligibility, the cases of incompatibility, and the system of parliamentary allowances shall be determined by an organic law.",
+   "secondes": 9.068,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 5,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "The Supreme Court represents the governing body of the Judicial Councils and Courts.",
+   "secondes": 2.821,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 6,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Judicial posts of a specific nature shall be appointed by presidential decree, following an opinion of the Supreme Council of the Judiciary.",
+   "secondes": 4.604,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  }
+ ],
+ "preparation": "première question : « Bonjour. » en 1.1 s"
+}
