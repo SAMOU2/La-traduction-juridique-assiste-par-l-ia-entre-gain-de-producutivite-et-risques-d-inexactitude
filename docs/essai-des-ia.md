@@ -12,23 +12,24 @@ en ligne (elles attendent une clé) et la lecture des traductions par une person
   sur des machines de GitHub ; deux d'entre elles ont été interrogées de deux façons. Sans clé,
   sans rien payer, sans qu'un texte quitte la machine.
 - **Toutes font beaucoup mieux que l'application d'aujourd'hui.** Ressemblance avec la
-  traduction officielle : de 49 à 65 sur 100 pour les IA, de 25 à 30 pour le glossaire seul,
+  traduction officielle : de 50 à 65 sur 100 pour les IA, de 25 à 30 pour le glossaire seul,
   qui remplace des termes et laisse le reste de la phrase.
 - **Les meilleures ne sont pas départagées** : avec soixante phrases, deux ou trois points
-  d'écart peuvent venir du hasard. Dans le groupe de tête des deux sens : Opus-MT, le plus
-  petit modèle (160 Mo) et le plus rapide (moins d'une seconde par phrase).
-- **Donner les termes du glossaire à une IA généraliste l'aide**, du français vers l'arabe :
-  elle reprend 95 % des termes du texte officiel au lieu de 58 %, et sa ressemblance passe de
-  49 à 58. C'est l'idée du plan : une IA, contrôlée par le glossaire. Mais pour un terme sur
-  quatre, l'équivalent que propose le glossaire n'est pas dans la traduction officielle : le
-  glossaire doit d'abord être vérifié (étape 3).
-- **Le modèle de traduction de NVIDIA ne fait pas mieux** que les petits modèles libres sur ces
-  phrases, et il passe par l'anglais.
-- **Une erreur de nombre a été relevée** : Opus-MT a écrit « 591 » pour « l'article 195 ». Une
-  seule phrase de l'essai porte un nombre : c'est trop peu pour juger, assez pour se méfier.
-- **Trois choses manquent pour choisir** : les IA en ligne (elles attendent votre clé d'essai),
-  la lecture de vingt phrases par une personne, et un résultat à refaire (Gemma 3, de l'arabe
-  vers le français : voir les résultats).
+  d'écart peuvent venir du hasard. Dans le groupe de tête : Opus-MT, le plus petit modèle
+  (160 Mo, moins d'une seconde par phrase), et Gemma 3 4B, une IA généraliste de 3 Go (huit
+  secondes par phrase).
+- **Opus-MT écrit des nombres à l'envers.** Sur trente phrases à nombres, six fois : « 12 »
+  pour « l'article 21 », « 008 » pour « l'article 800 ». Aucune autre IA ne le fait. Dans un
+  texte de loi, c'est une erreur grave.
+- **Donner les termes du glossaire à une IA généraliste l'aide**, surtout du français vers
+  l'arabe : elle reprend 97 % des termes du texte officiel au lieu de 52 %, et sa ressemblance
+  passe de 50 à 58. C'est l'idée du plan : une IA, contrôlée par le glossaire. Mais pour un
+  terme sur quatre, l'équivalent que propose le glossaire n'est pas dans la traduction
+  officielle : le glossaire doit d'abord être vérifié (étape 3).
+- **Le modèle de traduction de NVIDIA ne fait pas mieux** que les autres sur ces phrases, et il
+  passe par l'anglais.
+- **Deux choses manquent pour choisir** : les IA en ligne (elles attendent votre clé d'essai)
+  et la lecture de vingt phrases par une personne.
 
 ## Votre idée : le modèle « nemotron-3.5-embed-1b » de NVIDIA
 
@@ -140,22 +141,22 @@ mêmes résultats.
 
 ## Résultats
 
-Passage du 1er décembre 2026 sur GitHub (fabrication n° 46737037974). Les tableaux à jour sont
-dans `outils/essai_ia/resultats/tableaux.md` ; ce que chaque IA a écrit, dans les fichiers
-`<nom>.json` du même dossier.
+Passages du 1er décembre 2026 sur GitHub (fabrications n° 46737037974 et, pour Gemma 3 4B,
+n° 46745667230). Les tableaux à jour sont dans `outils/essai_ia/resultats/tableaux.md` ; ce que
+chaque IA a écrit, dans les fichiers `<nom>.json` du même dossier.
 
 ### Du français vers l'arabe
 
 | IA | Ressemblance avec le texte officiel | Départagée de la première ? | Termes officiels repris | Forme correcte | Temps par phrase |
 | --- | --- | --- | --- | --- | --- |
-| Gemma 3 4B + glossaire | 58,4 (de 55,4 à 61,2) | — | 202 sur 212 (95 %) | 60 sur 60 | 9,0 s |
-| Opus-MT | 58,1 (de 55,0 à 61,3) | non | 147 sur 212 (69 %) | 60 sur 60 | 0,3 s |
+| Opus-MT | 58,1 (de 55,0 à 61,3) | — | 147 sur 212 (69 %) | 60 sur 60 | 0,3 s |
+| Gemma 3 4B + glossaire | 57,8 (de 55,0 à 60,7) | non | 206 sur 212 (97 %) | 60 sur 60 | 8,8 s |
 | Riva Translate 4B v2, sans l'anglais (hors notice) | 57,7 (de 54,7 à 60,7) | non | 142 sur 212 (67 %) | 60 sur 60 | 5,3 s |
 | NLLB-200 (1,3 Md) | 56,7 (de 53,9 à 59,6) | non | 141 sur 212 (67 %) | 60 sur 60 | 5,2 s |
 | Riva Translate 4B v2, par l'anglais | 56,6 (de 53,6 à 59,7) | non | 144 sur 212 (68 %) | 60 sur 60 | 8,8 s |
 | NLLB-200 (600 M) | 54,9 (de 52,1 à 57,6) | oui | 137 sur 212 (65 %) | 60 sur 60 | 2,7 s |
 | TranslateGemma 4B | 52,9 (de 50,2 à 56,0) | oui | 126 sur 212 (59 %) | 60 sur 60 | 7,4 s |
-| Gemma 3 4B | 49,2 (de 41,4 à 55,5) | oui | 122 sur 212 (58 %) | 58 sur 60 | 8,7 s |
+| Gemma 3 4B | 50,2 (de 46,2 à 54,1) | oui | 111 sur 212 (52 %) | 59 sur 60 | 8,3 s |
 | L'application aujourd'hui (glossaire seul) | 25,2 (de 22,4 à 28,1) | oui | 212 sur 212 | 1 sur 60 | 0,0 s |
 
 ### De l'arabe vers le français
@@ -164,59 +165,90 @@ dans `outils/essai_ia/resultats/tableaux.md` ; ce que chaque IA a écrit, dans l
 | --- | --- | --- | --- | --- | --- |
 | NLLB-200 (1,3 Md) | 65,3 (de 62,4 à 68,3) | — | 142 sur 199 (71 %) | 60 sur 60 | 4,8 s |
 | Opus-MT | 64,9 (de 61,7 à 67,9) | non | 144 sur 199 (72 %) | 60 sur 60 | 0,5 s |
+| Gemma 3 4B | 64,0 (de 61,2 à 66,7) | non | 140 sur 199 (70 %) | 60 sur 60 | 7,7 s |
 | NLLB-200 (600 M) | 62,1 (de 59,4 à 64,9) | oui | 135 sur 199 (68 %) | 60 sur 60 | 2,6 s |
 | Riva Translate 4B v2, par l'anglais | 62,0 (de 59,2 à 65,0) | oui | 140 sur 199 (70 %) | 60 sur 60 | 9,2 s |
+| Gemma 3 4B + glossaire | 61,4 (de 56,5 à 65,9) | non | 165 sur 199 (83 %) | 56 sur 60 | 8,0 s |
 | Riva Translate 4B v2, sans l'anglais (hors notice) | 61,0 (de 56,8 à 65,1) | oui | 115 sur 199 (58 %) | 60 sur 60 | 6,1 s |
 | TranslateGemma 4B | 60,1 (de 57,7 à 62,5) | oui | 128 sur 199 (64 %) | 60 sur 60 | 7,1 s |
 | L'application aujourd'hui (glossaire seul) | 29,5 (de 26,8 à 32,3) | oui | 198 sur 199 | 5 sur 60 | 0,0 s |
-| Gemma 3 4B, seule et avec le glossaire | **résultat non valable, à refaire** | | | | |
 
 Toutes les IA ont répondu aux soixante phrases.
 
-**Les nombres.** Une seule phrase a un nombre : « l'article 195 » (Constitution, article 198).
-Toutes les IA le gardent, sauf Opus-MT du français vers l'arabe, qui écrit « ٥٩١ » : 591, les
-chiffres à l'envers. Dans un texte de loi, c'est une erreur grave. Une phrase ne suffit pas
-pour dire si elle est fréquente : un essai sur des phrases à nombres (articles, dates,
-montants) est à faire. Les règles du tirage écartent presque toutes les phrases à nombres :
-celles qui ont des parenthèses (« trois (3) ans ») et celles qui portent un numéro de loi (« n°
-18-07 »), que le PDF arabe écrit dans un ordre difficile à rétablir.
+**Une consigne fautive, corrigée.** Au premier passage, de l'arabe vers le français, Gemma 3 4B
+a répondu en arabe 49 fois sur 60 : elle récrivait la phrase au lieu de la traduire. La faute
+était dans la consigne écrite par l'assistant, qui nommait l'arabe dans les deux sens. La
+consigne a été corrigée et Gemma 3 4B essayée de nouveau : ses lignes, dans les deux tableaux,
+viennent de ce second passage. Une IA généraliste dépend de sa consigne ; un modèle de
+traduction n'en a pas.
 
-**Le résultat non valable.** De l'arabe vers le français, Gemma 3 4B a répondu en arabe 49 fois
-sur 60 : elle a récrit la phrase au lieu de la traduire. La faute est dans la consigne écrite
-par l'assistant, qui nommait l'arabe dans les deux sens. La consigne est corrigée, et Gemma 3
-4B est essayée de nouveau, dans les deux sens. Au moment où ce document est écrit, ce second
-essai n'est pas fini : son résultat sera dans `tableaux.md`, et ce document sera mis à jour
-ensuite. Les deux lignes « Gemma 3 4B » du premier tableau viennent de l'ancienne consigne.
+### Les nombres, du français vers l'arabe
+
+Les soixante phrases n'ont qu'un nombre : les règles du tirage écartent les phrases à
+parenthèses (« trois (3) ans ») et à numéro de loi. Sur ce seul nombre, Opus-MT s'est trompé :
+« 591 » pour « l'article 195 ». Un second essai a donc porté sur trente autres phrases des
+mêmes textes, en français, avec des numéros d'articles, des durées, des années
+(`outils/essai_ia/nombres.csv`, fabrication n° 46750684488). La traduction est comparée au
+texte de départ : chaque nombre du texte doit s'y retrouver.
+
+| IA | Phrases dont tous les nombres sont gardés | Phrases avec un nombre à l'envers |
+| --- | --- | --- |
+| Gemma 3 4B | 29 sur 30 | 0 |
+| NLLB-200 (600 M) | 29 sur 30 | 0 |
+| Riva Translate 4B v2, sans l'anglais (hors notice) | 28 sur 30 | 0 |
+| Riva Translate 4B v2, par l'anglais | 27 sur 30 | 0 |
+| NLLB-200 (1,3 Md) | 25 sur 30 | 0 |
+| TranslateGemma 4B | 25 sur 30 | 0 |
+| Opus-MT | 19 sur 30 | **6** |
+
+- **Opus-MT écrit un nombre à l'envers dans 6 phrases sur 30** : « ١٢ » (12) pour « l'article
+  21 », « ٤٢ » (42) pour « vingt-quatre (24) heures », « ٥١ » (51) pour « quinze (15) jours »,
+  « ٠٠٨ » (008) pour « l'article 800 », « ٨١ » (81) pour « l'article 18 », « ٣٦ » (36) pour
+  « l'article 63 ». Vingt et une phrases portent un nombre qui change quand on le retourne :
+  l'erreur touche plus d'une de ces phrases sur quatre.
+- **Les autres IA n'écrivent aucun nombre faux.** Quand un nombre manque chez elles, aucun
+  autre n'est écrit à sa place : le plus souvent, le chiffre entre parenthèses n'est pas
+  recopié (« cinq ans » pour « cinq (5) ans »). Le chiffre est perdu, le sens ne change pas.
+- Cet essai ne va que du français vers l'arabe, et Gemma 3 4B y est interrogée sans le
+  glossaire.
 
 ### Ce que ces chiffres disent
 
 1. **L'application d'aujourd'hui ne traduit pas une phrase.** Elle remplace les termes qu'elle
    connaît : sa réponse mêle les deux langues (« forme correcte » : 1 phrase sur 60). Elle
    reprend tous les termes officiels, puisqu'elle ne fait que cela.
-2. **Quatre IA sont en tête du français vers l'arabe, sans être départagées** : Opus-MT, Riva
-   Translate interrogé sans l'anglais, NLLB-200 1,3 Md, Riva Translate par l'anglais (de 56,6 à
-   58,1). De l'arabe vers le français, deux : NLLB-200 1,3 Md et Opus-MT (65,3 et 64,9).
-3. **Le plus petit modèle n'est pas le moins bon.** Opus-MT pèse 160 Mo et répond en moins
-   d'une seconde ; les modèles de 3 Go, dix à trente fois plus lents, ne font pas mieux sur
-   cette mesure. TranslateGemma 4B est derrière dans les deux sens.
-4. **Le glossaire donné à l'IA change le résultat**, du français vers l'arabe : 95 % des termes
-   officiels repris au lieu de 58 %, ressemblance de 49 à 58.
+2. **Les IA de tête ne sont pas départagées.** Du français vers l'arabe : Opus-MT, Gemma 3 4B
+   avec le glossaire, Riva Translate interrogé sans l'anglais, NLLB-200 1,3 Md, Riva Translate
+   par l'anglais (de 56,6 à 58,1). De l'arabe vers le français : NLLB-200 1,3 Md, Opus-MT,
+   Gemma 3 4B (de 64,0 à 65,3).
+3. **Le plus petit modèle a la meilleure note et le défaut le plus grave.** Opus-MT pèse 160 Mo
+   et répond en moins d'une seconde ; il est en tête dans les deux sens. Mais il retourne des
+   nombres. La note de ressemblance ne le voit presque pas : un chiffre déplacé pèse peu dans
+   une phrase. C'est pour cela que les nombres sont mesurés à part.
+4. **Le glossaire donné à l'IA change le résultat.** Du français vers l'arabe, Gemma 3 4B
+   reprend 97 % des termes officiels au lieu de 52 %, et sa ressemblance passe de 50,2 à 57,8.
+   De l'arabe vers le français, l'effet est moins net : les termes repris passent de 70 % à
+   83 %, mais 4 réponses sur 60 sont restées en arabe, et la ressemblance baisse (de 64,0 à
+   61,4). Sur les 56 autres phrases, elle monte de 63,6 à 65,4.
 5. **Mais le glossaire n'est pas vérifié.** Sur ces soixante phrases, il propose 277 termes du
    français vers l'arabe : pour 212, son équivalent est dans la traduction officielle ; pour
    65, près d'un sur quatre, il n'y est pas. De l'arabe vers le français : 197 sur 279.
-   Exemples : pour « code », le glossaire dit « تقنين » et la loi écrit « قانون » ; pour «
-   ولاية », il dit « tutelle » là où la loi dit « juridictions de droit commun ». Une IA à qui
-   on impose ces termes écrit ces erreurs.
+   Exemples : pour « code », le glossaire dit « تقنين » et la loi écrit « قانون » ; pour
+   « ولاية », il dit « tutelle » là où la loi dit « juridictions de droit commun », et l'IA
+   écrit alors « juridictions de tutelle générale ». Une IA à qui on impose ces termes écrit
+   ces erreurs.
 6. **Riva Translate (NVIDIA) n'apporte rien de plus ici.** Par l'anglais, il est dans le groupe
    de tête du français vers l'arabe, et derrière de l'arabe vers le français ; il lui faut deux
    traductions, donc plus de temps. Sans l'anglais, ses notes sont proches, mais c'est un usage
    que sa notice ne prévoit pas.
-7. **Les notes ne suivent pas l'âge du texte.** Le texte le mieux traduit est une loi de 2020
+7. **TranslateGemma 4B est derrière** dans les deux sens, alors que c'est un modèle fait pour
+   traduire, de la même famille et de la même taille que Gemma 3 4B.
+8. **Les notes ne suivent pas l'âge du texte.** Le texte le mieux traduit est une loi de 2020
    (n° 20-05) ; la Constitution (2020) et la loi de 2022 sur l'investissement ont des notes
    proches ; les textes les plus techniques (procédure, marchés publics) ont les notes les plus
    basses. Les modèles Opus-MT ont été entraînés en 2020 : ils n'ont pu apprendre ni la
    Constitution de décembre 2020, ni les lois de 2022 et 2023.
-8. **Les machines n'étaient pas toutes les mêmes** (4 processeurs chacune, chez deux
+9. **Les machines n'étaient pas toutes les mêmes** (4 processeurs chacune, chez deux
    hébergeurs). Les temps se comparent en gros : moins d'une seconde, quelques secondes, près
    de dix.
 
@@ -266,34 +298,35 @@ Ce que l'essai permet déjà de dire :
 1. **Une IA installée sur l'ordinateur est une voie sérieuse pour la version 1.0.** Elle est
    gratuite, sans clé ni abonnement. Le texte ne quitte pas l'ordinateur : pas d'envoi à
    l'étranger, pas de conditions d'essai, pas de carte de paiement. Elle marche sans internet.
-2. **Proposition provisoire d'IA principale : Opus-MT.** En tête dans les deux sens sur la
-   mesure, 160 Mo, moins d'une seconde par phrase : il convient à un ordinateur ordinaire. À
-   confirmer par votre lecture : un petit modèle de traduction peut oublier un mot ou en
-   inventer un, et la mesure ne le voit pas. Il a écrit un nombre à l'envers : l'application
-   devra comparer les nombres du texte et de la traduction, ce qu'un programme sait faire. Sa
-   licence est à lire avant de le distribuer.
-3. **Le glossaire contrôle après coup.** Opus-MT ne reçoit pas de consigne : on ne peut pas lui
-   donner les termes. L'application vérifierait les termes dans sa traduction et montrerait ce
-   qui est à relire : c'est l'étape 5 du plan.
-4. **IA de secours : pas encore de proposition.** Trois candidates, à départager :
-   - une IA généraliste sur l'ordinateur, avec les termes du glossaire (Gemma 3 4B) : c'est la
-     seule façon essayée de donner les termes à l'IA. Elle demande environ 8 Go de mémoire et
-     près de dix secondes par phrase. Son second essai est en cours ;
-   - une IA en ligne, pour l'utilisateur qui a sa clé et qui accepte que le texte parte :
-     à mesurer quand la clé d'essai sera enregistrée ;
-   - NLLB-200 1,3 Md : aussi bien noté qu'Opus-MT, mais sa licence interdit l'usage commercial.
-     Un traducteur qui travaille pour un client en fait sans doute un usage commercial : à
-     écarter, sauf avis contraire d'un juriste.
-5. **Ne pas retenir le service d'essai de NVIDIA pour de vrais utilisateurs** : ses conditions
+2. **Proposition provisoire d'IA principale : Gemma 3 4B, avec les termes du glossaire.** Elle
+   est dans le groupe de tête, elle garde les nombres (29 phrases sur 30, essai fait sans le
+   glossaire), et c'est la seule IA essayée à qui on peut donner les termes : c'est le choix
+   que vous avez fait pour la version 1.0 (« une IA, contrôlée par le glossaire »). Ce qu'elle
+   coûte : 3,3 Go à télécharger, environ 8 Go de mémoire, près de dix secondes par phrase sur
+   une machine de GitHub, sans doute plus sur un ordinateur de bureau. Ce qu'il faudra
+   surveiller : elle répond parfois dans la mauvaise langue (4 fois sur 60 avec le glossaire,
+   de l'arabe vers le français), ce qu'un programme sait repérer ; et elle écrit les erreurs du
+   glossaire, d'où l'étape 3.
+3. **Opus-MT ne peut pas être proposé tel quel**, malgré sa note, sa taille et sa vitesse : il
+   retourne des nombres. Il pourrait servir d'IA de secours pour un ordinateur modeste, à une
+   condition : que l'application compare chaque nombre du texte et de la traduction, et signale
+   tout écart. À décider après votre lecture.
+4. **Les autres.** NLLB-200 600 M garde les nombres, mais sa note est plus basse et sa licence
+   interdit l'usage commercial : un traducteur qui travaille pour un client en fait sans doute
+   un usage commercial. Riva Translate, interrogé sans l'anglais, a de bons chiffres, mais hors
+   de ce que prévoit sa notice. TranslateGemma 4B est derrière.
+5. **Une IA en ligne reste à mesurer**, pour l'utilisateur qui a sa clé et qui accepte que le
+   texte parte : ce sera fait quand la clé d'essai sera enregistrée.
+6. **Ne pas retenir le service d'essai de NVIDIA pour de vrais utilisateurs** : ses conditions
    ne le permettent pas. Il sert à mesurer.
 
-Ce qui changerait cette proposition : votre lecture, si elle trouve des contresens dans les
-traductions d'Opus-MT ; une IA en ligne nettement meilleure ; vos textes de la vraie vie, si
-les IA y réussissent moins bien que sur des lois.
+Ce qui changerait cette proposition : votre lecture, si elle trouve des contresens ; une IA en
+ligne nettement meilleure ; vos textes de la vraie vie, si les IA y réussissent moins bien que
+sur des lois ; et l'ordinateur de vos utilisateurs, s'il a moins de 8 Go de mémoire.
 
-Mettre Opus-MT dans l'application est le travail de l'étape 4 : le modèle pèse plus lourd que
-l'installeur d'aujourd'hui (24 Mo), il faudra décider s'il est livré avec ou téléchargé à la
-demande.
+Mettre une IA dans l'application est le travail de l'étape 4. Le modèle pèse bien plus lourd
+que l'installeur d'aujourd'hui (24 Mo) : il faudra décider s'il est livré avec l'application ou
+téléchargé à la demande.
 
 ## Ce qu'il vous reste à faire
 
@@ -319,7 +352,9 @@ demande.
 5. **Donner 3 à 5 textes de la vraie vie**, sans nom ni donnée personnelle (un contrat, un
    jugement, une lettre). Ils seront traduits par les IA retenues.
 6. **Poser les cinq questions du plan** à 2 ou 3 futurs utilisateurs. La plus utile ici : quel
-   ordinateur ont-ils (mémoire, année) ? Un modèle de 3 Go demande environ 8 Go de mémoire.
+   ordinateur ont-ils ? Un modèle de 3 Go demande environ 8 Go de mémoire. Sous Windows, la
+   mémoire se lit dans « Paramètres », « Système », « À propos » : « Mémoire RAM installée ».
+   Dites aussi celle de votre ordinateur.
 7. **Pour l'étape 3 :** si vous avez les deux fichiers PDF du Code civil (français et arabe),
    gardez-les. Le site officiel ne les propose plus, et l'édition de 2007 a sans doute la
    police ancienne qui ne se lit pas par un programme : il faudra le vérifier sur vos fichiers.
@@ -336,6 +371,9 @@ demande.
   jamais comparés à d'autres phrases.
 - Ajouter une IA : une ligne dans `outils/essai_ia/moteurs.py`, puis son nom dans
   `demande.txt`.
+- La ligne « essai : nombres » de `demande.txt` fait traduire les trente phrases à nombres au
+  lieu des soixante phrases. Ses résultats vont dans des fichiers à part
+  (`nombres-<nom>.json`).
 
 ## Sources
 

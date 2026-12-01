@@ -14,9 +14,11 @@ montre ce qu'il faut relire. La personne qui traduit décide.
   NVIDIA à supprimer, votre décision sur la version 0.6.0, puis la fusion de la version 0.17
   dans `main`.
 - Étape 2 : les IA installées sur l'ordinateur sont essayées sur soixante phrases de textes
-  officiels : voir [docs/essai-des-ia.md](docs/essai-des-ia.md). Il reste les IA en ligne
+  officiels, et sur trente phrases à nombres : voir
+  [docs/essai-des-ia.md](docs/essai-des-ia.md). Proposition provisoire : Gemma 3 4B, une IA de
+  3 Go installée sur l'ordinateur, avec les termes du glossaire. Il reste les IA en ligne
   (elles attendent votre clé d'essai), votre lecture de vingt phrases, et vos réponses : le
-  budget, qui fournit la clé. Le choix n'est pas fait.
+  budget, qui fournit la clé, la mémoire de votre ordinateur. Le choix n'est pas fait.
 
 **Pour lancer une étape**, il suffit d'écrire à l'assistant : « étape 1 », « étape 2 »…
 
@@ -202,9 +204,9 @@ L'assistant :
 - [ ] Mesurer, pour chaque IA : la ressemblance avec la traduction officielle, le respect des
       termes imposés, la vitesse, le prix, ce que le service fait des textes qu'il reçoit, et
       s'il s'utilise et se paie depuis l'Algérie.
-      En partie : les IA installées sur l'ordinateur sont mesurées. Les IA en ligne attendent
-      la clé. Le prix et le paiement depuis l'Algérie ne sont pas vérifiés pour les services
-      payants.
+      En partie : les IA installées sur l'ordinateur sont mesurées, sur les soixante phrases et
+      sur trente phrases à nombres. Les IA en ligne attendent la clé. Le prix et le paiement
+      depuis l'Algérie ne sont pas vérifiés pour les services payants.
 - [ ] Écrire le résultat dans `docs/essai-des-ia.md` : un tableau et une recommandation.
       En partie : le document et ses tableaux existent. La recommandation est provisoire tant
       que les IA en ligne ne sont pas essayées et que personne n'a lu les traductions.
