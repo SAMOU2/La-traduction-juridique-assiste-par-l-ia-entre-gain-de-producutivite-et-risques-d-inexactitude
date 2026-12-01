@@ -34,3 +34,17 @@ Phrases d'essai : 60. Calcul comparé à sacreBLEU 2.6.0 (nrefs:1|case:mixed|eff
 - Mistral Large 4, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
 - Nemotron 3 Ultra, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
 - Riva Translate 4B v2, chez NVIDIA, par l'anglais : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+
+### Les nombres, du français vers l'arabe
+
+30 phrases françaises qui portent des nombres (`nombres.csv`). La traduction est comparée au texte de départ : chaque nombre du texte doit s'y retrouver. Un nombre écrit seulement en lettres compte comme absent.
+
+| IA | Phrases dont tous les nombres sont gardés | Phrases avec un nombre à l'envers | Sans réponse |
+| --- | --- | --- | --- |
+| Gemma 3 4B | 29 sur 30 (97 %) | 0 sur 30 | 0 sur 30 |
+| NLLB-200 (600 M) | 29 sur 30 (97 %) | 0 sur 30 | 0 sur 30 |
+| Riva Translate 4B v2, sur l'ordinateur, sans l'anglais (hors notice) | 28 sur 30 (93 %) | 0 sur 30 | 0 sur 30 |
+| Riva Translate 4B v2, sur l'ordinateur, par l'anglais | 27 sur 30 (90 %) | 0 sur 30 | 0 sur 30 |
+| NLLB-200 (1,3 Md) | 25 sur 30 (83 %) | 0 sur 30 | 0 sur 30 |
+| TranslateGemma 4B | 25 sur 30 (83 %) | 0 sur 30 | 0 sur 30 |
+| Opus-MT | 19 sur 30 (63 %) | 6 sur 30 | 0 sur 30 |

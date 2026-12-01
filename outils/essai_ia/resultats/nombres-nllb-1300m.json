@@ -1,0 +1,305 @@
+{
+ "moteur": {
+  "cle": "nllb-1300m",
+  "nom": "NLLB-200 (1,3 Md)",
+  "sorte": "IA installée sur l'ordinateur",
+  "fournisseur": "Meta",
+  "modele": "facebook/nllb-200-distilled-1.3B",
+  "installation": "ctranslate2",
+  "groupe": "ctranslate2-grand",
+  "style": "nllb",
+  "adresse": "",
+  "variable_de_la_cle": "",
+  "lot": 1,
+  "pause": 0.0,
+  "delai": 120,
+  "avec_glossaire": false,
+  "textes_publics": true,
+  "licence": "CC-BY-NC 4.0 (usage non commercial)",
+  "remarque": "1,3 Go une fois réduit."
+ },
+ "passage": {
+  "date": "2026-12-01T21:50:25Z",
+  "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46750684488",
+  "commit": "a4a9105"
+ },
+ "etat": "fait",
+ "corpus": {
+  "empreinte": "42bd54d704356710",
+  "phrases": 30
+ },
+ "traductions": [
+  {
+   "numero": 1,
+   "texte": "في مجال التحقيق الجنائي، يكون الاحتجاز تحت الرقابة القضائية ولا يمكن أن يزيد عن ثمانية وأربعين ساعة.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 4.556
+  },
+  {
+   "numero": 2,
+   "texte": "في حالة وفاة أحد المرشحين أو إعاقتهم القانونية في الجولة الثانية، تعلن المحكمة الدستورية أنه يجب إعادة إجراء العمليات الانتخابية بالكامل. في هذه الحالة، فإنها تمدد المواعيد المحددة لتنظيم انتخابات جديدة لمدة لا تزيد عن 60 يوماً.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 5.776
+  },
+  {
+   "numero": 3,
+   "texte": "إذا لم يتمكن رئيس الحكومة المعين من تشكيل حكومته في غضون ثلاثين (30) يوماً، يعين رئيس الجمهورية رئيساً جديداً للحكومة ويعينه بتشكيل الحكومة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 3.936
+  },
+  {
+   "numero": 4,
+   "texte": "في هذه الحالة، فإن أغلبية الثلثين (2/3) من أعضاء الجمعية الشعبية الوطنية وأعضاء مجلس الأمة مطلوبة لإقرار القانون.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 3.116
+  },
+  {
+   "numero": 5,
+   "texte": "يمكن لأعضاء البرلمان أن يطالبوا الحكومة بمسألة ذات أهمية وطنية وكذلك بتطبيق القوانين. الإجابة في غضون ثلاثين (30) يوماً.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 3.71
+  },
+  {
+   "numero": 6,
+   "texte": "يقوم رئيس الجمهورية بتعيين رئيس محكمة الحسابات لمدة خمس (5) سنوات يمكن تجديدها مرة واحدة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 2.115
+  },
+  {
+   "numero": 7,
+   "texte": "وبموجب الأحكام الواردة في المادة 21 من هذا القانون الأساسي، يشمل محكمة المحكمة القضائية قسم تطبيق العقوبات.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 2.89
+  },
+  {
+   "numero": 8,
+   "texte": "تتكون المحكمة التجارية المتخصصة من أقسام يترأسها قاضٍ يساعدها أربعة (4) قاضين ذوي خبرة واسعة في مجال التجارة. لديهم رأي مؤتمر ويتم اختيارهم وفقًا للشروط والطرق التي يتم تحديدها عن طريق اللوائح.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 5.665
+  },
+  {
+   "numero": 9,
+   "texte": "يتم إخطار الأطراف المعنية والإدارة المصدرة لهذه الصفقة بأي وسيلة في غضون أربع وعشرين (24) ساعة من إصدارها.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 3.746
+  },
+  {
+   "numero": 10,
+   "texte": "يمكن الاستئناف أمام مجلس الدولة في غضون خمسة عشر (15) يوماً من إرسالها أو إخطارها بأوامر التحكيم الصادرة من محكمة الاستئناف الإدارية في الجزائر.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 4.057
+  },
+  {
+   "numero": 11,
+   "texte": "يجب تقديم الاعتراض في غضون شهر واحد من تاريخ إرسال الحكم أو الحكم الناقص.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 2.149
+  },
+  {
+   "numero": 12,
+   "texte": "ويجوز للخزانة العامة أن تأمر من تلقاء نفسها بسحب مبلغ الدين والتكاليف من حسابات المنظمة المحكوم عليها وتحويلها إلى حساب الدائن، في غضون فترة لا تتجاوز ثلاثة (3) أشهر من تاريخ تقديم الطلب.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 5.019
+  },
+  {
+   "numero": 13,
+   "texte": "يمكن للإدارات والهيئات العامة المنصوص عليها في المادة 800 من هذا القانون، التي تستفيد من حكم أو قرار يقضي بدفع مبلغ من إدارات وهيئات عامة أخرى، أن تطلب من الخزانة العامة في مقر الهيئة المحكوم عليها استرداده.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 5.463
+  },
+  {
+   "numero": 14,
+   "texte": "يجوز للمرصد أن يطلب من أي إدارة أو مؤسسة أو هيئة أو خدمة أي معلومات أو وثائق ضرورية لتنفيذ مهامه، والتي يجب أن ترد على مراسلاته في غضون ثلاثين (30) يوماً كحد أقصى.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 4.692
+  },
+  {
+   "numero": 15,
+   "texte": "يتم استبدال جميع الإشارات في الإجراءات القضائية الجارية إلى المواد التي تم إلغاؤها بنفس الأشكال، مع مراعاة أحكام المادة 2 من القانون الجنائي.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 3.619
+  },
+  {
+   "numero": 16,
+   "texte": "في هذه الحالة ، يجب على المورد الإلكتروني أن يعيد للمستهلك الإلكتروني المبلغ المدفوع والتكاليف المتعلقة بإرجاع المنتج ، في غضون خمسة عشر (15) يومًا من تاريخ استلام المنتج.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 4.338
+  },
+  {
+   "numero": 17,
+   "texte": "يجب أن يتم استرداد الأموال خلال خمسة عشر (15) يوماً من تاريخ استلام المنتج.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 1.885
+  },
+  {
+   "numero": 18,
+   "texte": "يمكن للمحكمة إصدار قرار بإغلاق الموقع الإلكتروني لمدة تتراوح من شهر (1) إلى ستة (6) أشهر.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 2.33
+  },
+  {
+   "numero": 19,
+   "texte": "إذا لم يتم دفع غرامة الصفقة أو إذا لم يتوافق المخالف مع القوانين واللوائح المعمول بها في غضون خمسة وأربعين (45) يوماً، يتم إرسال المذكرات إلى المحكمة المختصة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 4.287
+  },
+  {
+   "numero": 20,
+   "texte": "يتم مضاعفة مبلغ الغرامة في حالة تكرارها في غضون 12 شهرًا أو أقل من تاريخ فرض العقوبة المتعلقة بالانتهاك السابق.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 2.947
+  },
+  {
+   "numero": 21,
+   "texte": "يتم تسليم أو إرسال إيصال إيداع إلكترونياً على الفور أو في موعد لا يتجاوز 48 ساعة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 2.322
+  },
+  {
+   "numero": 22,
+   "texte": "يجب أن يكون قرار السلطة الوطنية مبرراً ويتم إخطاره إلى الشخص المسؤول عن المعالجة في غضون عشرة (10) أيام من تقديم الإبلاغ.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 3.254
+  },
+  {
+   "numero": 23,
+   "texte": "يجب على السلطة الوطنية أن تتخذ قرارها خلال شهرين من إحالتها إليها. ويمكن تمديد هذه المدة، بقرار مدل به من رئيسها، لنفس الفترة.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 3.546
+  },
+  {
+   "numero": 24,
+   "texte": "لأغراض الاحتفاظ بالأدلة، يتم تسجيل عناصر العقد أو الصك القانوني المتعلقة بحماية البيانات والمتطلبات المتعلقة بالتدابير المنصوص عليها في الفقرة 1 من المادة 38 أعلاه، كتابة أو في شكل آخر يعادل ذلك.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 5.197
+  },
+  {
+   "numero": 25,
+   "texte": "يتم توفير المعلومات المتعلقة بتوافر الأراضي للمستثمر من قبل الهيئات المسؤولة عن الأراضي ، وخاصة من خلال المنصة الرقمية للمستثمر المشار إليها في المادة 23 أدناه.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 4.376
+  },
+  {
+   "numero": 26,
+   "texte": "عندما يتجاوز مبلغ الطلب الحد الأدنى المشار إليه في المادة 18 من هذا القانون، يكون العقد العام خاضعًا لمراقبة لجنة العقود المختصة التي تنظر أولاً في الطعون المقدمة إليها من قبل العملاء الاقتصاديين الذين تم استشارتهم، إذا لزم الأمر.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 6.162
+  },
+  {
+   "numero": 27,
+   "texte": "يمتد عقود العقود لمدة سنة واحدة. ويمكن أن يتداخل مع العامين الماليين.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 2.182
+  },
+  {
+   "numero": 28,
+   "texte": "وبالرغم من ما ورد في المادة 16 من هذا القانون، يمكن أن تكون الاحتياجات المذكورة أعلاه موضوعًا لمادة منفصلة من المواصفات أو لمجموعة في المواصفات المخصصة، بحيث لا يزيد عن 20 في المائة (20 في المائة) من المشتريات العامة، حسب الحالة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 6.081
+  },
+  {
+   "numero": 29,
+   "texte": "ويتم تضمين هذا الحد الأدنى في نظام تقييم العروض التقنية للمادة 63 أعلاه، ولهذه المادة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 2.521
+  },
+  {
+   "numero": 30,
+   "texte": "لا يزال تنفيذ العقود العامة التي تم إرسالها قبل دخول هذا القانون حيز التنفيذ خاضعًا لأحكام المرسوم الرئاسي رقم 15-247 الصادر في الثاني من شهر دو الهجرة 1436، والذي تم إصداره في 16 سبتمبر 2015 المذكور أعلاه.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 5.953
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "moteur": {
+  "cle": "opus-mt",
+  "nom": "Opus-MT",
+  "sorte": "IA installée sur l'ordinateur",
+  "fournisseur": "Université d'Helsinki",
+  "modele": "Helsinki-NLP/opus-mt",
+  "installation": "ctranslate2",
+  "groupe": "ctranslate2",
+  "style": "opus",
+  "adresse": "",
+  "variable_de_la_cle": "",
+  "lot": 1,
+  "pause": 0.0,
+  "delai": 120,
+  "avec_glossaire": false,
+  "textes_publics": true,
+  "licence": "licence libre (Apache 2.0 ou CC-BY 4.0 : à vérifier)",
+  "remarque": "Deux petits modèles, un par sens (environ 80 Mo chacun une fois réduits)."
+ },
+ "passage": {
+  "date": "2026-12-01T21:50:23Z",
+  "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46750684488",
+  "commit": "a4a9105"
+ },
+ "etat": "fait",
+ "corpus": {
+  "empreinte": "42bd54d704356710",
+  "phrases": 30
+ },
+ "traductions": [
+  {
+   "numero": 1,
+   "texte": "وفيما يتعلق بالتحقيق الجنائي، يخضع الحبس الاحتياطي لمراجعة قضائية ولا يجوز أن يتجاوز 48 ساعة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.711
+  },
+  {
+   "numero": 2,
+   "texte": "وفي حالة وفاة أحد المرشحين في الجولة الثانية أو عجزه قانونا، تعلن المحكمة الدستورية أنه ينبغي إجراء جميع العمليات الانتخابية مرة أخرى. وفي هذه الحالة، تمدد اللجنة المهلة المحددة لإجراء انتخابات جديدة لمدة أقصاها ٦٠ يوما.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.458
+  },
+  {
+   "numero": 3,
+   "texte": "وإذا لم يتمكن رئيس الحكومة المعين على هذا النحو من تشكيل حكومته في غضون ثلاثين (30) يوماً، يعين رئيس الجمهورية رئيساً جديداً للحكومة ويكلف بتشكيل حكومة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.339
+  },
+  {
+   "numero": 4,
+   "texte": "وفي هذه الحالة، فإن اعتماد القانون يتطلب أغلبية ثلثي نواب الجمعية الشعبية الوطنية وأعضاء مجلس الأمة.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.217
+  },
+  {
+   "numero": 5,
+   "texte": "ويجوز لأعضاء البرلمان أن يخاطبوا الحكومة بشأن مسألة ذات أهمية وطنية وبشأن حالة تنفيذ القوانين. ويُقدم الرد في غضون 30 يوماً كحد أقصى.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.322
+  },
+  {
+   "numero": 6,
+   "texte": "ويعين رئيس الجمهورية رئيس ديوان المحاسبة لمدة خمس سنوات قابلة للتجديد مرة واحدة.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.164
+  },
+  {
+   "numero": 7,
+   "texte": "رهنا بأحكام المادة ١٢ من هذا القانون الأساسي، تتألف محكمة مركز المحكمة من قسم تنفيذ العقوبات.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": true,
+   "sans_reponse": false,
+   "secondes": 0.185
+  },
+  {
+   "numero": 8,
+   "texte": "وتتألف المحكمة التجارية المتخصصة من أقسام يرأسها قاض يساعده أربعة (4) من المستشارين ذوي الخبرة الواسعة في المسائل التجارية. ويكون لها رأي تداولي ويتم اختيارها وفقاً للشروط والإجراءات التي تحددها اللوائح.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.421
+  },
+  {
+   "numero": 9,
+   "texte": "ويبل َّغ أمر وقف تنفيذ إجراء إداري، بأي وسيلة كانت، في غضون ٤٢ ساعة من صدوره، إلى الأطراف المعنية وإلى الإدارة التي أصدرت ذلك الإجراء.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": true,
+   "sans_reponse": false,
+   "secondes": 0.322
+  },
+  {
+   "numero": 10,
+   "texte": "ويجوز الطعن أمام مجلس الدولة في غضون خمسة عشر )٥١( يوماً من تبليغ أوامر الطوارئ الصادرة عن محكمة الاستئناف الإدارية في الجزائر العاصمة.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": true,
+   "sans_reponse": false,
+   "secondes": 0.304
+  },
+  {
+   "numero": 11,
+   "texte": "يجب تقديم الاعتراض في غضون شهر واحد من تاريخ تبليغ الحكم أو الحكم غيابياً.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.195
+  },
+  {
+   "numero": 12,
+   "texte": "وللأمين العام أن يأمر تلقائيا بسحب الدين والنفقات من حسابات المؤسسة المحكوم عليها وتحويلها إلى حساب الدائن في غضون فترة لا تتجاوز ثلاثة )٣( أشهر من تاريخ تقديم الطلب.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.359
+  },
+  {
+   "numero": 13,
+   "texte": "يجوز للإدارات والهيئات العامة المنصوص عليها في المادة ٠٠٨ من هذا القانون، التي تتلقى حكما أو حكما من إدارات وهيئات حكومية أخرى بدفع مبلغ، أن تطلب من أمين الخزانة العام في مقر الهيئة المحكوم عليها أن يغطي هذا المبلغ.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": true,
+   "sans_reponse": false,
+   "secondes": 0.455
+  },
+  {
+   "numero": 14,
+   "texte": "ويجوز للمرصد أن يطلب من أي إدارة أو مؤسسة أو وكالة أو دائرة أية معلومات أو وثائق لازمة لأداء مهامه، ويتعين على المرصد أن يرد على مراسلاته في غضون ثلاثين (30) يوما كحد أقصى.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.403
+  },
+  {
+   "numero": 15,
+   "texte": "ويستعاض عن جميع الإشارات في الإجراءات القضائية الجارية إلى المواد الملغاة بنفس الشكل، رهنا بأحكام المادة 2 من القانون الجنائي.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.261
+  },
+  {
+   "numero": 16,
+   "texte": "وفي هذه الحالة، يتعين على المورِّد الإلكتروني أن يعيد للمستهلك الإلكتروني المبلغ المدفوع وتكاليف إعادة العائدات في غضون 15 يوماً من تاريخ استلام العائدات.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.33
+  },
+  {
+   "numero": 17,
+   "texte": "ويجب أن يتم السداد في غضون 15 يوماً من تاريخ استلام العائدات.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.145
+  },
+  {
+   "numero": 18,
+   "texte": "يجوز للقاضي أن يأمر بإغلاق الموقع الشبكي لمدة تتراوح بين شهر واحد وستة أشهر.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.174
+  },
+  {
+   "numero": 19,
+   "texte": "وفي حالة عدم دفع غرامة المعاملة أو إذا لم يمتثل المخالف للقوانين والأنظمة السارية في غضون 45 يوما، يحال المحضر إلى المحكمة المختصة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.27
+  },
+  {
+   "numero": 20,
+   "texte": "ويضاعف مبلغ الغرامة في حالة العود إلى ارتكاب الجريمة في غضون فترة اثني عشر )١٢( شهرا من تاريخ العقوبة على الجريمة السابقة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.303
+  },
+  {
+   "numero": 21,
+   "texte": "ويُسلَّم إيصال الإيداع أو يُرسَل إلكترونياً فوراً أو في غضون 48 ساعة على الأكثر.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.262
+  },
+  {
+   "numero": 22,
+   "texte": "ويجب أن يكون قرار السلطة الوطنية معللا وأن يبلغ إلى الموظف المسؤول عن العلاج في غضون عشرة )١٠( أيام من تقديم الإقرار.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.279
+  },
+  {
+   "numero": 23,
+   "texte": "ويتعين على السلطة الوطنية أن تصدر قرارها في غضون شهرين )٢( من رفع الدعوى؛ ويجوز تمديد هذه المهلة، بقرار معلل من رئيسها، لفترة مماثلة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.324
+  },
+  {
+   "numero": 24,
+   "texte": "ولأغراض حفظ الأدلة، تُسجَّل كتابة أو في شكل مماثل آخر عناصر العقد أو الصك القانوني المتصلة بحماية البيانات والمتطلبات المتعلقة بالتدابير المنصوص عليها في الفقرة 1 من المادة 38 أعلاه.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.386
+  },
+  {
+   "numero": 25,
+   "texte": "وتتاح المعلومات المتعلقة بتوفر الأراضي للمستثمر عن طريق وكالات الأراضي، بما في ذلك منصة المستثمر الرقمية المشار إليها في المادة ٢٣ أدناه.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.298
+  },
+  {
+   "numero": 26,
+   "texte": "وفي الحالات التي تتجاوز فيها قيمة الطلبية العتبات المشار إليها في المادة ٨١ من هذا القانون، تخضع السوق العمومية لإشراف لجنة العقود المختصة التي تنظر مسبقا في الطعون التي يقدمها لها مشغلو الأعمال التجارية الذين استشيروا، حسب الاقتضاء.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": true,
+   "sans_reponse": false,
+   "secondes": 0.502
+  },
+  {
+   "numero": 27,
+   "texte": "عقد الشراء لمدة سنة قابلة للتجديد. ويمكن أن تتداخل فترة الميزانية على مدى سنتين.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.216
+  },
+  {
+   "numero": 28,
+   "texte": "ويجوز أن تكون الاحتياجات المذكورة أعلاه موضوع بيان أعمال منفصل أو دفعة واحدة في بيان أعمال، على ألا تتجاوز نسبة 20 في المائة (20 في المائة) من الطلب العام، حسب الاقتضاء، بصرف النظر عن أحكام المادة 16 من هذا القانون.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.472
+  },
+  {
+   "numero": 29,
+   "texte": "وقد أدرجت هذه العتبة في نظام تقييم العطاءات التقنية فيما يتعلق بالمادة ٣٦ أعلاه ، وهذه المادة .",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": true,
+   "sans_reponse": false,
+   "secondes": 0.186
+  },
+  {
+   "numero": 30,
+   "texte": "أما المشتريات العامة التي أُخطر بها قبل دخول هذا القانون حيز النفاذ فتظل خاضعة لأحكام المرسوم الرئاسي رقم 15-247 المؤرخ 2 تشرين الأول/أكتوبر 1436، وهو المرسوم الصادر في 16 أيلول/سبتمبر 2015 المشار إليه أعلاه.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 0.48
+  }
+ ]
+}
