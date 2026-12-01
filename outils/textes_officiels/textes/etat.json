@@ -30,7 +30,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "constitution.fr.txt",
-    "secondes": 29.3
+    "secondes": 22.2
   },
   {
     "cle": "constitution",
@@ -63,7 +63,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "constitution.ar.txt",
-    "secondes": 26.5
+    "secondes": 22.4
   },
   {
     "cle": "jo_2018_034",
@@ -101,7 +101,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2018_034.fr.txt",
-    "secondes": 26.2
+    "secondes": 22.2
   },
   {
     "cle": "jo_2018_034",
@@ -139,7 +139,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2018_034.ar.txt",
-    "secondes": 24.0
+    "secondes": 24.5
   },
   {
     "cle": "jo_2018_028",
@@ -172,7 +172,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2018_028.fr.txt",
-    "secondes": 3.8
+    "secondes": 4.0
   },
   {
     "cle": "jo_2018_028",
@@ -207,7 +207,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2018_028.ar.txt",
-    "secondes": 24.2
+    "secondes": 24.3
   },
   {
     "cle": "jo_2020_025",
@@ -242,7 +242,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2020_025.fr.txt",
-    "secondes": 24.9
+    "secondes": 22.4
   },
   {
     "cle": "jo_2020_025",
@@ -279,7 +279,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2020_025.ar.txt",
-    "secondes": 25.3
+    "secondes": 22.2
   },
   {
     "cle": "jo_2022_032",
@@ -313,7 +313,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_032.fr.txt",
-    "secondes": 23.5
+    "secondes": 2.1
   },
   {
     "cle": "jo_2022_032",
@@ -349,7 +349,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_032.ar.txt",
-    "secondes": 24.9
+    "secondes": 22.7
   },
   {
     "cle": "jo_2022_041",
@@ -383,7 +383,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_041.fr.txt",
-    "secondes": 3.8
+    "secondes": 2.0
   },
   {
     "cle": "jo_2022_041",
@@ -421,7 +421,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_041.ar.txt",
-    "secondes": 23.2
+    "secondes": 25.1
   },
   {
     "cle": "jo_2022_048",
@@ -456,7 +456,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_048.fr.txt",
-    "secondes": 23.0
+    "secondes": 22.3
   },
   {
     "cle": "jo_2022_048",
@@ -493,7 +493,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_048.ar.txt",
-    "secondes": 5.5
+    "secondes": 2.8
   },
   {
     "cle": "jo_2022_050",
@@ -526,7 +526,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_050.fr.txt",
-    "secondes": 35.7
+    "secondes": 22.9
   },
   {
     "cle": "jo_2022_050",
@@ -564,7 +564,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_050.ar.txt",
-    "secondes": 2.8
+    "secondes": 23.9
   },
   {
     "cle": "jo_2023_051",
@@ -598,7 +598,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2023_051.fr.txt",
-    "secondes": 24.5
+    "secondes": 21.9
   },
   {
     "cle": "jo_2023_051",
@@ -636,6 +636,6 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2023_051.ar.txt",
-    "secondes": 26.3
+    "secondes": 22.9
   }
 ]

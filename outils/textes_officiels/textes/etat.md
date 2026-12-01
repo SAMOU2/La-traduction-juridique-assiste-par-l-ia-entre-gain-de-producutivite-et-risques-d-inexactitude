@@ -1,6 +1,6 @@
 # Textes officiels : ce que le téléchargement a donné
 
-Passage du 2026-12-01 20:16 (temps universel).
+Passage du 2026-12-01 21:24 (temps universel).
 
 | Texte | Langue | État | Pages | Sans texte | Lettres arabes | Formes de présentation | Lettres latines | Inconnus | Octets |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Constitution (Journal officiel n° 82 du 30 décembre 2020) (fr)
 
 - Adresse : <https://www.joradp.dz/TRV/FConsti.pdf>
-- État : texte tiré (HTTP 200), en 29.3 s
+- État : texte tiré (HTTP 200), en 22.2 s
 - Empreinte SHA-256 du fichier reçu : `5135a33b772e94612f52b61fe331d580ffb3b80bf5f7e71018ba7a4edc30c798`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20210102154107+01'00'
@@ -36,7 +36,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الدستور (الجريدة الرسمية، العدد 82، 30 ديسمبر 2020) (ar)
 
 - Adresse : <https://www.joradp.dz/TRV/AConsti.pdf>
-- État : texte tiré (HTTP 200), en 26.5 s
+- État : texte tiré (HTTP 200), en 22.4 s
 - Empreinte SHA-256 du fichier reçu : `6b4914ae40e3f5778e392f498e5423f08863c25ce3674ac812ea1c540a2c231f`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20210102154047+01'00'
@@ -46,7 +46,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Journal officiel n° 34 du 10 juin 2018 (loi n° 18-07, données à caractère personnel) (fr)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf>
-- État : texte tiré (HTTP 200), en 26.2 s
+- État : texte tiré (HTTP 200), en 22.2 s
 - Empreinte SHA-256 du fichier reçu : `f11f8132804f1eb2204442ac44c6baf2e242eeb0c42cd4645abb54cc8bd85f2e`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - createur : QuarkXPress 11.2.0.5
@@ -57,7 +57,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الجريدة الرسمية، العدد 34، 10 يونيو 2018 (القانون رقم 18-07، المعطيات ذات الطابع الشخصي) (ar)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-arabe/2018/A2018034.pdf>
-- État : texte tiré (HTTP 200), en 24.0 s
+- État : texte tiré (HTTP 200), en 24.5 s
 - Empreinte SHA-256 du fichier reçu : `b668e2b57028565367fadd9680ba806edf702dc8baff48d1711a464ebb0f6935`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - createur : QuarkXPress 11.2.0.5
@@ -68,7 +68,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Journal officiel n° 28 de 2018 (loi n° 18-05, commerce électronique) (fr)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-francais/2018/F2018028.pdf>
-- État : texte tiré (HTTP 200), en 3.8 s
+- État : texte tiré (HTTP 200), en 4.0 s
 - Empreinte SHA-256 du fichier reçu : `41d8c23335bc7b726d6edbd9c4ebc2e75355fce545735bea2b34aece1410d2bc`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - createur : QuarkXPress 11.2.0.5
@@ -79,7 +79,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الجريدة الرسمية، العدد 28، سنة 2018 (القانون رقم 18-05، التجارة الإلكترونية) (ar)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-arabe/2018/A2018028.pdf>
-- État : texte tiré (HTTP 200), en 24.2 s
+- État : texte tiré (HTTP 200), en 24.3 s
 - Empreinte SHA-256 du fichier reçu : `36124ebc959f3bfef825ce9f2a04e892fe25bf8d6a5e8285d164c6afdb4568ff`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - createur : QuarkXPress 11.2
@@ -90,7 +90,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Journal officiel n° 25 de 2020 (lois n° 20-05 et n° 20-06, Code pénal) (fr)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-francais/2020/F2020025.pdf>
-- État : texte tiré (HTTP 200), en 24.9 s
+- État : texte tiré (HTTP 200), en 22.4 s
 - Empreinte SHA-256 du fichier reçu : `542163106e5efbdd043ea0a0ac9bbbbf131825c08674396e7db23525da96d2bf`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - createur : QuarkXPress 11.2.0.5
@@ -101,7 +101,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الجريدة الرسمية، العدد 25، سنة 2020 (القانونان رقم 20-05 ورقم 20-06، قانون العقوبات) (ar)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-arabe/2020/A2020025.pdf>
-- État : texte tiré (HTTP 200), en 25.3 s
+- État : texte tiré (HTTP 200), en 22.2 s
 - Empreinte SHA-256 du fichier reçu : `8ab390dfa8c39a4fb153c325ea355f7caa155d0f7d192a75253d404cde5ac024`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - createur : QuarkXPress 11.2.0.5
@@ -112,7 +112,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Journal officiel n° 32 de 2022 (loi n° 22-09, Code de commerce) (fr)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-francais/2022/F2022032.pdf>
-- État : texte tiré (HTTP 200), en 23.5 s
+- État : texte tiré (HTTP 200), en 2.1 s
 - Empreinte SHA-256 du fichier reçu : `bd56d5fd78b627816695c88ae5b9dff876c98e37038d230e3857df612c9359d3`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20220516180307+01'00'
@@ -122,7 +122,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الجريدة الرسمية، العدد 32، سنة 2022 (القانون رقم 22-09، القانون التجاري) (ar)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-arabe/2022/A2022032.pdf>
-- État : texte tiré (HTTP 200), en 24.9 s
+- État : texte tiré (HTTP 200), en 22.7 s
 - Empreinte SHA-256 du fichier reçu : `782e054d75b4c428a5d1e9650c58b7c20592edd1a7241838cb57cf75c740f4d6`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20220516180253+01'00'
@@ -132,7 +132,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Journal officiel n° 41 de 2022 (loi organique n° 22-10, organisation judiciaire) (fr)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-francais/2022/F2022041.pdf>
-- État : texte tiré (HTTP 200), en 3.8 s
+- État : texte tiré (HTTP 200), en 2.0 s
 - Empreinte SHA-256 du fichier reçu : `9bcb574ace476ab1e25703214279e683689616128c40e64f730bb04770ba30ee`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20220629172331+01'00'
@@ -142,7 +142,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الجريدة الرسمية، العدد 41، سنة 2022 (القانون العضوي رقم 22-10، التنظيم القضائي) (ar)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-arabe/2022/A2022041.pdf>
-- État : texte tiré (HTTP 200), en 23.2 s
+- État : texte tiré (HTTP 200), en 25.1 s
 - Empreinte SHA-256 du fichier reçu : `72c36398613ead095fbf345fa0f6e4249397175e8c34559293b2870baa592eed`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20220629172400+01'00'
@@ -152,7 +152,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Journal officiel n° 48 de 2022 (loi n° 22-13, Code de procédure civile et administrative) (fr)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-francais/2022/F2022048.pdf>
-- État : texte tiré (HTTP 200), en 23.0 s
+- État : texte tiré (HTTP 200), en 22.3 s
 - Empreinte SHA-256 du fichier reçu : `a4105adf4b719924d36c3d1284bf05269c28adea6437f0a450d3abaed2595711`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20220719164422+01'00'
@@ -162,7 +162,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الجريدة الرسمية، العدد 48، سنة 2022 (القانون رقم 22-13، قانون الإجراءات المدنية والإدارية) (ar)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-arabe/2022/A2022048.pdf>
-- État : texte tiré (HTTP 200), en 5.5 s
+- État : texte tiré (HTTP 200), en 2.8 s
 - Empreinte SHA-256 du fichier reçu : `5d67c35848ee723dd997bbff0a63bc70e6094294724ce11bfde2f16ba4dbb8f6`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20220719164404+01'00'
@@ -172,7 +172,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Journal officiel n° 50 de 2022 (loi n° 22-18, investissement) (fr)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-francais/2022/F2022050.pdf>
-- État : texte tiré (HTTP 200), en 35.7 s
+- État : texte tiré (HTTP 200), en 22.9 s
 - Empreinte SHA-256 du fichier reçu : `ee49ba034bb36ad5f82f7d4ca1c93eca060d5bd540eeb5578befef9b39f6c0c0`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20220731191143+01'00'
@@ -182,7 +182,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الجريدة الرسمية، العدد 50، سنة 2022 (القانون رقم 22-18، الاستثمار) (ar)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-arabe/2022/A2022050.pdf>
-- État : texte tiré (HTTP 200), en 2.8 s
+- État : texte tiré (HTTP 200), en 23.9 s
 - Empreinte SHA-256 du fichier reçu : `0b9ee80b8cdbc2cc600fc14b092edba8e969809f627a1bbc5bdcdbc806ec21fb`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20220801113740+01'00'
@@ -192,7 +192,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## Journal officiel n° 51 de 2023 (loi n° 23-12, marchés publics) (fr)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-francais/2023/F2023051.pdf>
-- État : texte tiré (HTTP 200), en 24.5 s
+- État : texte tiré (HTTP 200), en 21.9 s
 - Empreinte SHA-256 du fichier reçu : `9fcbf10b2117769c205bfb397d5a7db612ec0bc581ab257159e396ace7b0736c`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20230809171058+01'00'
@@ -202,7 +202,7 @@ Passage du 2026-12-01 20:16 (temps universel).
 ## الجريدة الرسمية، العدد 51، سنة 2023 (القانون رقم 23-12، الصفقات العمومية) (ar)
 
 - Adresse : <https://www.joradp.dz/FTP/jo-arabe/2023/A2023051.pdf>
-- État : texte tiré (HTTP 200), en 26.3 s
+- État : texte tiré (HTTP 200), en 22.9 s
 - Empreinte SHA-256 du fichier reçu : `004ed58880be7d941a8d7614add8fc19a35e10a44e75c39395e34044ae98c4a6`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20230809171034+01'00'
