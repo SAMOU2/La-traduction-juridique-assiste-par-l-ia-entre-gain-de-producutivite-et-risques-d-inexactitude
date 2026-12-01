@@ -30,7 +30,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "constitution.fr.txt",
-    "secondes": 3.7
+    "secondes": 29.3
   },
   {
     "cle": "constitution",
@@ -63,7 +63,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "constitution.ar.txt",
-    "secondes": 6.4
+    "secondes": 26.5
   },
   {
     "cle": "jo_2018_034",
@@ -101,7 +101,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2018_034.fr.txt",
-    "secondes": 4.5
+    "secondes": 26.2
   },
   {
     "cle": "jo_2018_034",
@@ -139,7 +139,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2018_034.ar.txt",
-    "secondes": 23.2
+    "secondes": 24.0
   },
   {
     "cle": "jo_2018_028",
@@ -172,7 +172,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2018_028.fr.txt",
-    "secondes": 2.0
+    "secondes": 3.8
   },
   {
     "cle": "jo_2018_028",
@@ -207,7 +207,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2018_028.ar.txt",
-    "secondes": 58.6
+    "secondes": 24.2
   },
   {
     "cle": "jo_2020_025",
@@ -242,7 +242,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2020_025.fr.txt",
-    "secondes": 27.5
+    "secondes": 24.9
   },
   {
     "cle": "jo_2020_025",
@@ -279,7 +279,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2020_025.ar.txt",
-    "secondes": 22.3
+    "secondes": 25.3
   },
   {
     "cle": "jo_2022_032",
@@ -313,7 +313,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_032.fr.txt",
-    "secondes": 22.4
+    "secondes": 23.5
   },
   {
     "cle": "jo_2022_032",
@@ -349,7 +349,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_032.ar.txt",
-    "secondes": 22.7
+    "secondes": 24.9
   },
   {
     "cle": "jo_2022_041",
@@ -383,7 +383,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_041.fr.txt",
-    "secondes": 3.1
+    "secondes": 3.8
   },
   {
     "cle": "jo_2022_041",
@@ -421,7 +421,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_041.ar.txt",
-    "secondes": 4.6
+    "secondes": 23.2
   },
   {
     "cle": "jo_2022_048",
@@ -456,7 +456,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_048.fr.txt",
-    "secondes": 22.6
+    "secondes": 23.0
   },
   {
     "cle": "jo_2022_048",
@@ -493,7 +493,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_048.ar.txt",
-    "secondes": 4.1
+    "secondes": 5.5
   },
   {
     "cle": "jo_2022_050",
@@ -526,7 +526,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_050.fr.txt",
-    "secondes": 2.9
+    "secondes": 35.7
   },
   {
     "cle": "jo_2022_050",
@@ -564,7 +564,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2022_050.ar.txt",
-    "secondes": 5.7
+    "secondes": 2.8
   },
   {
     "cle": "jo_2023_051",
@@ -598,7 +598,7 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2023_051.fr.txt",
-    "secondes": 3.4
+    "secondes": 24.5
   },
   {
     "cle": "jo_2023_051",
@@ -636,143 +636,6 @@
     "pages_sans_texte": 0,
     "etat": "texte tiré",
     "fichier": "jo_2023_051.ar.txt",
-    "secondes": 3.5
-  },
-  {
-    "cle": "jo_2015_039",
-    "langue": "fr",
-    "titre": "Journal officiel n° 39 de 2015 (loi n° 15-12, protection de l'enfant)",
-    "adresse": "https://www.joradp.dz/FTP/jo-francais/2015/F2015039.pdf",
-    "reponse": "HTTP 200",
-    "octets": 334137,
-    "sha256": "5f27be21a52c64774ca802e7412c0125532899b7a476276db4fe30d3638f66d9",
-    "pages": 31,
-    "polices": {
-      "UEUCJC+Times-Roman (TrueType, sans encodage)": 31,
-      "ZVQEOG+Times-Bold (TrueType, sans encodage)": 31,
-      "FFKIAY+Symbol (TrueType, sans encodage)": 31,
-      "FYPHLC+ZapfDingbatsITC (TrueType, sans encodage)": 6,
-      "LLSPJL+Jeezah (TrueType, sans encodage)": 1,
-      "SPQLAW+Jeezah+1 (TrueType, sans encodage)": 1
-    },
-    "images": 2,
-    "producteur": "Acrobat Distiller 6.0.0 pour Macintosh",
-    "createur": "Ready,Set,Go! 6.0",
-    "date": "D:20150813143923+01'00'",
-    "mesures": {
-      "caracteres": 136929,
-      "lettres": 101945,
-      "lettres_arabes": 130,
-      "formes_de_presentation": 96,
-      "lettres_latines": 101719,
-      "caracteres_inconnus": 0
-    },
-    "pages_sans_texte": 0,
-    "etat": "texte tiré",
-    "fichier": "jo_2015_039.fr.txt",
-    "secondes": 22.6
-  },
-  {
-    "cle": "jo_2015_039",
-    "langue": "ar",
-    "titre": "الجريدة الرسمية، العدد 39، سنة 2015 (القانون رقم 15-12، حماية الطفل)",
-    "adresse": "https://www.joradp.dz/FTP/jo-arabe/2015/A2015039.pdf",
-    "reponse": "HTTP 200",
-    "octets": 449431,
-    "sha256": "03d9ce38d9c1fa416324cb283c27f53f78d57168faa1301dad74ebecd42fd7a1",
-    "pages": 36,
-    "polices": {
-      "VBQBOO+Times-Bold (TrueType, sans encodage)": 36,
-      "YZVIHI+Jeezah+1 (TrueType, sans encodage)": 36,
-      "FBGSPY+Jeezah (TrueType, sans encodage)": 36,
-      "QXWNCM+Times-Roman (TrueType, sans encodage)": 32,
-      "HNWEHC+Kufi (TrueType, sans encodage)": 7,
-      "SCAXGT+ZapfDingbatsITC (TrueType, sans encodage)": 7,
-      "GDLMQM+Kufi+1 (TrueType, sans encodage)": 6
-    },
-    "images": 2,
-    "producteur": "Acrobat Distiller 6.0.0 pour Macintosh",
-    "createur": "Ready,Set,Go! 6.0",
-    "date": "D:20150813143908+01'00'",
-    "mesures": {
-      "caracteres": 135889,
-      "lettres": 105922,
-      "lettres_arabes": 45090,
-      "formes_de_presentation": 57630,
-      "lettres_latines": 3202,
-      "caracteres_inconnus": 0
-    },
-    "pages_sans_texte": 0,
-    "etat": "texte tiré",
-    "fichier": "jo_2015_039.ar.txt",
-    "secondes": 3.3
-  },
-  {
-    "cle": "jo_2015_006",
-    "langue": "fr",
-    "titre": "Journal officiel n° 6 de 2015 (lois n° 15-03 et n° 15-04, signature électronique)",
-    "adresse": "https://www.joradp.dz/FTP/jo-francais/2015/F2015006.pdf",
-    "reponse": "HTTP 200",
-    "octets": 324457,
-    "sha256": "45d35b95ba25d64af9105f5646762f441330241c3b58ba74243f67cbca3db82b",
-    "pages": 32,
-    "polices": {
-      "AUBLNB+Times-Roman (TrueType, sans encodage)": 32,
-      "ZSCXJO+Times-Bold (TrueType, sans encodage)": 32,
-      "VGJLZD+Symbol (TrueType, sans encodage)": 32,
-      "JANQXG+ZapfDingbatsITC (TrueType, sans encodage)": 5,
-      "BZEAYF+Muna (TrueType, sans encodage)": 1
-    },
-    "images": 2,
-    "producteur": "Acrobat Distiller 6.0.0 pour Macintosh",
-    "createur": "Ready,Set,Go! 6.0",
-    "date": "D:20150310091653+01'00'",
-    "mesures": {
-      "caracteres": 122091,
-      "lettres": 92073,
-      "lettres_arabes": 0,
-      "formes_de_presentation": 0,
-      "lettres_latines": 92073,
-      "caracteres_inconnus": 0
-    },
-    "pages_sans_texte": 0,
-    "etat": "texte tiré",
-    "fichier": "jo_2015_006.fr.txt",
-    "secondes": 4.6
-  },
-  {
-    "cle": "jo_2015_006",
-    "langue": "ar",
-    "titre": "الجريدة الرسمية، العدد 6، سنة 2015 (القانونان رقم 15-03 ورقم 15-04، التوقيع الإلكتروني)",
-    "adresse": "https://www.joradp.dz/FTP/jo-arabe/2015/A2015006.pdf",
-    "reponse": "HTTP 200",
-    "octets": 439953,
-    "sha256": "ff3af08273459a3ef70b764bf31fe36ce324a5ac4798911b8a35b6147c6444e3",
-    "pages": 36,
-    "polices": {
-      "PWRWAG+Times-Bold (TrueType, sans encodage)": 36,
-      "MLRMHL+Jeezah+1 (TrueType, sans encodage)": 36,
-      "APKVQP+Jeezah (TrueType, sans encodage)": 36,
-      "DLBGRL+Times-Roman (TrueType, sans encodage)": 35,
-      "IKCGKB+Kufi (TrueType, sans encodage)": 13,
-      "XXSFSW+Kufi+1 (TrueType, sans encodage)": 12,
-      "MSEINP+ZapfDingbatsITC (TrueType, sans encodage)": 4
-    },
-    "images": 2,
-    "producteur": "Acrobat Distiller 6.0.0 pour Macintosh",
-    "createur": "Ready,Set,Go! 6.0",
-    "date": "D:20150310091637+01'00'",
-    "mesures": {
-      "caracteres": 124908,
-      "lettres": 97225,
-      "lettres_arabes": 39771,
-      "formes_de_presentation": 54479,
-      "lettres_latines": 2975,
-      "caracteres_inconnus": 0
-    },
-    "pages_sans_texte": 0,
-    "etat": "texte tiré",
-    "fichier": "jo_2015_006.ar.txt",
-    "secondes": 24.9
+    "secondes": 26.3
   }
 ]
