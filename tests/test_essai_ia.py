@@ -431,6 +431,18 @@ def test_un_resultat_obtenu_sur_d_autres_phrases_est_a_refaire(tmp_path, phrases
     assert "Opus-MT : à refaire" in capsys.readouterr().out
 
 
+def test_la_feuille_de_lecture_montre_vingt_phrases_et_chaque_ia(tmp_path):
+    corpus = essai.charger_le_corpus()
+    for cle in ("opus-mt", "nvidia-riva-translate"):
+        essai.traduire_avec(cle, tmp_path, None, corpus, None, fabrique=lambda moteur, modeles: IaParfaite(corpus))
+    feuille = essai.feuille_de_lecture(corpus, essai.lire_les_resultats(tmp_path))
+    assert feuille.count("\n## Phrase ") == 20
+    assert "## Phrase 2, du français vers l'arabe" in feuille and "## Phrase 5, de l'arabe vers le français" in feuille
+    assert feuille.count("| Opus-MT | ") == 20  # dix phrases dans chaque sens
+    assert f"| Opus-MT | {corpus[1].ar} |" in feuille and f"- **Texte** : {corpus[1].fr}" in feuille
+    assert "chez NVIDIA" not in feuille  # les réponses du service d'essai ne sont pas gardées
+
+
 def test_les_catalogues_des_services_sont_notes(tmp_path):
     def envoi(adresse, corps, cle="", delai=60, entetes=None):
         assert adresse == "https://integrate.api.nvidia.com/v1/models" and corps is None

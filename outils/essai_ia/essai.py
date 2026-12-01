@@ -53,6 +53,9 @@ SENS = ((FR, AR), (AR, FR))
 NOM_DU_SENS = {(FR, AR): "du français vers l'arabe", (AR, FR): "de l'arabe vers le français"}
 NOM_DES_MESURES = "mesures.json"
 NOM_DES_TABLEAUX = "tableaux.md"
+NOM_DE_LA_LECTURE = "lecture.md"
+#: Phrases de la feuille de lecture : une sur trois, vingt en tout, dans tous les textes.
+PHRASES_A_LIRE = 20
 #: Mot de demande.txt qui demande la liste des modèles proposés par les services.
 CATALOGUES = "catalogues"
 
@@ -364,6 +367,38 @@ def en_json(lignes: Sequence[dict]) -> list[dict]:
     return sortie
 
 
+def feuille_de_lecture(corpus: Sequence[Phrase], resultats: Sequence[dict]) -> str:
+    """Vingt phrases et ce que chaque IA en a fait, à lire par une personne : les mesures ne lisent pas le sens.
+
+    Une phrase sur trois est prise, pour toucher tous les textes ; une fois du français vers l'arabe, la fois
+    suivante de l'arabe vers le français. Les IA dont les réponses ne sont pas gardées n'y figurent pas.
+    """
+    choisies = list(corpus[1::max(len(corpus) // PHRASES_A_LIRE, 1)])[:PHRASES_A_LIRE]
+    lignes = ["# Essai des IA : vingt phrases à lire", "",
+              "Ce fichier est écrit par `outils/essai_ia/essai.py` : ne le modifiez pas à la main.", "",
+              "Pour chaque phrase : le texte, sa traduction officielle, puis la traduction de chaque IA. Les mesures",
+              "comptent des lettres communes ; elles ne disent pas si le sens est juste. C'est à une personne de le",
+              "dire : pour chaque IA, notez les phrases dont le sens est faux, et celles qu'il faudrait récrire.", ""]
+    for rang, phrase in enumerate(choisies):
+        source, cible = SENS[rang % 2]
+        sens = f"{source}-{cible}"
+        lignes += [f"## Phrase {phrase.numero}, {NOM_DU_SENS[(source, cible)]}", "",
+                   f"{phrase.texte}, {phrase.article}.", "",
+                   f"- **Texte** : {phrase.dans(source)}", f"- **Traduction officielle** : {phrase.dans(cible)}", "",
+                   "| IA | Traduction |", "| --- | --- |"]
+        for resultat in resultats:
+            fiche = resultat["moteur"]
+            if not fiche.get("textes_publics", True):
+                continue
+            for ligne in resultat.get("traductions", []):
+                if ligne["numero"] == phrase.numero and ligne["sens"] == sens:
+                    nom = fiche["nom"] + (" + glossaire" if ligne["variante"] == GLOSSAIRE else "")
+                    texte = " ".join((ligne["texte"] or "(pas de réponse)").split()).replace("|", "\\|")
+                    lignes.append(f"| {nom} | {texte} |")
+        lignes.append("")
+    return "\n".join(lignes)
+
+
 def comparer_avec_sacrebleu(corpus: Sequence[Phrase], resultats: Sequence[dict]) -> str:
     """Refait le calcul de la ressemblance avec la bibliothèque sacreBLEU, si elle est installée, et dit l'écart."""
     try:
@@ -469,6 +504,7 @@ def main(arguments: list[str] | None = None) -> int:
             tableaux.append(f"- {etat['nom']} : {etat['etat']}. {raison}")
         tableaux.append("")
     (options.resultats / NOM_DES_TABLEAUX).write_text("\n".join(tableaux), encoding="utf-8")
+    (options.resultats / NOM_DE_LA_LECTURE).write_text(feuille_de_lecture(corpus, resultats), encoding="utf-8")
     print("\n".join(tableaux))
     return 0
 
