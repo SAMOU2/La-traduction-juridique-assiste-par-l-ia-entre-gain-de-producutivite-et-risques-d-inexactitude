@@ -1,0 +1,4781 @@
+{
+ "moteur": {
+  "cle": "gemma3-4b",
+  "nom": "Gemma 3 4B",
+  "sorte": "IA installée sur l'ordinateur",
+  "fournisseur": "Google",
+  "modele": "gemma3:4b",
+  "installation": "ollama",
+  "groupe": "ollama-gemma3-4b",
+  "style": "consigne",
+  "adresse": "http://127.0.0.1:11434/v1",
+  "variable_de_la_cle": "",
+  "lot": 1,
+  "pause": 0.0,
+  "delai": 600,
+  "avec_glossaire": true,
+  "textes_publics": true,
+  "licence": "Conditions d'utilisation de Gemma",
+  "remarque": "IA généraliste : elle suit une consigne, on peut lui donner les termes du glossaire. 3,3 Go."
+ },
+ "passage": {
+  "date": "2026-12-01T21:11:12Z",
+  "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46745667230",
+  "commit": "3e34dc5"
+ },
+ "etat": "fait",
+ "corpus": {
+  "empreinte": "75e781244f264be3",
+  "phrases": 60,
+  "limite": 0
+ },
+ "traductions": [
+  {
+   "numero": 1,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُسَاهِمُ الجزائرُ في تعزيز التعاون الدولي وتطوير العلاقات الصديقة بين الدول، على أساس المساواة والمصلحة المتبادلة وعدم التدخل في الشؤون الداخلية. وهي تلتزم بمبادئ وأهداف ميثاق الأمم المتحدة.",
+   "secondes": 11.069,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 2,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجيز القانون حظره أو تقييده في مجالات الدفاع الوطني والأمن، أو لجميع الخدمات والأنشطة العامة الضرورية للدولة.",
+   "secondes": 6.691,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 3,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُمارس كافة الحريات الممنوحة لكل مواطن في احترام الحقوق المكتسبة لغيره المنصوص عليها في الدستور، لا سيما الحق في الكرامة، والحياة الخاصة، وحماية الأسرة، وحماية الطفل والشاب.",
+   "secondes": 10.029,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 4,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُحددModalités انتخاب البرلمانيين وتلك المتعلقة باختيار أو تعيين أعضاء مجلس الأمة، والشروط الانتخابية، ونظام الممنوعين والتعارضات المصالح، ونظام التعويضات البرلمانية بموجب قانون تنظيمي.",
+   "secondes": 10.741,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 5,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُمثل المحكمة العليا الجهاز التنظيمي للأنشطة المزاولة من قبل المحاكم والمستويات القضائية.",
+   "secondes": 5.595,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 6,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُكلف بمزاولة الوظائف القضائية الخاصة بمرسوم صادر عن رئيس الدولة بعد موافقة مطابقة من المجلس الأعلى للمحامين.",
+   "secondes": 6.701,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 7,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُكَلَّف المؤسسات والجهات الرقابية فحص مدى توافق الأعمال التشريعية والتنظيمية مع الدستور، وكذلك التحقق من شروط الاستخدام والإدارة المادية للموارد المادية، وشروط إدارة الأموال العامة.",
+   "secondes": 9.813,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 8,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "عندما تُصدر المحكمة الدستورية العليا حكمًا بأن نصًا تشريعيًا أو تنظيميًا ينتهك الدستور على أساس ما ورد في المادة 195 أعلاه، فإن هذا النص يفقد كل سَلاحٍ له، اعتبارًا من التاريخ المحدد في قرار المحكمة.",
+   "secondes": 11.246,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 9,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تساهم المحكمة العليا للحسابات في تطوير الحوكمة الجيدة، والشفافية في إدارة الشؤون المالية العامة، ومحاسبة المسؤولين.",
+   "secondes": 7.412,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 10,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "لِمجلس الشيوخ الوطني المستقل للإنتخابات مَهْمَةُ إِعْدادِ وَتَنْظِيمِ وَإِدَارَةِ وَرُقَابَةِ الانتخابات الرَّئَاسِيَّةِ وَالتَّقْسِيْرِيَّةِ وَالْمُحَلِّيَّةِ، بَعْضَ الدِّعَمَاتِ، وَأَيْضًا الْعَمَلِيَّاتِ الرَّفْعِيَّةِ.",
+   "secondes": 17.206,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 11,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يشمل النظام القضائي العادي المحكمة العليا، والدوائر، والمحاكم.",
+   "secondes": 4.491,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 12,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُحدَّدُ عددُ الأيَّامِ والساعاتُ ومَكَانَاتُ الجَلسَياتِ لِلِهِيَاتِ القَضَائِيَّةِ في مُبَدَئِ كُلِّ سَنَةٍ قَضَائِيَّةٍ بِأُمْرٍ صَدَّرَهُ رَئِيسُ هَذِهِ الهِيَاهَاتِ، بَعْدَ مَلَامَسَةِ الرِّئَاسَةِ الْجِنَايَّةِ أَوْ مُحَامِي النَّاسِبِينَ، مُخْتَلِفًا عَن سَبَبٍ.",
+   "secondes": 22.073,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 13,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب أن تحدد الأحكام المتعلقة بجلوس الاستئناف عدد الجلسات وجدولها وموعدها وطبيعتها.",
+   "secondes": 6.007,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 14,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُمارِسُ النُّجبُ منَ المُحامينَ العامِّينِ، في حدودِ المحاكمِ والدركاتِ القضائيةِ المتمثلةِ إيَّاهَا، المهامَ المُوَكَّلةَ إليهمْ بموجِبِ قانونِ الإجراءاتِ الجنائيةِ، وقانونِ الإجراءاتِ المدنيةِ والإداريةِ، والتشريعاتِ الخاصةِ.",
+   "secondes": 15.223,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 15,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "إلا بما يقتضيه الأمر من أحكام قانونية، تحكم المحكمة في هيئة سرية.",
+   "secondes": 5.078,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 16,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "في حال وجود مانع لدى قاضٍ، يتم تعويضه بقاضٍ آخر بناءً على أمر الرئيس الجزائي للمحكمة، بعد استشارة النائب العام.",
+   "secondes": 7.267,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 17,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُحدد القواعد المتعلقة بالصلاحية، والتنظيم، وعمل إدارة المحاكم العسكرية من قبل قانون السلطة القضائية العسكرية.",
+   "secondes": 6.273,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 18,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "التفتيش الإداري هو الإحدى عشرة المحكمة من الدرجة الأولى في المسائل الإدارية.",
+   "secondes": 5.125,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 19,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "رئيس المحكمة التجارية المتخصصة يمارس جميع الصلاحيات المخولة لرئيس المحكمة العادية في المسائل المتعلقة بالنزاعات التجارية.",
+   "secondes": 6.381,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 20,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُعد المحاكم الإدارية هي المحاكم المختصة في المسائل المتعلقة بالنزاعات الإدارية، مع استثناء ما أُحيل إلى محاكم أخرى.",
+   "secondes": 7.486,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 21,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "لا تعطل الإجراءات القضائية المرفوعة أمام الهيئة الإدارية تنفيذ الإجراء الإداري المثير للجدل، إلا إذا نصت القانون على خلاف ذلك.",
+   "secondes": 7.407,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 22,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يمكن للطعن لدى المجلس الأعلى، خلال النظر في الاستئناف الذي يطعن فيه، والمحكمة الإدارية الاستئنافية، سواءً كانت تُصدر حكمًا في أول درجة أو في الاستئناف، أن تُمنح دفعة للمستحق إذا لم يكن وجود الدين محل نزاع جدي.",
+   "secondes": 11.608,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 23,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجوز للمُدعى عليه أن يرفع طعناً مؤقتاً حتى وإن قُضِيَ بطلعه في قضية أولية.",
+   "secondes": 6.499,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 24,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تستهدف الالتفاف الثالث إصلاحًا أو سحبًا لأحكام أو قرارات أو أوامر قضائية قدَّرت جوهر النزاع.",
+   "secondes": 6.873,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 25,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب أن تتضمن وسائل الإعلام برامجها، بثًا للثقافة الوقائية من جميع أشكال التمييز والخطاب الكراهي، وتعزيز التسامح والقيم الإنسانية.",
+   "secondes": 8.034,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 26,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يشكل المعهد كياناً وطنياً يتمتع بالشخصية الاعتبارية والاستقلالية المالية والإدارية.",
+   "secondes": 5.274,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 27,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يستفيد رئيس المعهد وأعضاؤه من جميع الضمانات التي تمكنهم من القيام بمهامهم بكل استقلالية ونزاهة وموضوعية. وهم يحصلون على الحماية من التهديد والعنف والإهانة، وذلك وفقًا للقوانين السارية.",
+   "secondes": 11.265,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 28,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُضعّف المنظومة ويُقرّر النظام الداخلي الخاص به، ويُعلَن هذا النظام في الجريدة الرسمية للجمهورية الجزائرية الديمقراطية والاشتراكية.",
+   "secondes": 8.397,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 29,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "بَرْفَعَ نَفْسِهِ، تَتِمُّ لِلسَّلْطَاتُ الْقَضَائِيَّةُ الْعَالجِرِيَّةُ إِخْصَاصُهَا بِإِدْرَاكِ الْجَرَائِمِ الْمَضَمَّنَةِ فِي هَذِهِ اللَّايَةِ، الَّتِي تَتِمُّ بِهَا وَإِذَا كَانَتْ مُتَعَلِّقَةً بِجَرَايمٍ مُتَعَلِّقَةً بِالْجَرِيمَةِ، وَتُسَوَّغُ بِهَا بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُسَوَّغُ بِشَكْلٍ مُتَعَلِّقٍ بِالْجَرِيمَةِ، وَتُعَلَّمُ بِشَكْلٍ مُتَعَلِّقٍ بِالْج",
+   "secondes": 118.006,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 30,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجوز للنيابة القضائية، عند الاقتضاء، أن تأمر الموردين للخدمات، بالقبض الفوري للبيانات المتعلقة بمحتوى و/أو حركة المرور التي تتعلق بالجرائم المنصوص عليها في هذا القانون، وفقًا للإجراءات المنصوص عليها في التشريعات الحالية.",
+   "secondes": 12.366,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 31,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الكيان القانوني الذي يرتكب عدوانًا مُنصوصًا عليه في هذه القانون، يكون خاضعًا للعقوبات المنصوص عليها في الإجراء الجنائي.",
+   "secondes": 7.145,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 32,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُلبى الطلبات المتعلقة بالتعاون القضائي الدولي ترمي إلى تبادل المعلومات أو اتخاذ أي إجراء تحفظي وفقًا للاتفاقيات الدولية ذات الصلة، والمعاهدات الثنائية، وبموجب مبدأ المتبادلية.",
+   "secondes": 10.351,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 33,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب أن يُسَجَّل المنتج الناتج عن هذه البيعة، بعد استلامه، في حساب الائتمان الخاص بالموفر الإلكتروني المقيم في الجزائر لدى بنك معتمد من البنك المركزي الجزائري، أو لدى الجزائر بوست.",
+   "secondes": 10.122,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 34,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب أن يسبق أي معاملة تجارة إلكترونية عرض تجاري إلكتروني وتُسَجَّل بموجب عقد إلكتروني مُعَدَّل مُصَدَّق من قبل المستهلك الإلكتروني.",
+   "secondes": 9.535,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 35,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "لا يجوز للمستهلك الإلكتروني رفض التوقيع على الإقرار بالاستلام.",
+   "secondes": 4.565,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 36,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "عندما يورد المورد الإلكتروني منتجًا أو خدمة لم يتم طلبها من المستهلك الإلكتروني، فلا يجوز له المطالبة بدفع سعرها أو رسوم توصيلها.",
+   "secondes": 8.139,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 37,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب على المورد إعادة بضاعته، في حالة تسليم سلعة غير مطابقة للطلب أو في حالة وجود منتج معيب.",
+   "secondes": 6.461,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 38,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "لا يجوز للمورد عدم المصادقة على طلب شراء منتج غير متوفر في المخزون.",
+   "secondes": 4.926,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 39,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُسْتَفَادُ في سداد معاملات الأعمال التجارية الإلكترونية، سواءً عن بُعد أو عند تسليم المنتج، من خلال وسائل الدفع المصرح بها وفقًا للإطار التشريعي الساري المفعول.",
+   "secondes": 9.032,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 40,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "بَرْفَةِ الْمُسْتَشِيرِينَ وَالْمُخْتَصِّينَ فِي الدَّوَامِ الْجُنُدِيِّ الْجُرْحِيِّ الَّذِينَ يُقَدَّرُهُمْ كُودُ الإِجْرَاءِ الْجُنُحِيِّ، يُؤْكَلُّونَ عَلَى تَحْدِيدِ الْخِصُومِ عَلَى مَا فِي شَطَاءِ هَذِهِ اللَّوْحَةِ، وَالْمُسْتَعِمُونَ مِنَ الْفُرُوضِ الْمُخَصَّصَةِ لِاجْتِنَابِ الْإِشْرَاعِ التَّابِعَةُ لِلْمُدَارَاتِ الْمَسْؤُولَةِ عَنِ التِّجَارَةِ.",
+   "secondes": 28.668,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 41,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "لا يجوز أن تستند أيّ حكم قضائي يتضمن تقييمًا لسلوك شخص ما إلى معالجة آلية للبيانات الشخصية بهدف تقييم جوانب معينة من شخصيته.",
+   "secondes": 8.571,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 42,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب على صاحب عملية المعالجة، إذا كان ذلك مستثنىً من الإشعار، أن يبلغ أي شخص يطلب ذلك بالمعلومات المتعلقة بموضوع المعالجة، ومعلومات صاحب عملية المعالجة، والبيانات التي يتم التعامل معها، وأطرافها.",
+   "secondes": 11.078,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 43,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُحددّ وضعُ موظفي الأجهزةِ الوطنيةِ بمُستَ DOCUMENT خاصّ.",
+   "secondes": 5.017,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 44,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب أن تضمن هذه التدابير مستوىً من الأمان المناسب بالنظر إلى المخاطر التي يمثلها المعالجة وطبيعة البيانات المحمية.",
+   "secondes": 7.189,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 45,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يشترط على صاحب البيانات وعلى الأشخاص الذين لديهم علم بالبيانات الشخصية أثناء ممارسة مهامهم الوظيفية، أن يلتزموا بالحفاظ على سرية المهنة حتى بعد انتهاء ممارسة هذه المهام، وذلك تخلفًا عن العقوبات المنصوص عليها في التشريعات الجارية.",
+   "secondes": 11.883,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 46,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُسَجَّل الانتهاكات للنصوص الحالية لهذه القانون بمطالبات مخزّنة. يجب أن تُرسَل هذه المطالبات دون تأخير إلى ممثل الادعاء العام ذي الاختصاص القضائي الإقليمي.",
+   "secondes": 9.52,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 47,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تكون المحاكم الجزائرية مختصةً بالفصل في الجرائم المنصوص عليها في هذه القانون، والتي ارتكبت خارج حدود الجمهورية من قبل جزائري أو شخص أجنبي مقيم في الجزائر أو مؤسسة شخصية تتمتع بالشخصية القانونية الجزائرية.",
+   "secondes": 10.547,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 48,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الكيان القانوني الذي يرتكب الجرائم المنصوص عليها في هذه القانون، يعاقب بموجب الأحكام الواردة في الإجراء العقابي.",
+   "secondes": 7.345,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 49,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "استثمار التوسع: أي استثمار يتم إنجازه بهدف زيادة القدرات الإنتاجية للسلع والخدمات، من خلال الحصول على وسائل إنتاج جديدة تتضافر مع الوسائل الموجودة.",
+   "secondes": 8.372,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 50,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يضمن الدولة حماية حقوق الملكية الفكرية، وذلك وفقًا للإطار التشريعي الساري.",
+   "secondes": 5.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 51,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُصَدِّر المجلس الوطني للاستثمار تقريرًا سنويًا لتقييم يُوجَّه إلى رئيس الجمهورية.",
+   "secondes": 5.978,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 52,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تتيح هذه المنصة الرقمية، المتصلة بأنظمة المعلومات لدى المؤسسات والجهات المسؤولة عن القيام بالاستثمار، التشفير الكامل للإجراءات وإنجاز جميع الإجراءات الشكلية المتعلقة بالاستثمار عبر الإنترنت.",
+   "secondes": 9.602,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 53,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُحدَّد الآليات المتبعة لتطبيق هذا المادة، بالإضافة إلى قائمة الممتلكات والخدمات غير المؤهلة للحصول على المزايا المنصوص عليها في أحكام هذه القانون، من خلال التنظيم.",
+   "secondes": 9.172,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 54,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُحفظ الحقوق والمزايا المكتسبة قانونًا بموجب التشريعات السابقة على هذا القانون.",
+   "secondes": 5.879,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 55,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يَمُلِي هذا العقد إبرام صفقات لشراء الأعمال المتعلقة بإنجاز أعمال البناء والتشييد، أو أعمال الهندسة المدنية، بالإضافة إلى أعمال شبكات الخدمات المتنوعة، من قبل جهة اقتصادية، مع الالتزام بالاحتياجات المحددة من قبل الجهة المتعاقدة بصفتها صاحب العمل.",
+   "secondes": 12.712,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 56,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يمكن للجهة المتعاقدة أن تلجأ، وفقًا للوقائع، إلى إبرام عقود برامج أو عقود شراء.",
+   "secondes": 6.042,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 57,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب إيداع ملف وطني، وملفات قطاعية، وملف على مستوى كل خدمة متعاقدة مع مشغّلين اقتصاديين، ويجب تحديثها بشكل دوري. يتحدد محتوى هذه الملفات، وكذلك شروط تحديثها، بالمرسوم الصادر عن الوزير المكلف بالشؤون المالية.",
+   "secondes": 12.364,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 58,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُعدّ عُفاءُ الدَّفعِ لِلرِّباثِ المُتَأخِّرَةِ من مسؤوليةَ الشَّركةِ المُقَلِّدةِ. ويُوجَدُ ذلكَ عندما لا يكونُ التأخُّرُ مُقَايِمًا للشَّرِكَةِ المُتَّفَقَةِ.",
+   "secondes": 13.247,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 59,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "‍تُنشَّأ لجنة لتسوية المنازعات الوديّة الناشئة عن تنفيذ الصفقات العمومية المبرمة مع الشركاء المتعاقدين الوطنيين، لدى كل وزارة وكل ولاية.",
+   "secondes": 8.688,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 60,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تخضع الملفات التي تقع ضمن اختصاص لجان المشتريات العمومية للرقابة اللاحقة، وذلك بما يتفق مع أحكام التشريعات والتنظيمات الجارية.",
+   "secondes": 8.219,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 1,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'Algérie œuvre en faveur du soutien à la coopération internationale, au développement des relations amicales entre les États, sur la base de l'égalité, de l'intérêt mutuel et du non-ingérence dans les affaires intérieures. Elle adopte les principes de la Charte des Nations Unies et de ses objectifs.",
+   "secondes": 12.033,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 2,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le présent article peut restreindre la pratique de ce droit, ou fixer des limites à son exercice dans les domaines de la défense nationale et de la sécurité, ou dans tous les services ou activités de l’intérêt vital de la nation.",
+   "secondes": 8.792,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 3,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'exercice de toutes les libertés est effectué dans le respect des droits reconnus aux autres en vertu de la Constitution, notamment le respect du droit à l'honneur, du droit à la vie privée, ainsi que la protection de la famille, de l'enfance et de l'adolescence.",
+   "secondes": 10.478,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 4,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les modalités de l'élection des députés et de l'élection ou du recrutement des membres de l'Assemblée Nationale ainsi que les conditions de leur éligibilité, le régime de leur inéligibilité, les cas de conflits d'intérêt et le régime des indemnités parlementaires sont définis par une loi organique.",
+   "secondes": 11.816,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 5,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La Cour supérieure représente l'organe d'évaluation des activités des conseils de juridiction et des tribunaux.",
+   "secondes": 4.94,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 6,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les nominations aux fonctions judiciaires qualificatives sont effectuées par décret présidentiel après avis conforme du Conseil Supérieur de la Judicature.",
+   "secondes": 5.617,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 7,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les institutions constitutionnelles et les organes de contrôle sont chargés d'enquêter sur la conformité de la législation et de la réglementation à la Constitution, ainsi que sur les modalités d'utilisation et de gestion des moyens matériels et des fonds publics.",
+   "secondes": 9.302,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 8,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Si la Cour Constitutionnelle estime qu'une disposition législative ou réglementaire est contraire à la Constitution, conformément à l'article 195 ci-dessus, cette disposition perd son effet à compter du jour que la Cour Constitutionnelle déterminera.",
+   "secondes": 9.411,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 9,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le conseil des comptes contribue au renforcement de la bonne gouvernance et de la transparence dans la gestion des fonds publics et au dépôt des comptes.",
+   "secondes": 6.386,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 10,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La Haute Autorité de Planification Électorale est chargée de préparer, d'organiser et de gérer les élections présidentielles, législatives et locales, ainsi que les référendums, et de veiller à leur respect.",
+   "secondes": 8.67,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 11,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le système judiciaire ordinaire comprend la Cour Suprême, les Conseils de Judicare et les tribunaux.",
+   "secondes": 4.825,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 12,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Détermine les jours, les heures et les lieux des séances des juridictions, au début de chaque année judiciaire, par des ordres émis par leurs chefs, après consultation de l'Office Public du Procécur général ou du Procureur de la République, selon les cas.",
+   "secondes": 10.054,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 13,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L’ordonnance fixant les audiences pendant la période de grève générale des avocats doit préciser le nombre, l’heure et le jour ainsi que la nature desdites audiences.",
+   "secondes": 6.953,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 14,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les procureurs généraux du conseil judiciaire et des tribunaux affiliés y déchargent les fonctions qui leur sont confiées par le Code de procédure pénale, le Code de procédure civile et administrative, ainsi que les textes spécifiques.",
+   "secondes": 8.535,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 15,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le Conseil Judiciaire tranche par composition جماعية, sauf si la loi prévoit autrement.",
+   "secondes": 4.229,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 16,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "En cas de manquement d’un juge, celui-ci est provisoirement réputé substitué par un autre juge, conformément à un arrêté du Président du Conseil Judiciaire, après consultation du Procureur Général.",
+   "secondes": 8.499,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 17,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les règles relatives à l’attribution des compétences des juridictions militaires, à leur organisation et à leur fonctionnement sont définies par la loi applicable au domaine de l’ordre de sécurité intérieure.",
+   "secondes": 7.202,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 18,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La juridiction administrative de première instance en matière administrative.",
+   "secondes": 3.446,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 19,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le président de la chambre commerciale spécialisée exerce toutes lesvoegdheden qui sont confiées au président de la chambre ordinaire dans les litiges commerciaux.",
+   "secondes": 5.781,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 20,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les juridictions administratives sont les instances de l’ordre public dans les litiges administratifs, à l’exception des litiges qui relèvent de juridictions autres.",
+   "secondes": 7.15,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 21,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Ne suspend pas la poursuite de la procédure judiciaire relevée devant l'instance administrative la décision administrative contestée, sauf indication contraire prévue par la loi.",
+   "secondes": 6.652,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 22,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Il est loisible au Conseil d'État, lorsqu'il tranche en qualité de juridiction d'appel, et à la Cour Administrative d'Appel lorsqu'elle tranche en qualité de juridiction de première instance ou en appel, d'accorder une avance financière au créancier qui en fait la demande, pour autant qu'il ne conteste pas l'existence de la dette de manière sérieuse.",
+   "secondes": 14.107,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 23,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Il est loisible pour le défendeur de faire appel de l’ordonnance au fond, même en cas de perte de son droit d’introduire un recours en appel principal.",
+   "secondes": 6.871,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 24,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'objectif de l'exception soulevée par une partie non partie est de faire réviser ou annuler la décision ou l'ordonnance qui a tranché le litige.",
+   "secondes": 7.179,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 25,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les médias devront veiller à ce que leurs programmes diffusent la culture de prévention de toutes les formes de discrimination, l'antirhatche, la tolérance et les valeurs humaines.",
+   "secondes": 7.578,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 26,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le Centre National de la Recherche Scientifique est un établissement national doté de la personnalité morale et jouissant d'une autonomie financière et administrative.",
+   "secondes": 6.074,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 27,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le président de laobservatoire ainsi que ses membres jouissent de toutes les garanties qui leur permettent d'accomplir leurs missions avec indépendance, probité et neutralité, et bénéficient de la protection contre la menace, la violence et l'insulte conformément à la législation en vigueur.",
+   "secondes": 10.475,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 28,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le présent Observatoire est régi par son règlement intérieur qui est approuvé et publié au Journal Officiel de la République Algérienne Démocratique et Populaire.",
+   "secondes": 6.982,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 29,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "outre les règles d’attribution de compétence prévues du Code de procédure pénale, les juridictions algériennes sont compétentes pour connaître des crimes prévus par ce Code, commis en dehors du territoire national, lorsqu’il y a une victime algérienne ou ressortissante étrangère résidant en Algérie.",
+   "secondes": 11.667,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 30,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La juridiction compétente, le cas échéant, peut émettre une ordonnance enjoignant les prestataires de services de conserver immédiatement les données relatives au contenu et/ou au flux de circulation liées aux infractions prévues par la présente loi, conformément aux modalités définies dans la législation en vigueur.",
+   "secondes": 11.267,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 31,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le personne morale qui commet l'une des infractions prévues dans ce texte sera passible des sanctions prévues par le Code Pénal.",
+   "secondes": 6.43,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 32,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les demandes de coopération judiciaire internationale visant au partage d’informations ou à la prise de mesures conservatoires sont traitées conformément aux conventions internationales pertinentes et aux accords bilatéraux internationaux, ainsi que selon le principe de réciprocité.",
+   "secondes": 8.481,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 33,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les recettes issues de cette vente devront être versées sur le compte du fournisseur électronique domicilié en Algérie auprès d’une banque habilitée par la Banque d’Algérie, ou auprès de la Poste Algérie.",
+   "secondes": 8.607,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 34,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Toute transaction commerciale électronique doit être précédée d’une présentation électronique et être documentée par un contrat électronique auquel le consommateur électronique est partie.",
+   "secondes": 6.361,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 35,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le consommateur électronique ne peut refuser de signer le récépissé de réception.",
+   "secondes": 4.208,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 36,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Lorsque le prestataire électronique livre un produit ou un service qui n'a pas été commandé par le consommateur électronique, il ne peut pas réclamer le paiement du prix ou des frais de livraison.",
+   "secondes": 7.829,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 37,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L’opérateur électronique est tenu de régulariser la commande, en cas de livraison d’un produit ne correspondant pas à la commande passée ou en cas de défaut constaté sur le produit.",
+   "secondes": 7.749,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 38,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le site internet ne doit pas valider de commande de produit qui n'est pas disponible dans les stocks.",
+   "secondes": 4.87,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 39,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les paiements dans les transactions électroniques commerciales sont effectués à distance ou au moment de la livraison du produit, par le biais des moyens de paiement agréés, conformément à la législation en vigueur.",
+   "secondes": 7.683,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 40,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Outre les officiers et les agents de la police judiciaire tels que définis par la loi sur les procédures pénales, les agents appartenant aux services privés de contrôle rattachés aux administrations chargées du commerce sont habilités à constater les infractions aux dispositions de cette loi.",
+   "secondes": 9.816,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 41,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les jugements qui exigent un examen du comportement d'une personne ne peuvent être fondés sur le traitement automatisé des données à caractère personnel, incluant l'évaluation de certains aspects de sa personnalité.",
+   "secondes": 8.187,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 42,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'auteur du traitement dont l'exonération du déclaration est prévue doit transmettre à chaque personne qui a formulé une demande à cet effet les informations relatives à l'objectif du traitement, à l'identité du responsable et à son adresse, ainsi que les données traitées et à leur destinataire.",
+   "secondes": 10.503,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 43,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le texte juridique fondamental applicable aux utilisateurs de l’autorité nationale est régi par un texte spécifique.",
+   "secondes": 4.473,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 44,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Il convient que ces mesures garantissent un niveau de sécurité approprié compte tenu des risques que présente le traitement et de la nature des données à protéger.",
+   "secondes": 6.26,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 45,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Il est obligatoire pour le responsable du traitement et les personnes qui ont été informées, pendant l'exercice de leurs fonctions, de données à caractère personnel, en vertu du secret professionnel, même après la cessation de leurs fonctions, sous réserve des sanctions prévues par la législation en vigueur.",
+   "secondes": 10.007,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 46,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les infractions prévues par ce texte doivent être constatées par procès-verbaux et, immédiatement par la suite, doivent être adressées au Procureur de la République compétent sur le plan territorial.",
+   "secondes": 7.373,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 47,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les juridictions algériennes sont compétentes pour poursuivre les infractions prévues dans ce texte, commises en dehors du territoire de la République, par un Algérien ou par une personne étrangère résidant en Algérie ou par une personne morale soumise au droit algérien.",
+   "secondes": 9.77,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 48,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'entité morale qui commet les infractions prévues par ce texte est passible des sanctions prévues par le Code Pénal.",
+   "secondes": 6.084,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 49,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Investissement d'extension : Tout investissement réalisé dans le but d'accroître les capacités de production de biens et/ou de services par l'acquisition de nouveaux moyens de production qui viennent s'ajouter à ceux qui existent déjà.",
+   "secondes": 8.766,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 50,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L’État garantit la protection des droits de propriété intellectuelle conformément à la législation en vigueur.",
+   "secondes": 4.803,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 51,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le Conseil National des Investissements soumet à l’ Président de la République un rapport d’évaluation annuel.",
+   "secondes": 4.791,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 52,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Cette plateforme numérique connectée, au niveau interopérable, permet aux systèmes d'information des organismes et administrations chargés du processus d'investissement d'éliminer toute dimension matérielle des procédures et de réaliser, par le biais d'Internet, toutes les opérations liées à l'investissement.",
+   "secondes": 10.314,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 53,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les modalités d'application de cette article ainsi que la liste des biens et des services non admissibles aux avantages prévus par les dispositions de ce décret seront déterminées par voie d'arrondissement.",
+   "secondes": 7.909,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 54,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'investisseur conserve les droits et avantages acquis par voie légale, conformément aux législations antérieures à la présente loi.",
+   "secondes": 5.365,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 55,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La présente convention relative aux travaux a pour objectif la réalisation d'une installation, d'ouvrages de construction ou d'opérations d'ingénierie civile, ainsi que d'opérations de réseaux divers, par un opérateur économique, dans le respect des besoins définis par l'entité commanditaire en sa qualité de maître d'ouvrage.",
+   "secondes": 12.171,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 56,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La présente entité contractante peut, selon les circonstances, recourir à la conclusion de contrats de programmes ou de contrats d'approvisionnement.",
+   "secondes": 5.938,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 57,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Conservez des cartes nationales, des cartes sectorielles et des cartes au niveau de chaque entité contractuelle et mettez-les régulièrement à jour pour les opérateurs économiques. Le contenu et les conditions de mise à jour de ces cartes sont définis par un décret du Ministre chargé des Finances.",
+   "secondes": 10.752,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 58,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'exonération du paiement des sanctions financières due au retard revient à la responsabilité du service contractuel. Cet exonération s'applique lorsque le retard n'a pas été causé par le contractant.",
+   "secondes": 7.94,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 59,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Se met en place un comité pour la conciliation amiable des litiges découlant de l'exécution des contrats publics conclus avec les opérateurs économiques nationaux, au niveau de chaque ministère et de chaque wilaya.",
+   "secondes": 8.025,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 60,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les dossiers relevant de la compétence des commissions des marchés sont soumis à un contrôle postérieur conformément aux dispositions législatives et réglementaires en vigueur.",
+   "secondes": 5.942,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 1,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُسَاعِي الجزائِر على تعزيز التعاون الدولي وتطوير العلاقات الصديقة بين الدول، على أساس المساواة والمصلحة المتبادلة وعدم التدخل في الشؤون الداخلية. وهي تتبنى مبادئ وأهداف ميثاق منظمة الأمم المتحدة.",
+   "secondes": 12.863,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "œuvre",
+     "مصنف"
+    ],
+    [
+     "État",
+     "دولة"
+    ],
+    [
+     "égalité",
+     "مساواة"
+    ],
+    [
+     "intérêt",
+     "مصلحة"
+    ],
+    [
+     "non-ingérence dans les affaires intérieures",
+     "عدم التدخل في الشؤون الداخلية"
+    ],
+    [
+     "principe",
+     "مبدأ"
+    ],
+    [
+     "charte",
+     "ميثاق"
+    ],
+    [
+     "Organisation des Nations Unies",
+     "منظمة الأمم المتحدة"
+    ]
+   ]
+  },
+  {
+   "numero": 2,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يمكن للقانون أن يحظرها أو يحد من ممارستها في مجالات دفاع وطني وأمن، أو لجميع الخدمات والأنشطة العامة التي تخدم مصلحة أمة حيوية.",
+   "secondes": 8.935,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "défense nationale",
+     "دفاع وطني"
+    ],
+    [
+     "service",
+     "خدمة"
+    ],
+    [
+     "intérêt",
+     "مصلحة"
+    ],
+    [
+     "nation",
+     "أمة"
+    ]
+   ]
+  },
+  {
+   "numero": 3,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُمارس كافة حريات كل مواطن في احترام الحقوق المكتسبة لغيره المنصوص عليها في الدستور، لا سيما الحق في الشرف، والحياة الخاصة، وحماية الأسرة، وحماية الطفل والشاب.",
+   "secondes": 10.795,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "libertés",
+     "حريات"
+    ],
+    [
+     "citoyen",
+     "مواطن"
+    ],
+    [
+     "droit",
+     "حق"
+    ],
+    [
+     "constitution",
+     "دستور"
+    ],
+    [
+     "droit à l'honneur",
+     "الحق في الشرف"
+    ],
+    [
+     "vie privée",
+     "الحياة الخاصة"
+    ],
+    [
+     "protection",
+     "حماية"
+    ],
+    [
+     "famille",
+     "أسرة"
+    ]
+   ]
+  },
+  {
+   "numero": 4,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُحدد الآليات الخاصة بـ « انتخاب » النواب والآليات المتعلقة بـ « انتخاب » أو « تعيين » « أعضاء مجلس الأمة »، و « الشروط » الخاصة بـ « قابلية الانتخاب »، ونظام « عدم القابلية للانتخاب » و « التنافي »، ونظام « التعويضة البرلمانية » بموجب « قانون عضوي ».",
+   "secondes": 15.946,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "élection",
+     "انتخاب"
+    ],
+    [
+     "député",
+     "نائب"
+    ],
+    [
+     "désignation",
+     "تعيين"
+    ],
+    [
+     "membre du Conseil de la Nation",
+     "عضو مجلس الأمة"
+    ],
+    [
+     "condition",
+     "شرط"
+    ],
+    [
+     "éligibilité",
+     "قابلية الانتخاب"
+    ],
+    [
+     "inéligibilité",
+     "عدم القابلية للانتخاب"
+    ],
+    [
+     "incompatibilité",
+     "تنافٍ"
+    ],
+    [
+     "indemnité parlementaire",
+     "تعويضة برلمانية"
+    ],
+    [
+     "loi organique",
+     "قانون عضوي"
+    ]
+   ]
+  },
+  {
+   "numero": 5,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُشكل المحكمة العليا الهيئة الرَّقابية على أنشطة المجالس القضائية والمحاكم.",
+   "secondes": 6.098,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "Cour suprême",
+     "المحكمة العليا"
+    ],
+    [
+     "organe",
+     "هيئة"
+    ],
+    [
+     "cour",
+     "مجلس قضائي"
+    ],
+    [
+     "tribunal",
+     "محكمة"
+    ]
+   ]
+  },
+  {
+   "numero": 6,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُكلف بالوظائف القضائية الخاصة بموجب مرسوم رئاسي بعد موافقة المجلس الأعلى للقضاء.",
+   "secondes": 6.034,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "décret présidentiel",
+     "مرسوم رئاسي"
+    ],
+    [
+     "Conseil supérieur de la magistrature",
+     "المجلس الأعلى للقضاء"
+    ]
+   ]
+  },
+  {
+   "numero": 7,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُكلف المؤسسات والهيئات الرقابية بالتحقق من مطابقة الإجراءات التشريعية والتنظيمية مع الدستور، وكذلك من شروط استخدام وإدارة الموارد المادية والأموال العامة.",
+   "secondes": 9.874,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "organe",
+     "هيئة"
+    ],
+    [
+     "conformité",
+     "مطابقة"
+    ],
+    [
+     "action",
+     "دعوى"
+    ],
+    [
+     "constitution",
+     "دستور"
+    ],
+    [
+     "condition",
+     "شرط"
+    ],
+    [
+     "gestion",
+     "تسيير"
+    ]
+   ]
+  },
+  {
+   "numero": 8,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "عندما تُصدر المحكمة الدستورية قرارًا بأن مادة تشريعية أو تنظيمية مخالفة للدستور على أساس المادة 195 أعلاه، فإنها تفقد كل آثارها اعتبارًا من التاريخ المحدد في قرار المحكمة.",
+   "secondes": 10.493,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "Cour constitutionnelle",
+     "المحكمة الدستورية"
+    ],
+    [
+     "juge",
+     "قاضٍ"
+    ],
+    [
+     "disposition",
+     "حكم"
+    ],
+    [
+     "article",
+     "مادة"
+    ],
+    [
+     "décision",
+     "قرار"
+    ],
+    [
+     "cour",
+     "مجلس قضائي"
+    ]
+   ]
+  },
+  {
+   "numero": 9,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يساهم مجلس المحاسبة في تطوير حكم راشد، والشفافية في تسيير المالية العمومية، وتقديم الحسابات.",
+   "secondes": 7.676,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "Cour des comptes",
+     "مجلس المحاسبة"
+    ],
+    [
+     "bonne gouvernance",
+     "حكم راشد"
+    ],
+    [
+     "transparence",
+     "شفافية"
+    ],
+    [
+     "gestion",
+     "تسيير"
+    ],
+    [
+     "finances publiques",
+     "المالية العمومية"
+    ],
+    [
+     "reddition des comptes",
+     "تقديم الحسابات"
+    ]
+   ]
+  },
+  {
+   "numero": 10,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "السلطة الوطنية المستقلة للانتخابات مكلفة بإعداد وتنظيم وإدارة والإشراف على انتخابات رئاسية وتشريعية ومحلية، بالإضافة إلى عمليات الاستفتاء.",
+   "secondes": 8.753,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "Autorité nationale indépendante des élections",
+     "السلطة الوطنية المستقلة للانتخابات"
+    ],
+    [
+     "élection présidentielle",
+     "انتخابات رئاسية"
+    ],
+    [
+     "référendum",
+     "استفتاء"
+    ]
+   ]
+  },
+  {
+   "numero": 11,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "نظام قضائي عادي يشمل المحكمة العليا، والمحاكم، والمحاكم الابتدائية.",
+   "secondes": 5.811,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "ordre judiciaire",
+     "نظام قضائي عادي"
+    ],
+    [
+     "Cour suprême",
+     "المحكمة العليا"
+    ],
+    [
+     "cour",
+     "مجلس قضائي"
+    ],
+    [
+     "tribunal",
+     "محكمة"
+    ]
+   ]
+  },
+  {
+   "numero": 12,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُحدَّد أيامًا وساعات ومواقع « الجلسات » لدى « الجهات القضائية » في بداية كل « سنة قضائية » عن طريق « أوامر » تصدرها رؤساء هذه « الجهات القضائية »، بعد استشارة « النائب العام » أو « محافظ الدولة »، حسب الحال.",
+   "secondes": 13.033,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "audience",
+     "جلسة"
+    ],
+    [
+     "juridiction",
+     "جهة قضائية"
+    ],
+    [
+     "année judiciaire",
+     "سنة قضائية"
+    ],
+    [
+     "ordonnance",
+     "أمر"
+    ],
+    [
+     "procureur général",
+     "النائب العام"
+    ],
+    [
+     "commissaire d'État",
+     "محافظ الدولة"
+    ]
+   ]
+  },
+  {
+   "numero": 13,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجب أن تحدد الأحكام المتعلقة بالأوامر التي تنظم الجلسات المؤقتة عدد الجلسة وجدولها وساعتها وصباحًا وموضوعها.",
+   "secondes": 7.85,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "ordonnance",
+     "أمر"
+    ],
+    [
+     "audience",
+     "جلسة"
+    ]
+   ]
+  },
+  {
+   "numero": 14,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُمارِس قضاة النيابة، على مستوى مجلس قضائي ومحاكمهم ذات الصلة، المهام الموكلة إليهم بموجب تقنين الإجراءات الجنائية وتقنين الإجراءات المدنية والإدارية والنصوص الخاصة.",
+   "secondes": 11.064,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "magistrat du parquet",
+     "قاضي النيابة"
+    ],
+    [
+     "cour",
+     "مجلس قضائي"
+    ],
+    [
+     "tribunal",
+     "محكمة"
+    ],
+    [
+     "code",
+     "تقنين"
+    ],
+    [
+     "procédure",
+     "إجراء"
+    ],
+    [
+     "texte",
+     "نص"
+    ]
+   ]
+  },
+  {
+   "numero": 15,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "إلا بما تقضي به الأحكام التعارضية المنصوص عليها في القانون، يجري النظر من قبل مجلس قضائي في تشكيلة جماعية.",
+   "secondes": 7.246,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "disposition",
+     "حكم"
+    ],
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "cour",
+     "مجلس قضائي"
+    ],
+    [
+     "formation collégiale",
+     "تشكيلة جماعية"
+    ]
+   ]
+  },
+  {
+   "numero": 16,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "في حال وجود مانع لدى قاضٍ، يتم تعيين قاضٍ آخر بالوكالة بأمر رئيس المجلس القضائي، بعد استشارة النائب العام.",
+   "secondes": 7.639,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "ordonnance",
+     "أمر"
+    ],
+    [
+     "président de la cour",
+     "رئيس المجلس القضائي"
+    ],
+    [
+     "procureur général",
+     "النائب العام"
+    ]
+   ]
+  },
+  {
+   "numero": 17,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُحدد القواعد المتعلقة بالـ « اختصاص » و « التنظيم » و « طريقة العمل » للـ « جهة قضائية » عسكرية في « تقنين » العدل العسكري.",
+   "secondes": 8.592,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "règle",
+     "قاعدة"
+    ],
+    [
+     "compétence",
+     "اختصاص"
+    ],
+    [
+     "juridiction",
+     "جهة قضائية"
+    ],
+    [
+     "code",
+     "تقنين"
+    ],
+    [
+     "justice",
+     "عدل"
+    ]
+   ]
+  },
+  {
+   "numero": 18,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "محكمة إدارية هي الجهة القضائية من الدرجة الأولى في المسائل الإدارية.",
+   "secondes": 5.428,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "tribunal administratif",
+     "محكمة إدارية"
+    ],
+    [
+     "juridiction du premier degré",
+     "جهة قضائية من الدرجة الأولى"
+    ]
+   ]
+  },
+  {
+   "numero": 19,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "رئيس المحكمة التجارية المتخصصة يمارس جميع الصلاحيات المخولة لرئيس المحكمة العادية في مسائل المنازعات التجارية.",
+   "secondes": 6.486,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "président du tribunal",
+     "رئيس المحكمة"
+    ],
+    [
+     "prérogatives",
+     "صلاحيات"
+    ]
+   ]
+  },
+  {
+   "numero": 20,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "محكمة إدارية هي جهة قضائية عادية في مسائل المنازعات الإدارية، مع استثناء ما أُحيل إلى جهات قضائية أخرى.",
+   "secondes": 8.268,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "tribunal administratif",
+     "محكمة إدارية"
+    ],
+    [
+     "juridiction de droit commun",
+     "جهة قضائية عادية"
+    ],
+    [
+     "contentieux administratif",
+     "المنازعات الإدارية"
+    ],
+    [
+     "juridiction",
+     "جهة قضائية"
+    ]
+   ]
+  },
+  {
+   "numero": 21,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "لا تعطل الدعوى المرفوعة أمام الجهة القضائية الإدارية تنفيذ القرار الإداري المثير للجدل، إلا إذا نص القانون على خلاف ذلك.",
+   "secondes": 7.592,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "action",
+     "دعوى"
+    ],
+    [
+     "juridiction administrative",
+     "جهة قضائية إدارية"
+    ],
+    [
+     "exécution",
+     "تنفيذ"
+    ],
+    [
+     "acte administratif",
+     "قرار إداري"
+    ],
+    [
+     "loi",
+     "قانون"
+    ]
+   ]
+  },
+  {
+   "numero": 22,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يمكن لمجلس الدولة، وذلك خلال استعراضه للاستئناف الذي يطعن به والـ « المحكمة الإدارية للاستئناف »، أن يمنح رصيدًا للدائن الذي يقدم طلبًا له، عندما لا يكون الدين قابلاً للجدال بشدة.",
+   "secondes": 12.446,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "Conseil d'État",
+     "مجلس الدولة"
+    ],
+    [
+     "appel",
+     "استئناف"
+    ],
+    [
+     "tribunal administratif d'appel",
+     "المحكمة الإدارية للاستئناف"
+    ],
+    [
+     "provision",
+     "رصيد"
+    ],
+    [
+     "créancier",
+     "دائن"
+    ],
+    [
+     "demande",
+     "طلب"
+    ],
+    [
+     "créance",
+     "دين"
+    ]
+   ]
+  },
+  {
+   "numero": 23,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يمكن للمستأنف عليه أن يرفع استئنافًا فرعيًا حتى وإن كان قد أُغلِق للاستئناف الأصلي.",
+   "secondes": 7.152,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "intimé",
+     "المستأنف عليه"
+    ],
+    [
+     "appel incident",
+     "استئناف فرعي"
+    ],
+    [
+     "appel principal",
+     "استئناف أصلي"
+    ]
+   ]
+  },
+  {
+   "numero": 24,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تهدف الـ « اعتراض الغير الخارج عن الخصومة » إلى إصلاح أو سحب حكم أو قرار أو أمر قدَّم فيه حكم في صلب النزاع.",
+   "secondes": 7.658,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "tierce opposition",
+     "اعتراض الغير الخارج عن الخصومة"
+    ],
+    [
+     "jugement",
+     "حكم"
+    ],
+    [
+     "arrêt",
+     "قرار"
+    ],
+    [
+     "ordonnance",
+     "أمر"
+    ],
+    [
+     "litige",
+     "نزاع"
+    ]
+   ]
+  },
+  {
+   "numero": 25,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجب أن تتضمن وسائل الإعلام في برامجها، بثًا للثقافة الوقائية من جميع أشكال تمييز بين الأشخاص وخطاب الكراهية، والتسامح والقيم الإنسانية.",
+   "secondes": 8.925,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "discrimination",
+     "تمييز بين الأشخاص"
+    ],
+    [
+     "discours de haine",
+     "خطاب الكراهية"
+    ],
+    [
+     "tolérance",
+     "تسامح"
+    ]
+   ]
+  },
+  {
+   "numero": 26,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يشكل المعهد كياناً وطنياً يتمتع بالشخصية الاعتبارية والاستقلال المالي والإداري.",
+   "secondes": 5.851,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "autonomie financière",
+     "استقلال مالي"
+    ]
+   ]
+  },
+  {
+   "numero": 27,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يستفيد رئيس المعهد وأعضاؤه من جميع الضمانات التي تمكنهم من القيام بمهامهم بكل استقلالية ونزاهة وحياد. كما يستفيدون من الحماية ضد التهديد والإكراه والإهانة، وذلك وفقًا للتشريع ساري المفعول.",
+   "secondes": 13.092,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "garantie",
+     "ضمان"
+    ],
+    [
+     "impartialité",
+     "حياد"
+    ],
+    [
+     "protection",
+     "حماية"
+    ],
+    [
+     "menace",
+     "تهديد"
+    ],
+    [
+     "violence",
+     "إكراه"
+    ],
+    [
+     "outrage",
+     "إهانة"
+    ],
+    [
+     "législation",
+     "تشريع"
+    ]
+   ]
+  },
+  {
+   "numero": 28,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُعدّ المنظومةُ إطارًا داخليًا ويُسنُّه ويُعتمدُ، ويُصدَّقُ بنشره في الجريدة الرسمية لجمهورية الجزائرية الديمقراطية والاشتراكية.",
+   "secondes": 10.361,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "règlement intérieur",
+     "نظام داخلي"
+    ],
+    [
+     "Journal officiel",
+     "الجريدة الرسمية"
+    ],
+    [
+     "république",
+     "جمهورية"
+    ]
+   ]
+  },
+  {
+   "numero": 29,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "بالإضافة إلى القواعد المتعلقة بالاختصاص المنصوص عليها في تقنين الإجراءات الجنائية، فإن الجهات القضائية الجزائرية مختصة بالاطلاع على الجرائم المنصوص عليها في هذا القانون، والتي تُرتكب خارج إقليم وطني، عندما تكون الضحية جزائريًا أو أجنبيًا مقيمًا في الجزائر.",
+   "secondes": 14.69,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "règle",
+     "قاعدة"
+    ],
+    [
+     "compétence",
+     "اختصاص"
+    ],
+    [
+     "code",
+     "تقنين"
+    ],
+    [
+     "procédure",
+     "إجراء"
+    ],
+    [
+     "juridiction",
+     "جهة قضائية"
+    ],
+    [
+     "infraction",
+     "جريمة"
+    ],
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "territoire national",
+     "إقليم وطني"
+    ],
+    [
+     "victime",
+     "ضحية"
+    ],
+    [
+     "étranger",
+     "أجنبي"
+    ]
+   ]
+  },
+  {
+   "numero": 30,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجوز للجهة القضائية، في حال الإذن، أن تأمر الموردين للخدمات بإجراء حجز فوري للبيانات المتعلقة بمحتوى و/أو حركة المرور التي تتعلق بالجرائم المنصوص عليها في هذا القانون، وذلك وفقًا للإجراءات المنصوص عليها في التشريع ساري المفعول.",
+   "secondes": 13.572,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "juridiction",
+     "جهة قضائية"
+    ],
+    [
+     "fournisseur",
+     "مورد"
+    ],
+    [
+     "service",
+     "خدمة"
+    ],
+    [
+     "saisie",
+     "حجز"
+    ],
+    [
+     "infraction",
+     "جريمة"
+    ],
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "législation",
+     "تشريع"
+    ]
+   ]
+  },
+  {
+   "numero": 31,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "الشخص المعنوي الذي يرتكب جريمةً مُحدَّدةً بموجب هذا القانون، يكون مُخضعًا للعقوبات المنصوص عليها في التقنين الجنائي.",
+   "secondes": 8.307,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "personne morale",
+     "شخص معنوي"
+    ],
+    [
+     "infraction",
+     "جريمة"
+    ],
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "peine",
+     "عقوبة"
+    ],
+    [
+     "code",
+     "تقنين"
+    ]
+   ]
+  },
+  {
+   "numero": 32,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُلبى طلبات التعاون القضائي الدولي الموجهة نحو المقايضة بالمعلومات أو اتخاذ أي تدبير تحفظي وفقًا للاتفاقيات الدولية ذات الصلة، والاتفاقيات الثنائية، وبموجب مبدأ المعاملة بالمثل.",
+   "secondes": 11.902,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "demande",
+     "طلب"
+    ],
+    [
+     "entraide judiciaire",
+     "التعاون القضائي"
+    ],
+    [
+     "échange",
+     "مقايضة"
+    ],
+    [
+     "mesure conservatoire",
+     "تدبير تحفظي"
+    ],
+    [
+     "convention internationale",
+     "اتفاقية دولية"
+    ],
+    [
+     "accord",
+     "اتفاق"
+    ],
+    [
+     "principe de réciprocité",
+     "مبدأ المعاملة بالمثل"
+    ]
+   ]
+  },
+  {
+   "numero": 33,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجب أن يُسَجَّل المنتج الناتج عن هذه البيع بعد وفائه في حساب المورد الإلكتروني المقيم في الجزائر لدى بنك معتمد من بنك الجزائر، أو لدى الجزائر للبريد.",
+   "secondes": 9.526,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "vente",
+     "بيع"
+    ],
+    [
+     "paiement",
+     "وفاء"
+    ],
+    [
+     "fournisseur électronique",
+     "مورد إلكتروني"
+    ],
+    [
+     "banque",
+     "بنك"
+    ],
+    [
+     "Banque d'Algérie",
+     "بنك الجزائر"
+    ]
+   ]
+  },
+  {
+   "numero": 34,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجب أن يسبق كل صلح تجارة إلكترونية عرض تجاري إلكتروني، ويتم تحقيقه بعقد إلكتروني تم التحقق منه من قبل المستهلك الإلكتروني.",
+   "secondes": 9.225,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "transaction",
+     "صلح"
+    ],
+    [
+     "commerce électronique",
+     "تجارة إلكترونية"
+    ],
+    [
+     "offre commerciale électronique",
+     "عرض تجاري إلكتروني"
+    ],
+    [
+     "contrat électronique",
+     "عقد إلكتروني"
+    ],
+    [
+     "consommateur électronique",
+     "مستهلك إلكتروني"
+    ]
+   ]
+  },
+  {
+   "numero": 35,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "لا يمكن للمستهلك الإلكتروني رفض التوقيع على إشعار بالاستلام.",
+   "secondes": 5.134,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "consommateur électronique",
+     "مستهلك إلكتروني"
+    ],
+    [
+     "accusé de réception",
+     "إشعار بالاستلام"
+    ]
+   ]
+  },
+  {
+   "numero": 36,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "عندما يورد مورد إلكتروني منتجًا أو خدمة لم يتم طلبها من قبل مستهلك إلكتروني، فلا يجوز له مطالبة وفاء ثمنه أو رسوم شحنها.",
+   "secondes": 9.408,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "fournisseur électronique",
+     "مورد إلكتروني"
+    ],
+    [
+     "service",
+     "خدمة"
+    ],
+    [
+     "consommateur électronique",
+     "مستهلك إلكتروني"
+    ],
+    [
+     "paiement",
+     "وفاء"
+    ],
+    [
+     "prix",
+     "ثمن"
+    ]
+   ]
+  },
+  {
+   "numero": 37,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجب على المورد الإلكتروني إعادة بضاعة، في حالة تسليم مادة غير مطابقة للطلب أو في حالة منتوج معيب.",
+   "secondes": 7.102,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "fournisseur électronique",
+     "مورد إلكتروني"
+    ],
+    [
+     "marchandise",
+     "بضاعة"
+    ],
+    [
+     "article",
+     "مادة"
+    ],
+    [
+     "produit défectueux",
+     "منتوج معيب"
+    ]
+   ]
+  },
+  {
+   "numero": 38,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجب ألا يوافق المورد الإلكتروني على طلب الحصول على منتج غير متوفر في المخزون.",
+   "secondes": 5.815,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "fournisseur électronique",
+     "مورد إلكتروني"
+    ]
+   ]
+  },
+  {
+   "numero": 39,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُجرَى وفاء صلحات البيع التجاري الإلكتروني، سواءً عن بُعد أو عند تسليم المنتج، بوسائل الدفع المصرح بها وفقًا للتشريع ساري المفعول.",
+   "secondes": 9.064,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "paiement",
+     "وفاء"
+    ],
+    [
+     "transaction",
+     "صلح"
+    ],
+    [
+     "moyen de paiement",
+     "وسيلة دفع"
+    ],
+    [
+     "législation",
+     "تشريع"
+    ]
+   ]
+  },
+  {
+   "numero": 40,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "بالإضافة إلى الضباط والوكلاء التابعين للشرطة القضائية المنصوص عليهم في تقنين الإجراءات الجنائية، يجوز للموظفين المنتمين إلى الجسم الخاص للرقابة التابعة للإدارة المسؤولة عن التجارة أن يثبتوا الجرائم المنصوص عليها في هذا القانون.",
+   "secondes": 13.073,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "police judiciaire",
+     "الشرطة القضائية"
+    ],
+    [
+     "code",
+     "تقنين"
+    ],
+    [
+     "procédure",
+     "إجراء"
+    ],
+    [
+     "infraction",
+     "جريمة"
+    ],
+    [
+     "disposition",
+     "حكم"
+    ],
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "administration",
+     "إدارة"
+    ]
+   ]
+  },
+  {
+   "numero": 41,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "لا يجوز أن يكون أي مقرر قضائي يستند إلى معالجة آلية للمعطيات ذات الطابع الشخصي بهدف تقييم جوانب معينة من شخص.",
+   "secondes": 7.988,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "décision de justice",
+     "مقرر قضائي"
+    ],
+    [
+     "personne",
+     "شخص"
+    ],
+    [
+     "données à caractère personnel",
+     "المعطيات ذات الطابع الشخصي"
+    ]
+   ]
+  },
+  {
+   "numero": 42,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجب على المسؤول عن المعالجة المعفي من الإفصاح أن يبلغ أي شخص يقدم طلبًا، بالمعلومات المتعلقة بغاية المعالجة، وهوية ومكانة المسؤول عن المعالجة، والبيانات التي يتم معالجتها، وأسماء مرسليها.",
+   "secondes": 12.198,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "responsable du traitement",
+     "المسؤول عن المعالجة"
+    ],
+    [
+     "personne",
+     "شخص"
+    ],
+    [
+     "demande",
+     "طلب"
+    ],
+    [
+     "finalité du traitement",
+     "غاية المعالجة"
+    ],
+    [
+     "identité",
+     "هوية"
+    ],
+    [
+     "destinataire",
+     "مرسل إليه"
+    ]
+   ]
+  },
+  {
+   "numero": 43,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُحددّ « قانون أساسي » وضع الموظفين التابعين للهيئة الوطنية بمقتضى « نصّ » خاص.",
+   "secondes": 6.372,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "statut",
+     "قانون أساسي"
+    ],
+    [
+     "texte",
+     "نص"
+    ]
+   ]
+  },
+  {
+   "numero": 44,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يجب أن تضمن هذه التدابير مستوى مناسبًا من الأمان بالنظر إلى المخاطر التي يمثلها المعالجة وطبيعة البيانات المحمية.",
+   "secondes": 7.349,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "risque",
+     "خطر"
+    ]
+   ]
+  },
+  {
+   "numero": 45,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "المسؤول عن المعالجة بالإضافة إلى الأشخاص الذين، في سياق ممارسة وظائفهم، توقفت عيونهم عن المعطيات ذات الطابع الشخصي، ملزمون بحماية سر مهني حتى بعد انتهاء ممارسة وظائفهم، وذلك تخفيفًا للعقوبات المنصوص عليها في التشريع ساري المفعول.",
+   "secondes": 13.895,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "responsable du traitement",
+     "المسؤول عن المعالجة"
+    ],
+    [
+     "personne",
+     "شخص"
+    ],
+    [
+     "données à caractère personnel",
+     "المعطيات ذات الطابع الشخصي"
+    ],
+    [
+     "secret professionnel",
+     "سر مهني"
+    ],
+    [
+     "sanction",
+     "جزاء"
+    ],
+    [
+     "législation",
+     "تشريع"
+    ]
+   ]
+  },
+  {
+   "numero": 46,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُسَجَّل الجرائم المرتكبة مخالفةً لأحكام هذا القانون بموجب محاضر. يجب أن تُرسَل هذه المحاضر إلى وكيل الجمهورية المخول قضائيًا دون تأخير.",
+   "secondes": 9.622,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "infraction",
+     "جريمة"
+    ],
+    [
+     "disposition",
+     "حكم"
+    ],
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "procès-verbal",
+     "محضر"
+    ],
+    [
+     "procureur de la République",
+     "وكيل الجمهورية"
+    ]
+   ]
+  },
+  {
+   "numero": 47,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تكون الجهات القضائية الجزائرية مختصةً بالفصل في الجرائم المنصوص عليها في هذا القانون، والتي تُرتكب خارج إقليم الجمهورية، من قبل جزائري، أو شخص أجنبي له موطن في الجزائر، أو شخص معنوي ذو حق جزائري.",
+   "secondes": 12.149,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "juridiction",
+     "جهة قضائية"
+    ],
+    [
+     "infraction",
+     "جريمة"
+    ],
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "territoire",
+     "إقليم"
+    ],
+    [
+     "république",
+     "جمهورية"
+    ],
+    [
+     "personne",
+     "شخص"
+    ],
+    [
+     "domicile",
+     "موطن"
+    ],
+    [
+     "personne morale",
+     "شخص معنوي"
+    ]
+   ]
+  },
+  {
+   "numero": 48,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "الشخص المعنوي الذي يرتكب الجرائم المنصوص عليها في هذا القانون، يعاقب وفقًا للقواعد المنصوص عليها في التقنين الجنائي.",
+   "secondes": 7.516,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "personne morale",
+     "شخص معنوي"
+    ],
+    [
+     "infraction",
+     "جريمة"
+    ],
+    [
+     "loi",
+     "قانون"
+    ],
+    [
+     "règle",
+     "قاعدة"
+    ],
+    [
+     "code",
+     "تقنين"
+    ]
+   ]
+  },
+  {
+   "numero": 49,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "استثمار التوسع: كل استثمار يتم إنجازه بهدف زيادة القدرات الإنتاجية للأموال و/أو الخدمات، من خلال اكتساب وسائل إنتاج جديدة تتضافر مع تلك الموجودة.",
+   "secondes": 8.796,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "capacité",
+     "أهلية"
+    ],
+    [
+     "biens",
+     "أموال"
+    ],
+    [
+     "service",
+     "خدمة"
+    ],
+    [
+     "acquisition",
+     "اكتساب"
+    ]
+   ]
+  },
+  {
+   "numero": 50,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تضمن الدولة حماية حقوق الملكية الفكرية، بما يتماشى مع التشريع ساري المفعول.",
+   "secondes": 6.155,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "État",
+     "دولة"
+    ],
+    [
+     "protection",
+     "حماية"
+    ],
+    [
+     "droit",
+     "حق"
+    ],
+    [
+     "propriété intellectuelle",
+     "ملكية فكرية"
+    ],
+    [
+     "législation",
+     "تشريع"
+    ]
+   ]
+  },
+  {
+   "numero": 51,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُعدّ المجلس الوطني للاستثمار تقريراً سنوياً لـ « تقييم » ويُوجِّهه إلى « رئيس الجمهورية ».",
+   "secondes": 6.687,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "évaluation",
+     "تقييم"
+    ],
+    [
+     "président de la République",
+     "رئيس الجمهورية"
+    ]
+   ]
+  },
+  {
+   "numero": 52,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تتيح هذه المنصة الرقمية، المتصلة بأنظمة المعلومات لدى المصالح والجهات الإدارية المكلفة بإجراءات الاستثمار، إمكانيةً رقميةً للإجراءات بأكملها وإنجاز جميع الإجراءات الشكلية المتعلقة بالاستثمار عبر الإنترنت.",
+   "secondes": 10.99,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "administration",
+     "إدارة"
+    ],
+    [
+     "procédure",
+     "إجراء"
+    ],
+    [
+     "formalité",
+     "شكلية"
+    ]
+   ]
+  },
+  {
+   "numero": 53,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُحدَّدModalités تطبيق هذا المادة بالإضافة إلى قائمة الأموال والخدمات غير المؤهلة للحصول على المزايا، المنصوص عليها في أحكام هذا القانون، من خلال التنظيم.",
+   "secondes": 8.665,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "article",
+     "مادة"
+    ],
+    [
+     "biens",
+     "أموال"
+    ],
+    [
+     "service",
+     "خدمة"
+    ],
+    [
+     "disposition",
+     "حكم"
+    ],
+    [
+     "loi",
+     "قانون"
+    ]
+   ]
+  },
+  {
+   "numero": 54,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُحفظ حقوق و مزايا الحقوق المكتسبة قانونًا بموجب التشريعات السابقة على هذا القانون.",
+   "secondes": 6.362,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "droit",
+     "حق"
+    ],
+    [
+     "législation",
+     "تشريع"
+    ],
+    [
+     "loi",
+     "قانون"
+    ]
+   ]
+  },
+  {
+   "numero": 55,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُعدّ صفقة الأشغال بمحلّ تنفيذ أعمال إنشاء أو أعمال بناء أو أعمال هندسة مدنية، بالإضافة إلى أعمال شبكات متنوعة، بواسطة متعامل اقتصادي، مع مراعاة الاحتياجات المحددة من قبل مصلحة متعاقدة في سِلة رب العمل.",
+   "secondes": 12.148,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "marché de travaux",
+     "صفقة الأشغال"
+    ],
+    [
+     "objet",
+     "محل"
+    ],
+    [
+     "opérateur économique",
+     "متعامل اقتصادي"
+    ],
+    [
+     "service contractant",
+     "مصلحة متعاقدة"
+    ],
+    [
+     "qualité",
+     "صفة"
+    ],
+    [
+     "maître de l'ouvrage",
+     "رب العمل"
+    ]
+   ]
+  },
+  {
+   "numero": 56,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يمكن للمصلحة المتعاقدة أن تلجأ، وفقًا للوقائع، إلى إبرام عقود برامج أو أسواق طلبات.",
+   "secondes": 6.812,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "service contractant",
+     "مصلحة متعاقدة"
+    ],
+    [
+     "marché",
+     "سوق"
+    ]
+   ]
+  },
+  {
+   "numero": 57,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُحتفظ بمستند وطني، ومستندات قطاعية، ومستند على مستوى كل مصلحة متعاقدة مع المتعاملين الاقتصاديين، ويتم تحديثها بشكل دوري. يُحدّد محتوى هذه المستندات، بالإضافة إلى شروط تحديثها، بمرسوم يصدره الوزير المكلف بالشؤون المالية.",
+   "secondes": 14.285,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "service contractant",
+     "مصلحة متعاقدة"
+    ],
+    [
+     "opérateur économique",
+     "متعامل اقتصادي"
+    ],
+    [
+     "condition",
+     "شرط"
+    ],
+    [
+     "ministre",
+     "وزير"
+    ]
+   ]
+  },
+  {
+   "numero": 58,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تُعدّ عُفاءُ الوفاء بغرامة التأخير من مسؤولية مصلحة المتعاقدة. ويقع ذلك عندما لا يكون التأخير مُقتَضِباً لمتعامل متعاقد.",
+   "secondes": 9.826,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "paiement",
+     "وفاء"
+    ],
+    [
+     "pénalité de retard",
+     "غرامة التأخير"
+    ],
+    [
+     "responsabilité",
+     "مسؤولية"
+    ],
+    [
+     "service contractant",
+     "مصلحة متعاقدة"
+    ],
+    [
+     "partenaire cocontractant",
+     "متعامل متعاقد"
+    ]
+   ]
+  },
+  {
+   "numero": 59,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "يُؤسَّسُ لُجانُ تَوْفِيقِ الحُكَمِ لِـ « نزاع » الـ « تنفيذ » لـ « صفقات عمومية » مُقَعَّةٍ مَعَ الـ « متعامل متعاقد » الوطنيّ، لدى كل « وزارة » و كل « ولاية ».",
+   "secondes": 13.383,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "litige",
+     "نزاع"
+    ],
+    [
+     "exécution",
+     "تنفيذ"
+    ],
+    [
+     "marché public",
+     "صفقة عمومية"
+    ],
+    [
+     "partenaire cocontractant",
+     "متعامل متعاقد"
+    ],
+    [
+     "ministère",
+     "وزارة"
+    ],
+    [
+     "wilaya",
+     "ولاية"
+    ]
+   ]
+  },
+  {
+   "numero": 60,
+   "sens": "fr-ar",
+   "variante": "glossaire",
+   "texte": "تخضع الملفات التي تقع ضمن اختصاص لجنة الصفقات العمومية للرقابة البعدية، وذلك وفقًا للإحكام التشريعية والتنظيمية الجارية.",
+   "secondes": 8.094,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "dossier",
+     "ملف"
+    ],
+    [
+     "commission des marchés publics",
+     "لجنة الصفقات العمومية"
+    ],
+    [
+     "contrôle a posteriori",
+     "رقابة بعدية"
+    ],
+    [
+     "disposition",
+     "حكم"
+    ]
+   ]
+  },
+  {
+   "numero": 1,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "الجزائر تعمل من أجل دعم التعاون الدولي، وتنمية العلاقات الودية بين الدول، على أساس المساواة، والمصلحة المتبادلة، وعدم التدخل في الشؤون الداخلية. وتتبنى مبادئ ميثاق الأمم المتحدة وأهدافه.",
+   "secondes": 12.34,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "دولة",
+     "État"
+    ],
+    [
+     "مساواة",
+     "égalité"
+    ],
+    [
+     "مصلحة",
+     "intérêt"
+    ],
+    [
+     "عدم التدخل في الشؤون الداخلية",
+     "non-ingérence dans les affaires intérieures"
+    ],
+    [
+     "مبدأ",
+     "principe"
+    ],
+    [
+     "ميثاق",
+     "charte"
+    ],
+    [
+     "منظمة الأمم المتحدة",
+     "Organisation des Nations Unies"
+    ]
+   ]
+  },
+  {
+   "numero": 2,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le présent droit peut être interdit par la loi, ou ses limites peuvent être fixées dans les domaines de la défense nationale et de la sécurité, ou dans tous les services et activités publiques présentant un intérêt vital pour la nation.",
+   "secondes": 9.391,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "حق",
+     "droit"
+    ],
+    [
+     "دفاع وطني",
+     "défense nationale"
+    ],
+    [
+     "خدمة",
+     "service"
+    ],
+    [
+     "مصلحة",
+     "intérêt"
+    ],
+    [
+     "أمة",
+     "nation"
+    ]
+   ]
+  },
+  {
+   "numero": 3,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Chaque personne exerce toutes les libertés dans le respect des droits reconnus aux autres, conformément à la constitution, notamment l'respect du droit à l'honneur, de la vie privée, ainsi que la protection de la famille, de l'enfance et de la jeunesse.",
+   "secondes": 11.122,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "شخص",
+     "personne"
+    ],
+    [
+     "حريات",
+     "libertés"
+    ],
+    [
+     "حق",
+     "droit"
+    ],
+    [
+     "دستور",
+     "constitution"
+    ],
+    [
+     "الحق في الشرف",
+     "droit à l'honneur"
+    ],
+    [
+     "الحياة الخاصة",
+     "vie privée"
+    ],
+    [
+     "حماية",
+     "protection"
+    ],
+    [
+     "أسرة",
+     "famille"
+    ]
+   ]
+  },
+  {
+   "numero": 4,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Établit les modalités de l’élection des députés et de la désignation ou de l’élection des membres du Conseil de la Nation, ainsi que les conditions de leur éligibilité, le régime de leur inéligibilité, les cas d’incompatibilité, et le régime des réparations parlementaires, conformément à une loi organique.",
+   "secondes": 13.774,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "انتخاب",
+     "élection"
+    ],
+    [
+     "نائب",
+     "député"
+    ],
+    [
+     "عضو مجلس الأمة",
+     "membre du Conseil de la Nation"
+    ],
+    [
+     "تعيين",
+     "désignation"
+    ],
+    [
+     "شرط",
+     "condition"
+    ],
+    [
+     "حالة التنافي",
+     "cas d'incompatibilité"
+    ],
+    [
+     "تعويض",
+     "réparation"
+    ],
+    [
+     "قانون عضوي",
+     "loi organique"
+    ]
+   ]
+  },
+  {
+   "numero": 5,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "La Cour suprême représente l'organe chargé d'évaluer les travaux des cours et des tribunaux.",
+   "secondes": 5.411,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "المحكمة العليا",
+     "Cour suprême"
+    ],
+    [
+     "هيئة",
+     "organe"
+    ],
+    [
+     "مجلس قضائي",
+     "cour"
+    ],
+    [
+     "محكمة",
+     "tribunal"
+    ]
+   ]
+  },
+  {
+   "numero": 6,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les désignations des fonctions judiciaires de qualité sont effectuées par décret présidentiel après avis conforme du Conseil supérieur de la magistrature.",
+   "secondes": 6.759,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "تعيين",
+     "désignation"
+    ],
+    [
+     "مرسوم رئاسي",
+     "décret présidentiel"
+    ],
+    [
+     "المجلس الأعلى للقضاء",
+     "Conseil supérieur de la magistrature"
+    ]
+   ]
+  },
+  {
+   "numero": 7,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les institutions constitutionnelles et les organes de contrôle sont chargés d’enquêter sur la conformité de la législation et de la réglementation à la constitution, ainsi que sur les modalités d’utilisation et de gestion des deniers publics et des moyens matériels.",
+   "secondes": 10.736,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مؤسسة",
+     "entreprise"
+    ],
+    [
+     "دستورية",
+     "constitutionnalité"
+    ],
+    [
+     "تحقيق",
+     "enquête"
+    ],
+    [
+     "مطابقة",
+     "conformité"
+    ],
+    [
+     "دستور",
+     "constitution"
+    ],
+    [
+     "أموال عمومية",
+     "deniers publics"
+    ],
+    [
+     "تسيير",
+     "gestion"
+    ]
+   ]
+  },
+  {
+   "numero": 8,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Si la Cour constitutionnelle estime qu'une disposition législative ou réglementaire est contraire à la Constitution, selon l'article 195 ci-dessus, cette disposition est déchue rétroactivement à compter du jour fixé par la décision de la Cour constitutionnelle.",
+   "secondes": 10.803,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "المحكمة الدستورية",
+     "Cour constitutionnelle"
+    ],
+    [
+     "مادة",
+     "article"
+    ],
+    [
+     "قرار المحكمة الدستورية",
+     "décision de la Cour constitutionnelle"
+    ]
+   ]
+  },
+  {
+   "numero": 9,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "« مجلس المحاسبة » contribue à la promotion de la bonne gouvernance et de la transparence dans la gestion des deniers publics et le dépôt des comptes.",
+   "secondes": 7.603,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مجلس المحاسبة",
+     "Cour des comptes"
+    ],
+    [
+     "ترقية",
+     "promotion"
+    ],
+    [
+     "حكم راشد",
+     "bonne gouvernance"
+    ],
+    [
+     "شفافية",
+     "transparence"
+    ],
+    [
+     "تسيير",
+     "gestion"
+    ],
+    [
+     "أموال عمومية",
+     "deniers publics"
+    ]
+   ]
+  },
+  {
+   "numero": 10,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "L’Autorité nationale indépendante des élections assure la préparation, l’organisation et la gestion des élections présidentielle, législative et locale, ainsi que des référendums, et suit leur déroulement.",
+   "secondes": 8.842,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "السلطة الوطنية المستقلة للانتخابات",
+     "Autorité nationale indépendante des élections"
+    ],
+    [
+     "تنظيم",
+     "réglementation"
+    ],
+    [
+     "تسيير",
+     "gestion"
+    ],
+    [
+     "انتخابات رئاسية",
+     "élection présidentielle"
+    ],
+    [
+     "استفتاء",
+     "référendum"
+    ]
+   ]
+  },
+  {
+   "numero": 11,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le système judiciaire ordinaire comprend la Cour suprême, les cours et les tribunaux.",
+   "secondes": 4.962,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "نظام قضائي عادي",
+     "ordre judiciaire"
+    ],
+    [
+     "المحكمة العليا",
+     "Cour suprême"
+    ],
+    [
+     "مجلس قضائي",
+     "cour"
+    ],
+    [
+     "محكمة",
+     "tribunal"
+    ]
+   ]
+  },
+  {
+   "numero": 12,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les jours, les heures et les lieux des audiences des juridictions sont fixés au début de chaque année judiciaire par des ordonnances émises par les chefs de ces juridictions, après consultation de l’avis du procureur général ou du commissaire d’État, selon les circonstances.",
+   "secondes": 11.228,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "جلسة",
+     "audience"
+    ],
+    [
+     "جهة قضائية",
+     "juridiction"
+    ],
+    [
+     "سنة قضائية",
+     "année judiciaire"
+    ],
+    [
+     "أمر",
+     "ordonnance"
+    ],
+    [
+     "النائب العام",
+     "procureur général"
+    ],
+    [
+     "محافظ الدولة",
+     "commissaire d'État"
+    ]
+   ]
+  },
+  {
+   "numero": 13,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "L’ordonnance fixant les audiences pendant les vacances judiciaires doit inclure le nombre, l’heure et le jour ainsi que le type des audiences.",
+   "secondes": 7.171,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "أمر",
+     "ordonnance"
+    ],
+    [
+     "جلسة",
+     "audience"
+    ],
+    [
+     "عطلة قضائية",
+     "vacances judiciaires"
+    ]
+   ]
+  },
+  {
+   "numero": 14,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les magistrats du parquet au sein de la cour et des tribunaux affiliés y accomplissent les missions qui leur sont confiées en vertu du code de procédure pénale, du code de procédure civile et administrative, ainsi que des textes spécifiques.",
+   "secondes": 9.881,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "قاضي النيابة",
+     "magistrat du parquet"
+    ],
+    [
+     "مجلس قضائي",
+     "cour"
+    ],
+    [
+     "محكمة",
+     "tribunal"
+    ],
+    [
+     "قانون",
+     "droit"
+    ],
+    [
+     "إجراء",
+     "procédure"
+    ],
+    [
+     "نص",
+     "texte"
+    ]
+   ]
+  },
+  {
+   "numero": 15,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le conseil judiciaire, par formation collégiale, tranche les litiges, sauf disposition contraire prévue par la loi.",
+   "secondes": 5.672,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مجلس قضائي",
+     "cour"
+    ],
+    [
+     "تشكيلة جماعية",
+     "formation collégiale"
+    ],
+    [
+     "قانون",
+     "loi"
+    ]
+   ]
+  },
+  {
+   "numero": 16,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "En cas de contretemps affectant l’un des juges, celui-ci est maintenu de charge par un autre juge, conformément à une ordonnance émanant du président de la cour, après consultation du procureur général.",
+   "secondes": 9.465,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "قاضٍ",
+     "juge"
+    ],
+    [
+     "أمر",
+     "ordonnance"
+    ],
+    [
+     "رئيس المجلس القضائي",
+     "président de la cour"
+    ],
+    [
+     "النائب العام",
+     "procureur général"
+    ]
+   ]
+  },
+  {
+   "numero": 17,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les règles relatives à l’attribution des compétences des juridictions militaires, à leur organisation et à leur fonctionnement sont définies par le droit applicable au domaine du pouvoir judiciaire militaire.",
+   "secondes": 7.746,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "قاعدة",
+     "règle"
+    ],
+    [
+     "اختصاص",
+     "compétence"
+    ],
+    [
+     "جهة قضائية",
+     "juridiction"
+    ],
+    [
+     "تنظيم",
+     "réglementation"
+    ],
+    [
+     "قانون",
+     "droit"
+    ],
+    [
+     "قضاء",
+     "magistrature"
+    ]
+   ]
+  },
+  {
+   "numero": 18,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "La « محكمة إدارية » est la juridiction de première instance en matière administrative.",
+   "secondes": 5.056,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "محكمة إدارية",
+     "tribunal administratif"
+    ],
+    [
+     "مادة",
+     "article"
+    ]
+   ]
+  },
+  {
+   "numero": 19,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le président du tribunal spécialisé commercial exerce toutes les prérogatives qui lui sont confiées par le président de la cour ordinaire dans les litiges commerciaux.",
+   "secondes": 6.715,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "رئيس المحكمة",
+     "président du tribunal"
+    ],
+    [
+     "صلاحيات",
+     "prérogatives"
+    ]
+   ]
+  },
+  {
+   "numero": 20,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les tribunaux administratifs sont des juridictions de tutelle générale dans les contentieux administratifs, à l’exception des litiges qui relèvent de juridictions autres.",
+   "secondes": 8.047,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "محكمة إدارية",
+     "tribunal administratif"
+    ],
+    [
+     "ولاية",
+     "tutelle"
+    ],
+    [
+     "المنازعات الإدارية",
+     "contentieux administratif"
+    ],
+    [
+     "استثناء",
+     "dérogation"
+    ],
+    [
+     "جهة قضائية",
+     "juridiction"
+    ]
+   ]
+  },
+  {
+   "numero": 21,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "La présente action ne suspend pas l’exécution de l’acte administratif attaqué, sauf indication contraire prévue par la loi.",
+   "secondes": 6.28,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "دعوى",
+     "action"
+    ],
+    [
+     "جهة قضائية إدارية",
+     "juridiction administrative"
+    ],
+    [
+     "تنفيذ",
+     "exécution"
+    ],
+    [
+     "قرار إداري",
+     "acte administratif"
+    ],
+    [
+     "قانون",
+     "loi"
+    ]
+   ]
+  },
+  {
+   "numero": 22,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Il est loisible au Conseil d’État lorsqu’il statue en tant que juridiction d’appel et au tribunal administratif d’appel lorsqu’il statue en tant que juridiction de première instance ou pendant l’appel d’accorder une avance financière au créancier qui en fait la demande, pour autant qu’il ne conteste pas sérieusement l’existence de la créance.",
+   "secondes": 15.348,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مجلس الدولة",
+     "Conseil d'État"
+    ],
+    [
+     "جهة الاستئناف",
+     "juridiction d'appel"
+    ],
+    [
+     "المحكمة الإدارية للاستئناف",
+     "tribunal administratif d'appel"
+    ],
+    [
+     "استئناف",
+     "appel"
+    ],
+    [
+     "تسبيق",
+     "acompte"
+    ],
+    [
+     "دائن",
+     "créancier"
+    ],
+    [
+     "دين",
+     "créance"
+    ],
+    [
+     "صفة",
+     "qualité"
+    ]
+   ]
+  },
+  {
+   "numero": 23,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Il est loisible pour l’intimé de former un appel contre la disposition hiérarchique jusqu’à ce que son droit à former un appel principal soit déclaré nul.",
+   "secondes": 7.663,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "المستأنف عليه",
+     "intimé"
+    ],
+    [
+     "استئناف",
+     "appel"
+    ],
+    [
+     "حكم",
+     "disposition"
+    ],
+    [
+     "استئناف أصلي",
+     "appel principal"
+    ]
+   ]
+  },
+  {
+   "numero": 24,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "« اعتراض الغير الخارج عن الخصومة » يهدف إلى مراجعة أو إلغاء الحكم أو القرار أو الأمر الذي فصل في موضوع النزاع.",
+   "secondes": 7.666,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "اعتراض الغير الخارج عن الخصومة",
+     "tierce opposition"
+    ],
+    [
+     "إلغاء",
+     "abrogation"
+    ],
+    [
+     "حكم",
+     "jugement"
+    ],
+    [
+     "قرار",
+     "arrêt"
+    ],
+    [
+     "أمر",
+     "ordonnance"
+    ],
+    [
+     "موضوع النزاع",
+     "objet du litige"
+    ]
+   ]
+  },
+  {
+   "numero": 25,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les médias devront assurer la diffusion au sein de leurs programmes de la culture de la prévention de toutes les formes de discrimination, du discours de haine, de la tolérance et des valeurs humanitaires.",
+   "secondes": 8.324,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "نشر",
+     "publication"
+    ],
+    [
+     "تمييز",
+     "discernement"
+    ],
+    [
+     "خطاب الكراهية",
+     "discours de haine"
+    ],
+    [
+     "تسامح",
+     "tolérance"
+    ]
+   ]
+  },
+  {
+   "numero": 26,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le centre est un organe national doté d'une personnalité morale et d'une autonomie financière et administrative.",
+   "secondes": 5.648,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "هيئة",
+     "organe"
+    ],
+    [
+     "استقلال مالي",
+     "autonomie financière"
+    ]
+   ]
+  },
+  {
+   "numero": 27,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le président du centre d’observation et ses membres jouissent de toutes les garanties qui leur permettent d’assurer leurs fonctions avec indépendance, loyauté, impartialité et neutralité, et bénéficient de la protection contre la menace, la violence et l’outrage, conformément à la législation en vigueur.",
+   "secondes": 12.426,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "ضمان",
+     "garantie"
+    ],
+    [
+     "أداء",
+     "prestation"
+    ],
+    [
+     "نزاهة",
+     "loyauté"
+    ],
+    [
+     "حياد",
+     "impartialité"
+    ],
+    [
+     "حماية",
+     "protection"
+    ],
+    [
+     "تهديد",
+     "menace"
+    ],
+    [
+     "إهانة",
+     "outrage"
+    ],
+    [
+     "تشريع",
+     "législation"
+    ]
+   ]
+  },
+  {
+   "numero": 28,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le Observatoire établit son règlement intérieur, l’adopte et le publie au Journal officiel de la République Algérienne Démocratique et Populaire.",
+   "secondes": 7.052,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "الجريدة الرسمية",
+     "Journal officiel"
+    ]
+   ]
+  },
+  {
+   "numero": 29,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "outre les règles d’attribution de compétence prévues du Code de procédure pénale, les juridictions algériennes sont compétentes pour connaître des infractions prévues par ce Code, commises en dehors du territoire national, lorsqu’il y a une victime algérienne ou un étranger résidant en Algérie.",
+   "secondes": 12.26,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "قاعدة",
+     "règle"
+    ],
+    [
+     "اختصاص",
+     "compétence"
+    ],
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "إجراء",
+     "procédure"
+    ],
+    [
+     "جهة قضائية",
+     "juridiction"
+    ],
+    [
+     "جريمة",
+     "infraction"
+    ],
+    [
+     "إقليم وطني",
+     "territoire national"
+    ],
+    [
+     "ضحية",
+     "victime"
+    ],
+    [
+     "أجنبي",
+     "étranger"
+    ]
+   ]
+  },
+  {
+   "numero": 30,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "La juridiction compétente, le cas échéant, peut émettre une ordonnance aux prestataires de services enjoignant de conserver immédiatement les données relatives au contenu et/ou au flux de circulation liées aux infractions prévues par cette loi, conformément aux modalités définies dans la législation en vigueur.",
+   "secondes": 11.579,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "جهة قضائية",
+     "juridiction"
+    ],
+    [
+     "إصدار",
+     "promulgation"
+    ],
+    [
+     "أمر",
+     "ordonnance"
+    ],
+    [
+     "خدمة",
+     "service"
+    ],
+    [
+     "تحفظ",
+     "réserve"
+    ],
+    [
+     "جريمة",
+     "infraction"
+    ],
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "تشريع",
+     "législation"
+    ]
+   ]
+  },
+  {
+   "numero": 31,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "L'entité morale qui commet l'une des infractions prévues par cette loi est passible des peines prévues par le code pénal.",
+   "secondes": 7.106,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "شخص معنوي",
+     "personne morale"
+    ],
+    [
+     "جريمة",
+     "infraction"
+    ],
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "عقوبة",
+     "peine"
+    ]
+   ]
+  },
+  {
+   "numero": 32,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "La réponse est donnée aux demandes d’entraide judiciaire internationale visant à l’échange d’informations ou à la mise en œuvre de toute mesure conservatoire conformément aux conventions internationales pertinentes et aux accords internationaux bilatéraux ainsi qu’au principe de réciprocité.",
+   "secondes": 10.844,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "طلب",
+     "demande"
+    ],
+    [
+     "تعاون قضائي دولي",
+     "entraide judiciaire internationale"
+    ],
+    [
+     "إجراء",
+     "procédure"
+    ],
+    [
+     "اتفاقية دولية",
+     "convention internationale"
+    ],
+    [
+     "اتفاق دولي",
+     "accord international"
+    ],
+    [
+     "مبدأ المعاملة بالمثل",
+     "principe de réciprocité"
+    ]
+   ]
+  },
+  {
+   "numero": 33,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les recettes issues de cette vente devront être transférées, après paiement, sur le compte du fournisseur électronique établi auprès d’Algérie, auprès d’une banque agréée par la Banque d’Algérie, ou auprès de la Poste d’Algérie.",
+   "secondes": 10.407,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "بيع",
+     "vente"
+    ],
+    [
+     "وفاء",
+     "paiement"
+    ],
+    [
+     "مورد إلكتروني",
+     "fournisseur électronique"
+    ],
+    [
+     "موطن",
+     "domicile"
+    ],
+    [
+     "بنك",
+     "banque"
+    ],
+    [
+     "بنك الجزائر",
+     "Banque d'Algérie"
+    ]
+   ]
+  },
+  {
+   "numero": 34,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Il est impératif que chaque transaction commerciale électronique soit précédée d’une offre commerciale électronique et soit formalisée par un contrat électronique auquel le consommateur électronique a adhéré.",
+   "secondes": 7.559,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "عرض تجاري إلكتروني",
+     "offre commerciale électronique"
+    ],
+    [
+     "عقد إلكتروني",
+     "contrat électronique"
+    ],
+    [
+     "مستهلك إلكتروني",
+     "consommateur électronique"
+    ]
+   ]
+  },
+  {
+   "numero": 35,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le consommateur électronique ne peut refuser de signer le récépissé de réception.",
+   "secondes": 4.683,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مستهلك إلكتروني",
+     "consommateur électronique"
+    ],
+    [
+     "توقيع",
+     "signature"
+    ]
+   ]
+  },
+  {
+   "numero": 36,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Lorsqu’un fournisseur électronique livre un produit ou un service qui n’a pas été commandé par le consommateur électronique, il ne peut pas réclamer le paiement du prix ou les frais de livraison.",
+   "secondes": 8.904,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مورد إلكتروني",
+     "fournisseur électronique"
+    ],
+    [
+     "خدمة",
+     "service"
+    ],
+    [
+     "طلب",
+     "demande"
+    ],
+    [
+     "مستهلك إلكتروني",
+     "consommateur électronique"
+    ],
+    [
+     "دفع الثمن",
+     "paiement du prix"
+    ],
+    [
+     "تسليم",
+     "délivrance"
+    ]
+   ]
+  },
+  {
+   "numero": 37,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le fournisseur électronique est tenu de récupérer sa marchandise, en cas de livraison d’un produit ne correspondant pas à la commande ou en cas de produit défectueux.",
+   "secondes": 7.272,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مورد إلكتروني",
+     "fournisseur électronique"
+    ],
+    [
+     "تسليم",
+     "délivrance"
+    ],
+    [
+     "منتوج معيب",
+     "produit défectueux"
+    ]
+   ]
+  },
+  {
+   "numero": 38,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le fournisseur électronique ne doit pas satisfaire une commande de produit qui n'est pas disponible dans ses stocks.",
+   "secondes": 5.336,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مورد إلكتروني",
+     "fournisseur électronique"
+    ]
+   ]
+  },
+  {
+   "numero": 39,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les paiements sont effectués dans les transactions électroniques commerciales soit à distance soit à la délivrance du produit, par le biais des moyens de paiement agréés, conformément à la législation en vigueur.",
+   "secondes": 7.99,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "وفاء",
+     "paiement"
+    ],
+    [
+     "تسليم",
+     "délivrance"
+    ],
+    [
+     "وسيلة دفع",
+     "moyen de paiement"
+    ],
+    [
+     "تشريع",
+     "législation"
+    ]
+   ]
+  },
+  {
+   "numero": 40,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "En complément des policiers et des enquêteurs judiciaires mentionnés aux termes de la loi sur les procédures pénales, les agents relevant des services privés de contrôle rattachés aux administrations chargées du commerce, sont habilités à effectuer des constatations de contraventions aux dispositions de cette loi.",
+   "secondes": 11.591,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "الشرطة القضائية",
+     "police judiciaire"
+    ],
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "إجراء",
+     "procédure"
+    ],
+    [
+     "معاينة",
+     "constat"
+    ],
+    [
+     "مخالفة",
+     "contravention"
+    ],
+    [
+     "حكم",
+     "disposition"
+    ],
+    [
+     "تابع",
+     "préposé"
+    ],
+    [
+     "إدارة",
+     "administration"
+    ]
+   ]
+  },
+  {
+   "numero": 41,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "لا يمكن أن تؤسس الأحكام القضائية التي تقتضي تقييما لسلوك شخص، على المعالجة الآلية للمعطيات ذات الطابع الشخصي المتضمنة تقييم بعض جوانب شخصيته.",
+   "secondes": 8.895,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "حكم",
+     "disposition"
+    ],
+    [
+     "تقييم",
+     "évaluation"
+    ],
+    [
+     "شخص",
+     "personne"
+    ],
+    [
+     "المعطيات ذات الطابع الشخصي",
+     "données à caractère personnel"
+    ]
+   ]
+  },
+  {
+   "numero": 42,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le responsable du traitement exonéré de déclaration doit transmettre à chaque personne qui a formulé une demande à cet effet les informations relatives à l’objectif du traitement, à la personne qui en est responsable, à son adresse, aux données traitées et à la personne à qui elles ont été destinées.",
+   "secondes": 10.731,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "المسؤول عن المعالجة",
+     "responsable du traitement"
+    ],
+    [
+     "شخص",
+     "personne"
+    ],
+    [
+     "طلب",
+     "demande"
+    ],
+    [
+     "هوية",
+     "identité"
+    ]
+   ]
+  },
+  {
+   "numero": 43,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le statut des utilisateurs de l’autorité nationale est défini par un texte spécifique.",
+   "secondes": 4.521,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "قانون أساسي",
+     "statut"
+    ],
+    [
+     "نص",
+     "texte"
+    ]
+   ]
+  },
+  {
+   "numero": 44,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Il convient que ces mesures garantissent un niveau suffisant de sécurité compte tenu des risques que présente le traitement et de la nature des données à protéger.",
+   "secondes": 6.288,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "حماية",
+     "protection"
+    ]
+   ]
+  },
+  {
+   "numero": 45,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Il est obligatoire pour le responsable du traitement et les personnes qui ont accédé, dans l'exercice de leurs fonctions, à des données à caractère personnel de respecter le secret professionnel, même après la cessation de ces fonctions, sous réserve des sanctions prévues par la législation en vigueur.",
+   "secondes": 11.043,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "المسؤول عن المعالجة",
+     "responsable du traitement"
+    ],
+    [
+     "شخص",
+     "personne"
+    ],
+    [
+     "المعطيات ذات الطابع الشخصي",
+     "données à caractère personnel"
+    ],
+    [
+     "سر مهني",
+     "secret professionnel"
+    ],
+    [
+     "عقوبة",
+     "peine"
+    ],
+    [
+     "تشريع",
+     "législation"
+    ]
+   ]
+  },
+  {
+   "numero": 46,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les infractions prévues par la présente loi sont constatées par procès-verbaux, lesquels doivent être immédiatement transmis au procureur de la République compétent sur le plan territorial.",
+   "secondes": 7.392,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "جريمة",
+     "infraction"
+    ],
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "محضر",
+     "procès-verbal"
+    ],
+    [
+     "وكيل الجمهورية",
+     "procureur de la République"
+    ]
+   ]
+  },
+  {
+   "numero": 47,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les juridictions algériennes sont compétentes pour poursuivre les infractions prévues par cette loi, qui sont commises en dehors du territoire de la République, par un Algérien ou une personne étrangère résidant en Algérie ou une personne morale soumise au droit algérien.",
+   "secondes": 10.969,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "جهة قضائية",
+     "juridiction"
+    ],
+    [
+     "متابعة",
+     "poursuite"
+    ],
+    [
+     "جريمة",
+     "infraction"
+    ],
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "إقليم",
+     "territoire"
+    ],
+    [
+     "جمهورية",
+     "république"
+    ],
+    [
+     "شخص",
+     "personne"
+    ],
+    [
+     "أجنبي",
+     "étranger"
+    ],
+    [
+     "شخص معنوي",
+     "personne morale"
+    ]
+   ]
+  },
+  {
+   "numero": 48,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "L'entité morale qui commet les infractions prévues dans cette loi est passible des sanctions prévues par la loi sur les peines.",
+   "secondes": 6.65,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "شخص معنوي",
+     "personne morale"
+    ],
+    [
+     "جريمة",
+     "infraction"
+    ],
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "قاعدة",
+     "règle"
+    ],
+    [
+     "عقوبة",
+     "peine"
+    ]
+   ]
+  },
+  {
+   "numero": 49,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Investissement d'extension : Tout investissement réalisé dans le but d'accroître les capacités de production de biens et/ou de services par l'acquisition de nouveaux moyens de production qui sont ajoutés à ceux qui existent déjà.",
+   "secondes": 8.376,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "خدمة",
+     "service"
+    ]
+   ]
+  },
+  {
+   "numero": 50,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "دولة تضمن حماية حقوق ملكية فكرية بما يقتضيه التشريع المعمول به.",
+   "secondes": 5.628,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "دولة",
+     "État"
+    ],
+    [
+     "حماية",
+     "protection"
+    ],
+    [
+     "حق",
+     "droit"
+    ],
+    [
+     "ملكية فكرية",
+     "propriété intellectuelle"
+    ],
+    [
+     "تشريع",
+     "législation"
+    ]
+   ]
+  },
+  {
+   "numero": 51,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le Conseil National des Investissements soumet à chaque année un rapport d’évaluation qui est adressé au « رئيس الجمهورية ».",
+   "secondes": 5.809,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "رئيس الجمهورية",
+     "président de la République"
+    ]
+   ]
+  },
+  {
+   "numero": 52,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Cette plateforme numérique interconnectée au niveau national permet aux systèmes d’information des organes et administrations chargés du processus d’investissement de supprimer le caractère physique de toutes les procédures et de réaliser, par le biais d’Internet, toutes les procédures liées à l’investissement.",
+   "secondes": 9.784,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "هيئة",
+     "organe"
+    ],
+    [
+     "إدارة",
+     "administration"
+    ],
+    [
+     "إجراء",
+     "procédure"
+    ]
+   ]
+  },
+  {
+   "numero": 53,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Détermine les modalités d'application de cette mادة وكذا la liste des biens et des services non admissibles aux avantages spécifiés dans les dispositions de cette loi, par le biais de la réglementation.",
+   "secondes": 7.885,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مادة",
+     "article"
+    ],
+    [
+     "خدمة",
+     "service"
+    ],
+    [
+     "حكم",
+     "disposition"
+    ],
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "تنظيم",
+     "réglementation"
+    ]
+   ]
+  },
+  {
+   "numero": 54,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "L'investisseur conserve les droits et les avantages acquis de manière légale conformément à la législation antérieure à cette loi.",
+   "secondes": 5.674,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "حق",
+     "droit"
+    ],
+    [
+     "تشريع",
+     "législation"
+    ],
+    [
+     "قانون",
+     "loi"
+    ]
+   ]
+  },
+  {
+   "numero": 55,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "La présente « صفقة الأشغال » a pour objectif la réalisation d’une installation, d’ouvrages de construction ou d’opérations d’ingénierie civile, ainsi que d’opérations relatives aux différentes réseaux, par un « متعامل اقتصادي », tout en respectant les besoins définis par le « مصلحة متعاقدة » en sa qualité de maître d’ouvrage.",
+   "secondes": 14.475,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "صفقة الأشغال",
+     "marché de travaux"
+    ],
+    [
+     "متعامل اقتصادي",
+     "opérateur économique"
+    ],
+    [
+     "مصلحة متعاقدة",
+     "service contractant"
+    ],
+    [
+     "صفة",
+     "qualité"
+    ]
+   ]
+  },
+  {
+   "numero": 56,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "La mصلحة المتعاقدة peut recourir, selon les cas, à la passation de contrats de programmes ou de contrats de commandes.",
+   "secondes": 6.563,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مصلحة متعاقدة",
+     "service contractant"
+    ],
+    [
+     "عقد",
+     "contrat"
+    ],
+    [
+     "طلب",
+     "demande"
+    ]
+   ]
+  },
+  {
+   "numero": 57,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Conservez une carte nationale, des cartes sectorielles et une carte au niveau de chaque service contractant et mettez-les régulièrement à jour pour les opérateurs économiques. Le contenu de ces cartes ainsi que leurs modalités de mise à jour sont définis par décision du ministre chargé des finances.",
+   "secondes": 11.118,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "مصلحة متعاقدة",
+     "service contractant"
+    ],
+    [
+     "شرط",
+     "condition"
+    ],
+    [
+     "قرار",
+     "décision"
+    ],
+    [
+     "وزير",
+     "ministre"
+    ]
+   ]
+  },
+  {
+   "numero": 58,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Le « قرار » d’« exonération » du « paiement » des « sanctions pécuniaires » au motif du retard, revient à la « responsabilité » de la « service contractant ». Cet « exonération » est appliqué lorsque le retard n’a pas été causé par le « partenaire cocontractant ».",
+   "secondes": 12.467,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "قرار",
+     "décision"
+    ],
+    [
+     "إعفاء",
+     "exonération"
+    ],
+    [
+     "وفاء",
+     "paiement"
+    ],
+    [
+     "عقوبة مالية",
+     "sanction pécuniaire"
+    ],
+    [
+     "سبب",
+     "cause"
+    ],
+    [
+     "مسؤولية",
+     "responsabilité"
+    ],
+    [
+     "مصلحة متعاقدة",
+     "service contractant"
+    ],
+    [
+     "متعامل متعاقد",
+     "partenaire cocontractant"
+    ]
+   ]
+  },
+  {
+   "numero": 59,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "« Néest une commission pour la conciliation amiable des différends découlant de l’exécution des marchés publics conclus avec les contractants nationaux, au niveau de chaque ministère et wilaya. »",
+   "secondes": 9.19,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "نزاع",
+     "litige"
+    ],
+    [
+     "تنفيذ",
+     "exécution"
+    ],
+    [
+     "صفقة عمومية",
+     "marché public"
+    ],
+    [
+     "متعاقد",
+     "contractant"
+    ],
+    [
+     "وزارة",
+     "ministère"
+    ],
+    [
+     "ولاية",
+     "wilaya"
+    ]
+   ]
+  },
+  {
+   "numero": 60,
+   "sens": "ar-fr",
+   "variante": "glossaire",
+   "texte": "Les dossiers qui relèvent de l’expertise des commissions d’appel d’offres sont soumis à un contrôle a posteriori, conformément aux dispositions législatives et réglementaires en vigueur.",
+   "secondes": 7.92,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": [
+    [
+     "ملف",
+     "dossier"
+    ],
+    [
+     "تدخل",
+     "intervention"
+    ],
+    [
+     "اختصاص",
+     "compétence"
+    ],
+    [
+     "رقابة بعدية",
+     "contrôle a posteriori"
+    ],
+    [
+     "حكم",
+     "disposition"
+    ]
+   ]
+  }
+ ],
+ "preparation": "première question : « صباح الخير. » en 4.9 s"
+}

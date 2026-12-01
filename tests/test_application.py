@@ -7,9 +7,10 @@ import pytest
 pytest.importorskip("PySide6")
 
 import PySide6
-from PySide6.QtCore import QCoreApplication
+from PySide6.QtCore import QCoreApplication, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QLineEdit
+from test_interface_ecrans import attendre
 
 from traducteur import application
 from traducteur.application import installer_les_textes_de_qt
@@ -82,9 +83,9 @@ def test_l_application_s_ouvre_sur_l_ecran_de_demarrage(request, reglages, avert
     # Le logo animé est affiché ; la fenêtre, déjà construite avec son glossaire, attend derrière lui.
     assert isinstance(ecran, EcranDemarrage) and ecran.isVisible()
     assert not fenetre.isVisible() and len(fenetre.glossaire) == 40
-    QTest.qWait(700)
-    # Puis l'écran de démarrage laisse la place à la fenêtre.
-    assert fenetre.isVisible() and not ecran.isVisible()
+    # Puis l'écran de démarrage laisse la place à la fenêtre. Le test attend le temps qu'il faut : une machine
+    # occupée met parfois plus d'une demi-seconde.
+    assert attendre(lambda: fenetre.isVisible() and not ecran.isVisible())
     assert avertissements == []
     fenetre.close()
     fenetre.deleteLater()
@@ -96,13 +97,19 @@ def test_un_glossaire_introuvable_est_signale_apres_l_ecran_de_demarrage(request
     from traducteur.interface.demarrage import EcranDemarrage
 
     qt = request.getfixturevalue("application")
-    monkeypatch.setattr(EcranDemarrage, "DUREE_MINIMALE", 300)
+    # L'écran de démarrage ne finit pas de lui-même pendant ce test : le résultat ne dépend pas de la vitesse de
+    # la machine. (Avec 0,3 seconde, une machine lente construisait la fenêtre après la fin de ce temps, et
+    # l'écran se fermait avant la vérification.)
+    monkeypatch.setattr(EcranDemarrage, "DUREE_MINIMALE", 60_000)
     reglages.setValue("glossaire/chemin", str(tmp_path / "disparu.csv"))
     fenetre, ecran = application.ouvrir(qt, reglages=reglages)
     qt.processEvents()
-    assert ecran.isVisible() and avertissements == []  # rien ne passe devant le logo animé
-    QTest.qWait(700)
-    assert fenetre.isVisible() and [titre for titre, _ in avertissements] == ["Glossaire non chargé"]
+    assert ecran.isVisible() and not fenetre.isVisible()
+    assert avertissements == []  # rien ne passe devant le logo animé
+    QTest.mouseClick(ecran, Qt.MouseButton.LeftButton)  # la fenêtre est prête : un clic ferme l'écran de démarrage
+    assert attendre(lambda: bool(avertissements))
+    assert fenetre.isVisible() and not ecran.isVisible()
+    assert [titre for titre, _ in avertissements] == ["Glossaire non chargé"]
     assert "disparu.csv" in avertissements[0][1] and len(fenetre.glossaire) == 40  # le glossaire fourni est repris
     fenetre.close()
     fenetre.deleteLater()

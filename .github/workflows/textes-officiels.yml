@@ -1,0 +1,97 @@
+# Télécharge des textes officiels (fichiers PDF du Journal officiel) et en tire le texte.
+#
+# Le site du Journal officiel ne se lit pas depuis l'environnement où l'application est mise au point : c'est une
+# machine de GitHub qui télécharge les fichiers. Elle écrit ensuite le texte tiré de chaque fichier dans le
+# dossier outils/textes_officiels/textes, et l'enregistre dans le dépôt (un commit signé « github-actions »).
+#
+# Le travail est fait par un script du projet : outils/textes_officiels/extraire.py. La liste des textes est
+# dans outils/textes_officiels/sources.csv. La vérification démarre quand l'un de ces fichiers change, ou à la
+# main une fois ce fichier présent sur la branche principale (onglet « Actions », « Textes officiels »).
+name: Textes officiels
+
+# Elle démarre d'elle-même sur les branches de travail (« arena/... ») seulement. Sur la branche principale,
+# elle ne démarre qu'à la main et n'enregistre rien dans le dépôt : rien n'entre dans la branche principale
+# sans passer par une « pull request ». Son compte rendu se lit alors dans le résumé de la vérification.
+on:
+  push:
+    branches:
+      - 'arena/**'
+    paths:
+      - 'outils/textes_officiels/extraire.py'
+      - 'outils/textes_officiels/sources.csv'
+      - '.github/workflows/textes-officiels.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write  # pour enregistrer les textes dans le dépôt
+
+concurrency:
+  group: textes-officiels-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  textes:
+    name: Télécharger les textes officiels et en tirer le texte
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      JETON: ${{ github.token }}
+    steps:
+      - name: Récupérer le projet
+        run: |
+          projet="$RUNNER_TEMP/tj"
+          git init --quiet "$projet"
+          cd "$projet"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          acces="$(printf 'x-access-token:%s' "$JETON" | base64 --wrap=0)"
+          git config http.extraheader "AUTHORIZATION: basic $acces"
+          git fetch --quiet --depth 1 origin "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          echo "PROJET=$projet" >> "$GITHUB_ENV"
+          git log -1 --format='Commit %h : %s'
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Installer la bibliothèque qui lit les PDF
+        run: python -m pip install --disable-pip-version-check pymupdf
+
+      - name: Télécharger les textes et en tirer le texte
+        working-directory: ${{ env.PROJET }}
+        run: python outils/textes_officiels/extraire.py --sortie "$RUNNER_TEMP/textes"
+
+      # Les textes sont enregistrés sur le dernier commit de la branche : un autre envoi a pu arriver entre-temps.
+      - name: Enregistrer les textes dans le dépôt
+        if: always()
+        working-directory: ${{ env.PROJET }}
+        run: |
+          if [ ! -f "$RUNNER_TEMP/textes/etat.md" ]; then echo "Aucun résultat à enregistrer."; exit 0; fi
+          case "$GITHUB_REF_NAME" in
+            arena/*) ;;
+            *)
+              # Hors d'une branche de travail, rien n'est enregistré : le compte rendu va dans le résumé.
+              cat "$RUNNER_TEMP/textes/etat.md" >> "$GITHUB_STEP_SUMMARY"
+              echo "Branche $GITHUB_REF_NAME : les textes ne sont pas enregistrés dans le dépôt."
+              exit 0 ;;
+          esac
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for essai in 1 2 3 4; do
+            git fetch --quiet --depth 1 origin "$GITHUB_REF_NAME"
+            git checkout --quiet --detach FETCH_HEAD
+            mkdir -p outils/textes_officiels/textes
+            cp "$RUNNER_TEMP"/textes/* outils/textes_officiels/textes/
+            git add outils/textes_officiels/textes
+            if git diff --cached --quiet; then echo "Les textes n'ont pas changé."; exit 0; fi
+            git commit --quiet -m "Textes officiels : texte tiré des PDF (fabrication $GITHUB_RUN_ID)"
+            if git push --quiet origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+              git log -1 --format='Enregistré : %h %s'
+              exit 0
+            fi
+            echo "La branche a changé pendant l'envoi : nouvel essai."
+            sleep $((essai * 5))
+          done
+          echo "::error title=Textes officiels::Les textes n'ont pas pu être enregistrés dans le dépôt."
+          exit 1

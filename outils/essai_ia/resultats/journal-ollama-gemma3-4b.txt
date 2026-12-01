@@ -1,0 +1,40 @@
+{"version":"0.40.19"}
+  Model
+    architecture        gemma3         
+    parameters          3.9B           
+    context length      131072         
+    embedding length    2560           
+    quantization        Q4_K_M         
+    requires            0.30.0         
+    template source     go_template    
+
+  Capabilities
+    completion    
+    vision        
+
+  Projector
+    architecture        clip       
+    parameters          419.82M    
+    embedding length    1152       
+    dimensions          2560       
+
+  Parameters
+    stop           "<end_of_turn>"    
+    temperature    1                  
+    top_k          64                 
+    top_p          0.95               
+
+  License
+    Gemma Terms of Use                  
+    Last modified: February 21, 2024    
+    ...                                 
+
+NAME         ID              SIZE      MODIFIED               
+gemma3:4b    68ceab7e468a    3.4 GB    Less than a second ago    
+=== ollama-gemma3-4b : 2026-12-01T21:11:11Z, 4 processeurs, 15 Go de mémoire
+IA « gemma3-4b » :
+  gemma3-4b, du français vers l'arabe, variante « seule » : 60 réponses sur 60
+  gemma3-4b, de l'arabe vers le français, variante « seule » : 60 réponses sur 60
+  gemma3-4b, du français vers l'arabe, variante « glossaire » : 60 réponses sur 60
+  gemma3-4b, de l'arabe vers le français, variante « glossaire » : 60 réponses sur 60
+  état : fait ; 240 traductions sur 240

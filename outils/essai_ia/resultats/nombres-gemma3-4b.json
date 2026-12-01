@@ -1,0 +1,306 @@
+{
+ "moteur": {
+  "cle": "gemma3-4b",
+  "nom": "Gemma 3 4B",
+  "sorte": "IA installée sur l'ordinateur",
+  "fournisseur": "Google",
+  "modele": "gemma3:4b",
+  "installation": "ollama",
+  "groupe": "ollama-gemma3-4b",
+  "style": "consigne",
+  "adresse": "http://127.0.0.1:11434/v1",
+  "variable_de_la_cle": "",
+  "lot": 1,
+  "pause": 0.0,
+  "delai": 600,
+  "avec_glossaire": true,
+  "textes_publics": true,
+  "licence": "Conditions d'utilisation de Gemma",
+  "remarque": "IA généraliste : elle suit une consigne, on peut lui donner les termes du glossaire. 3,3 Go."
+ },
+ "passage": {
+  "date": "2026-12-01T21:50:45Z",
+  "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46750684488",
+  "commit": "a4a9105"
+ },
+ "etat": "fait",
+ "corpus": {
+  "empreinte": "42bd54d704356710",
+  "phrases": 30
+ },
+ "traductions": [
+  {
+   "numero": 1,
+   "texte": "فيما يتعلق بالتحقيق الجنائي، فإن الاعتقال الاحتياطي يخضع للرقابة القضائية ولا يمكن أن يتجاوز أربع وثمانين (48) ساعة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 8.077
+  },
+  {
+   "numero": 2,
+   "texte": "في حال وقوع وفاة أو مانع قانوني يمنع أحدهما من الترشح في الجولة الثانية، تُعلن المحكمة الدستورية أنه يجب إجراء جميع العمليات الانتخابية من جديد. وفي هذه الحالة، تطيل المحكمة المهلة لتنظيم انتخابات جديدة لمدة أقصاها ستون (60) يوماً.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 12.931
+  },
+  {
+   "numero": 3,
+   "texte": "إذا لم يتمكن رئيس الحكومة، كما هو مصرح به، من تشكيل حكومته في غضون ثلاثين (30) يوماً، فإن رئيس الجمهورية يعيين رئيس حكومة جديداً ويخوله‌ تشكيل حكومة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 9.391
+  },
+  {
+   "numero": 4,
+   "texte": "في هذه الحالة، يتطلب الأمر أغلبية ثلثي (٢/٣) من نواب الجمعية الوطنية و أعضاء المجلس الوطني لإصدار القانون.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 7.084
+  },
+  {
+   "numero": 5,
+   "texte": "يمكن لأعضاء البرلمان أن يعترضوا على الحكومة بشأن قضية ذات أهمية وطنية، وكذلك على وضع تطبيق القوانين. ويتم تقديم الرد في غضون أقصى مدة تبلغ ثلاثين (30) يوماً.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 9.941
+  },
+  {
+   "numero": 6,
+   "texte": "يُعيِّن رئيس الجمهورية رئيس المحكمة العليا للضرائب لولاية مدتها خمسة (5) سنوات قابلة للتجديد مرة واحدة فقط.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 6.758
+  },
+  {
+   "numero": 7,
+   "texte": "خاضعةً لآراء المادة 21 من هذه القانون التنظيمي، يضم صالحة رأس المحكمة قسمًا لتطبيق العقوبات.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 6.969
+  },
+  {
+   "numero": 8,
+   "texte": "يتكون الصبغة التجارية المتخصصة من غرف تتولى الرأسها قاض يرافقه أربعة (4) أعضاء حكم يمتلكون معرفة واسعة في الشأن التجاري. وهم يقدمون رأيًا ملكمًا ويتم اختيارهم وفقًا للشروط والآليات المنصوص عليها عبر التنظيم.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 12.175
+  },
+  {
+   "numero": 9,
+   "texte": "تُصدر هذه الإرادة بيان الإقفال المؤقت لعمل إداري، وتُبلغ، خلال الأربع والعشرين (24) ساعة من صدورها، عن طريق أي وسيلة، الأطراف المعنية وكذلك الإدارة المسؤولة عن هذا العمل.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 10.44
+  },
+  {
+   "numero": 10,
+   "texte": "تُعدّ أوامر المرجع الصادرة في الجلسة الابتدائية من قبل المحكمة الإدارية للنظر في المنازعات بالجزائر، قابلة للاعتراض أمام المجلس الأعلى للجزائر في الأثني عشر (15) يوماً من تاريخ إعلانها أو إحالتها.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 11.834
+  },
+  {
+   "numero": 11,
+   "texte": "يجب أن تُشكل المعارضة في غضون مدة (1) شهر، تبدأ من تاريخ إعلان الحكم أو القرار الصادر بالافتراض.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 7.318
+  },
+  {
+   "numero": 12,
+   "texte": "يُخول التّرسِيخ العامُ سلطةً أمرَ سحبِ المبلغِ المستحقِ من الدَّيْنِ والأُتعَابِ من الحُساباتِ المُدانِ إليهِ، وتوجيهِهِ إلى حسابِ المُطالبِ، وذلكِ خلالِ مُدَّةٍ لا تتجاوزُ ثلاثة (3) أشهرٍ تبدأُ من تاريخِ تقديمِ الطلب.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 15.02
+  },
+  {
+   "numero": 13,
+   "texte": "يمكن للجهات الإدارية والمنظمات العامة المنصوص عليها في المادة 800 من هذا القانون، والتي تستفيد من حكم قضائي أو قرار قضائي قضى بتأييد جهة إدارية أو منظمة عامة أخرى بوجوب دفع مبلغ، أن تطلب من الخزانة العامة للبلدية التي يقع مقر الجهة المدعية فيها أن تقوم بتعليمه.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 14.45
+  },
+  {
+   "numero": 14,
+   "texte": "يمكن للمراقب أن يطلب من أي إدارة أو مؤسسة أو وكالة أو خدمة، أي معلومات أو وثيقة ضرورية لإنجاز مهامه، ويجب على هؤلاء أن يجيبوا على مراسلاته، خلال مدة أقصاها ثلاثون (30) يوماً.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 11.176
+  },
+  {
+   "numero": 15,
+   "texte": "جميع المراجع الواردة في الإجراءات القضائية الجارية، وفي الأحكام الملغاة، تُستبدل بنفس الأشكال، وذلك مع مراعاة أحكام المادة 2 من قانون العقوبات.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 8.679
+  },
+  {
+   "numero": 16,
+   "texte": "في هذه الحالة، يجب على المورد الإلكتروني إعادة المبلغ المدفوع إلى المستهلك الإلكتروني، بالإضافة إلى المصروفات المتعلقة بإرجاع المنتج، خلال مدة خمسة عشر (15) يوماً تبدأ من تاريخ استلام المنتج.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 9.891
+  },
+  {
+   "numero": 17,
+   "texte": "يجب أن يتم الاسترداد، خلال مدة خمسة عشر (15) يوماً، تبدأ من تاريخ استلام المنتج.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 6.078
+  },
+  {
+   "numero": 18,
+   "texte": "يجوز للقاضي أن يصدر قرارًا بإغلاق الموقع الإلكتروني لمدة تتراوح بين شهر واحد (1) وشهرين ستة (6) أشهر.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 6.843
+  },
+  {
+   "numero": 19,
+   "texte": "في حال عدم سداد غرامة المخالفة أو إذا لم يلتزم المخالف بالتشريعات واللوائح المعمول بها خلال الأربعين وخمسين (45) يوماً، يتم تحويل المحضر إلى السلطة القضائية المختصة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 10.497
+  },
+  {
+   "numero": 20,
+   "texte": "تُرفع قيمة الغرامة إلى الضعف في حالة التكرار خلال مدة لا تزيد على اثني عشر (12) شهراً من تاريخ العقوبة المتعلقة بالجنحة السابقة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 8.567
+  },
+  {
+   "numero": 21,
+   "texte": "يُسلم أو يُمرَّس عن طريق البريد الإلكتروني فورًا أو، في موعد أقصاه أربع وثمانون (48) ساعة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 7.2
+  },
+  {
+   "numero": 22,
+   "texte": "يجب أن تكون توصية السلطة الوطنية مدعومة بأسباب وإبلاغها إلى مسؤولة المعالجة في غضون عشرة (10) أيام من تقديم الإفصاح.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 8.396
+  },
+  {
+   "numero": 23,
+   "texte": "يجب على السلطة الوطنية أن تُصدر قرارها خلال مدةٍ لا تتجاوز أمرين (2) شهراً من تاريخ تقديمها؛ يجوز تمديد هذه المدة، بقرار مُبرر من رئيسها، لنفس المدة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 9.98
+  },
+  {
+   "numero": 24,
+   "texte": "لأغراض حفظ الأدلة، يتم تسجيل عناصر العقد أو الوثيقة القانونية المتعلقة بحماية البيانات ومتطلبات الأحكام المنصوص عليها في البند الأول من المادة 38 أعلاه كتابةً أو بصيغة أخرى مكافئة.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 10.404
+  },
+  {
+   "numero": 25,
+   "texte": "تُ MADELELE المعلومات المتعلقة بتوفر الأراضي إلى المستثمر من قبل المؤسسات المكلفة بالشؤون العقارية، على وجه الخصوص من خلال المنصة الرقمية للمستثمر المذكورة في المادة التالية 23.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 9.66
+  },
+  {
+   "numero": 26,
+   "texte": "عندما يتجاوز مبلغ الطلب الحدود المحددة بالإشارة إليها في المادة 18 من هذه القانون، يكون العقد العمومي خاضعًا للمراجعة التي تجريها لجنة المشتريات المختصة، والتي تبدأها بالتحقق من أي طلبات استئناف قد تم إرسالها من قبل الشركات الاقتصادية المستشارية، إذا وجد.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 13.9
+  },
+  {
+   "numero": 27,
+   "texte": "يشير السوق المخصص إلى مدة سنة واحدة قابلة للتجديد. ويمكن أن يمتد على مرحلتين (2) من الموازعات المالية.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 7.052
+  },
+  {
+   "numero": 28,
+   "texte": "يمكن أن يستجيب لما تقدم، بحد أقصى ٢٠٪ (إحدى وعشرون بالمائة) من إجمالي قيمة العقد العمومي، وذلك حسب الحال، بصيغة دفتر شروط منفصل أو دفعة في إطار دفتر شروط موحد، مع مراعاة ما تنص عليه المادة ١٦ من هذه القانون.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 12.997
+  },
+  {
+   "numero": 29,
+   "texte": "هذا الحد يندرج ضمن نظام تقييم العروض الفنية للمادة 63 أعلاه، والمادة الحالية.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 6.212
+  },
+  {
+   "numero": 30,
+   "texte": "تظل الصفقات العمومية التي تم إخطارها سابقًا قبل نفاذ هذا القانون خاضعة، فيما يخص تنفيذها، لأحكام مرسومة الرئيس عدد 15-247 المؤرخ في 2 ذو الحجة 1436 (16 سبتمبر 2015) المذكور أعلاه.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 13.301
+  }
+ ],
+ "preparation": "première question : « صباح الخير. » en 4.8 s"
+}

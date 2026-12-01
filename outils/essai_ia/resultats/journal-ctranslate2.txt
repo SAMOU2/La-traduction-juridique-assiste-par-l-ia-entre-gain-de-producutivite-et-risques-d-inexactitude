@@ -1,0 +1,20 @@
+--- Helsinki-NLP/opus-mt-fr-ar
+77M	/home/runner/work/_temp/modeles/opus-mt/fr-ar
+--- Helsinki-NLP/opus-mt-ar-fr
+78M	/home/runner/work/_temp/modeles/opus-mt/ar-fr
+--- facebook/nllb-200-distilled-600M
+600M	/home/runner/work/_temp/modeles/nllb-600m
+ctranslate2        4.5.0
+numpy              2.4.6
+sentencepiece      0.2.0
+torch              2.5.1+cpu
+transformers       4.46.3
+=== ctranslate2 : 2026-12-01T20:24:19Z, 4 processeurs, 15 Go de mémoire
+IA « opus-mt » :
+  opus-mt, du français vers l'arabe, variante « seule » : 60 réponses sur 60
+  opus-mt, de l'arabe vers le français, variante « seule » : 60 réponses sur 60
+  état : fait ; 120 traductions sur 120
+IA « nllb-600m » :
+  nllb-600m, du français vers l'arabe, variante « seule » : 60 réponses sur 60
+  nllb-600m, de l'arabe vers le français, variante « seule » : 60 réponses sur 60
+  état : fait ; 120 traductions sur 120

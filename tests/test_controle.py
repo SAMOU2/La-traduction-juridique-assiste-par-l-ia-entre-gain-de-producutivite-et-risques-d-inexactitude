@@ -10,8 +10,10 @@ import pytest
 pytest.importorskip("PySide6")
 
 from conftest import GLOSSAIRE_D_ESSAI, RACINE
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QImage
 from PySide6.QtTest import QTest
+from test_interface_ecrans import attendre
 
 from traducteur import __version__, controle
 from traducteur.interface.details import CLES, DETAILS
@@ -94,6 +96,9 @@ def test_le_controle_essaie_l_application_et_ecrit_son_rapport(application, tmp_
     assert rapport["traduction"]["termes_reconnus"] >= 1 and rapport["traduction"]["caracteres"] > 0
     # La fiche d'un terme du texte a été ouverte par un clic sur sa case, puis « Retour au texte » a ramené au texte.
     assert rapport["traduction"]["fiche_ouverte_depuis_le_texte"] == "contrat"
+    # Le pointeur est venu sur le premier terme du texte : il s'est allumé à ses trois occurrences, aux trois
+    # passages de la traduction qui le rendent et sur sa case, puis il s'est éteint.
+    assert rapport["terme_allume"] == {"terme": "contrat", "dans_le_texte": 3, "dans_la_traduction": 3}
     assert rapport["ecrans"] == ["parametres", "description", "aide", "texte", "terme"]
     assert rapport["textes_de_qt"] == {"en_francais": True}
     # Les fichiers annoncés existent : le document Word de la traduction et l'image de la fenêtre.
@@ -139,11 +144,15 @@ def test_l_ecran_de_demarrage_est_photographie_sur_l_ecran_de_l_ordinateur(appli
     """L'image montre ce qu'il y a derrière le logo : c'est elle qui dit si le fond est transparent."""
     from traducteur.interface.demarrage import EcranDemarrage
 
-    monkeypatch.setattr(EcranDemarrage, "DUREE_MINIMALE", 600)
+    # L'écran de démarrage ne finit pas de lui-même pendant ce test : sur une machine lente, la fenêtre mettait
+    # plus de temps à se construire que l'écran n'en avait à rester, et il se fermait avant la photographie.
+    monkeypatch.setattr(EcranDemarrage, "DUREE_MINIMALE", 60_000)
     monkeypatch.setattr(controle, "MOMENT_DE_L_IMAGE_DU_DEMARRAGE", 100)
     monkeypatch.setattr(controle, "AFFICHAGES_SANS_ECRAN", ())  # les tests n'ont pas d'écran : on fait comme si
     suivi = controle.Controle(application, tmp_path)
     suivi.demarrer()
+    assert attendre(lambda: "image" in suivi.constats["demarrage"])
+    QTest.mouseClick(suivi.ecran, Qt.MouseButton.LeftButton)  # la photographie est faite : un clic ferme l'écran
     _attendre_la_fin(suivi)
 
     demarrage = _rapport(tmp_path)["demarrage"]
@@ -181,6 +190,26 @@ def test_des_textes_de_qt_en_anglais_font_echouer_le_controle(application, tmp_p
     rapport = _rapport(tmp_path)
     assert rapport["reussi"] is False and suivi.code == 1
     assert [erreur.split(" : ")[0] for erreur in rapport["erreurs"]] == ["textes_de_qt"]
+    suivi.fenetre.deleteLater()
+    suivi.ecran.deleteLater()
+
+
+def test_un_terme_qui_ne_s_allume_pas_fait_echouer_le_controle(application, tmp_path, demarrage_court, textes_de_qt,
+                                                               monkeypatch):
+    from traducteur.interface.texte import PageTexte
+
+    monkeypatch.setattr(PageTexte, "allumer", lambda self, entree: None)  # le pointeur n'allume plus rien
+    suivi = controle.Controle(application, tmp_path)
+    suivi.demarrer()
+    _attendre_la_fin(suivi)
+
+    rapport = _rapport(tmp_path)
+    assert rapport["reussi"] is False and suivi.code == 1
+    assert rapport["erreurs"] == ["terme_allume : le terme placé sous le pointeur ne s'est pas allumé"]
+    assert "terme_allume" not in rapport
+    # Les autres étapes ont réussi : la traduction, le document, les écrans.
+    assert rapport["traduction"]["fiche_ouverte_depuis_le_texte"] == "contrat"
+    assert rapport["ecrans"] == ["parametres", "description", "aide", "texte", "terme"]
     suivi.fenetre.deleteLater()
     suivi.ecran.deleteLater()
 

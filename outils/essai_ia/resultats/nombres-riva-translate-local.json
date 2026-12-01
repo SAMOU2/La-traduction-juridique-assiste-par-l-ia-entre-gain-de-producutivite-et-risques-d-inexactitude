@@ -1,0 +1,306 @@
+{
+ "moteur": {
+  "cle": "riva-translate-local",
+  "nom": "Riva Translate 4B v2, sur l'ordinateur, par l'anglais",
+  "sorte": "IA installée sur l'ordinateur",
+  "fournisseur": "NVIDIA",
+  "modele": "bankiel-nv/Riva-Translate-4B-Instruct-v2-GGUF",
+  "installation": "llamacpp",
+  "groupe": "llamacpp-riva-pivot",
+  "style": "riva-pivot",
+  "adresse": "http://127.0.0.1:8080/v1",
+  "variable_de_la_cle": "",
+  "lot": 1,
+  "pause": 0.0,
+  "delai": 600,
+  "avec_glossaire": false,
+  "textes_publics": true,
+  "licence": "NVIDIA Open Model License",
+  "remarque": "Le modèle ne connaît que les couples de langues avec l'anglais : deux traductions à la suite (français, anglais, arabe). 2,8 Go."
+ },
+ "passage": {
+  "date": "2026-12-01T21:49:42Z",
+  "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46750684488",
+  "commit": "a4a9105"
+ },
+ "etat": "fait",
+ "corpus": {
+  "empreinte": "42bd54d704356710",
+  "phrases": 30
+ },
+ "traductions": [
+  {
+   "numero": 1,
+   "texte": "في حالة التحقيقات الجنائية، تخضع الاحتجاز في يد الشرطة للرقابة القضائية ولا يجوز أن يتجاوز أربعين وثمانية (48) ساعات.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 9.717
+  },
+  {
+   "numero": 2,
+   "texte": "في حالة وفاة أو تنحية أحد المرشحين في الجولة الثانية، يعلن المجلس الدستوري أن جميع العمليات الانتخابية يجب أن تتم مرة أخرى. وفي هذه الحالة، يمدد المجلس الأوقات المحددة لتنظيم انتخابات جديدة لمدة أقصاها ستين (60) يومًا.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 19.574
+  },
+  {
+   "numero": 3,
+   "texte": "إذا فشل رئيس الحكومة، كما تم تعيينه، في تشكيل حكومته خلال ثلاثين (30) يومًا، فسيتعين رئيس الجمهورية رئيسًا جديدًا للحكومة ويكلفه بتشكيل حكومة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 14.227
+  },
+  {
+   "numero": 4,
+   "texte": "في هذه الحالة، يتطلب اعتماد القانون أغلبية ثلثي (2/3) من نواب الجمعية الوطنية وعضو المجلس الوطني.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 11.454
+  },
+  {
+   "numero": 5,
+   "texte": "يمكن لأعضاء البرلمان أن يطرحوا أسئلة للحكومة بشأن مسألة ذات أهمية وطنية وبشأن حالة تنفيذ القوانين. ويجب تقديم رد خلال فترة أقصاها ثلاثين (30) يومًا.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 12.74
+  },
+  {
+   "numero": 6,
+   "texte": "يعين رئيس الجمهورية رئيس محكمة الحسابات لمدة خمس (5) سنوات قابلة للتجديد مرة واحدة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 8.296
+  },
+  {
+   "numero": 7,
+   "texte": "بموجب أحكام المادة 21 من هذا القانون الأساسي، يجب أن يتضمن المحفل في مقر المحكمة قسماً يعنى بتنفيذ الأحكام.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 10.395
+  },
+  {
+   "numero": 8,
+   "texte": "يتكون المحكمة التجارية المتخصصة من أقسام يرأسها قاض يساعده أربعة (4) مستشارين ذوي معرفة واسعة في المسائل التجارية. ولهم رأي استشاري ويتم اختيارهم وفقا للشروط والإجراءات التي تحددها اللائحة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 16.009
+  },
+  {
+   "numero": 9,
+   "texte": "يتم إبلاغ الأمر الذي يعلق تنفيذ أمر إداري، خلال أربع وعشرين (24) ساعة من صدوره، لأي من الأطراف المعنية والإدارة التي أصدرت الأمر، بأي وسيلة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 13.58
+  },
+  {
+   "numero": 10,
+   "texte": "الطلبات المتعلقة بالرجوع التي تصدرها المحكمة الإدارية الاستئناف بالجزائر تخضع للاستئناف أمام مجلس الدولة خلال خمسة عشر (15) يومًا من تاريخ خدمتها أو إشعارها.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 13.126
+  },
+  {
+   "numero": 11,
+   "texte": "يجب تقديم الطعن خلال شهر (1) من تاريخ إبلاغ الحكم أو الحكم بالتبني.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 7.587
+  },
+  {
+   "numero": 12,
+   "texte": "يحق لوزير الخزانة العامة أن يأمر بسحب مبلغ الدين والرسوم من حسابات المنظمة المحكوم عليها، ونقلها إلى حساب الدائن، خلال فترة لا تتجاوز ثلاثة (3) أشهر من تاريخ تقديم الطلب.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 17.077
+  },
+  {
+   "numero": 13,
+   "texte": "يمكن للإدارات والهيئات العامة المشار إليها في المادة 800 من هذا القانون، التي هي مستفيدة من حكم أو قرار يقضي على إدارات وكيانات عامة أخرى بدفع مبلغ، أن تطلب من أمين الخزانة للهيئة العامة في مقر الهيئة المعنية بالقرار أن يقوم بجمع المبلغ.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 20.429
+  },
+  {
+   "numero": 14,
+   "texte": "يمكن للمراقبة أن تطلب من أي إدارة أو مؤسسة أو هيئة أو خدمة أي معلومات أو وثيقة ضرورية لأداء مهامها، والتي يجب أن ترد على مراسلاتها خلال فترة أقصاها ثلاثين (30) يومًا.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 14.98
+  },
+  {
+   "numero": 15,
+   "texte": "يستبدل أي إشارة في الإجراءات القضائية الجارية إلى المواد الملغاة بنفس العبارات، مع مراعاة أحكام المادة 2 من قانون العقوبات.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 10.989
+  },
+  {
+   "numero": 16,
+   "texte": "في هذه الحالة، يجب على المورد الإلكتروني أن يعيد المبلغ الذي دفعه المستهلك الإلكتروني والمصاريف المتعلقة بإرجاع المنتج، خلال خمسة عشر (15) يومًا من تاريخ استلام المنتج.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 14.34
+  },
+  {
+   "numero": 17,
+   "texte": "يجب أن يتم الإرجاع خلال خمسة عشر (15) يومًا من تاريخ استلام المنتج.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 7.007
+  },
+  {
+   "numero": 18,
+   "texte": "يمكن للقاضي أن يأمر بإغلاق الموقع الإلكتروني لفترة تتراوح بين شهر واحد وستة أشهر.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 7.191
+  },
+  {
+   "numero": 19,
+   "texte": "وفي حال عدم دفع غرامة المعاملة أو في حال عدم امتثال المخالف للقوانين والنظم السارية خلال خمسة وأربعين (45) يوماً، يتم إرسال التقرير إلى المحكمة المختصة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 13.334
+  },
+  {
+   "numero": 20,
+   "texte": "يتم مضاعفة مبلغ الغرامة في حالة التكرار خلال فترة اثني عشر (12) شهرًا من تاريخ العقوبة المتعلقة بالجريمة السابقة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 11.17
+  },
+  {
+   "numero": 21,
+   "texte": "يجب إصدار أو إرسال استمارة تقديم الطلب إلكترونيًا على الفور أو، على أقصى تقدير، خلال أربع وثمانين (48) ساعة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 9.45
+  },
+  {
+   "numero": 22,
+   "texte": "يجب أن يكون قرار السلطة الوطنية مدعما ويبلغ إلى المراقب خلال عشرة (10) أيام من تقديم الإعلان.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 8.913
+  },
+  {
+   "numero": 23,
+   "texte": "تقرر السلطة الوطنية في غضون شهرين من تلقي الإخطار؛ ويمكن تمديد هذه الفترة، بقرار من رئيسها، لمدة مماثلة.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 10.618
+  },
+  {
+   "numero": 24,
+   "texte": "لأغراض الحفاظ على الأدلة، يجب تسجيل عناصر العقد أو العمل القانوني المتعلق بحماية البيانات والاشتراطات المتعلقة بالتدابير المنصوص عليها في الفقرة 1 من المادة 38 أعلاه، كتابةً أو بأي شكل آخر مكافئ.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 16.428
+  },
+  {
+   "numero": 25,
+   "texte": "يجب أن توفر الهيئات المسؤولة عن الأراضي المعلومات المتعلقة بتوفر الأراضي للمستثمرين، ولا سيما من خلال المنصة الرقمية للمستثمرين المشار إليها في المادة 23 أدناه.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 12.856
+  },
+  {
+   "numero": 26,
+   "texte": "عندما تتجاوز قيمة العقد الحدود المنصوص عليها في المادة 18 من هذا القانون، يكون العقد العام خاضعاً لرقابة اللجنة السوقية المختصة، والتي تدرس، مسبقاً، أي طعون قد قدمتها الشركات الاقتصادية المستشيرة، عند الاقتضاء.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 18.717
+  },
+  {
+   "numero": 27,
+   "texte": "يكون العقد لمدة سنة واحدة قابلة للتجديد. ويمكن أن يغطي سنتين مالية.",
+   "erreur": "",
+   "nombres_gardes": false,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 7.435
+  },
+  {
+   "numero": 28,
+   "texte": "يمكن أن تكون الاحتياجات المشار إليها موضوعًا، ضمن حد لا يتجاوز عشرين في المائة (20%) من العقد العام، حسب الحالة، في مواصفات منفصلة أو في جزء من مواصفات مخصصة، دون المساس بأحكام المادة 16 من هذا القانون.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 18.573
+  },
+  {
+   "numero": 29,
+   "texte": "يتم تضمين هذا الحد في النظام المخصص لتقييم العروض التقنية المتعلقة بالمادة 63 أعلاه، وفي هذه المادة.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 8.024
+  },
+  {
+   "numero": 30,
+   "texte": "الصفقات العامة التي تم إشعارها قبل دخول هذا القانون حيز التنفيذ ستستمر في أن تحكمها، من أجل تنفيذها، أحكام المرسوم الرئاسي رقم 15-247 المؤرخ في 2 ذو الحجة 1436 الموافق 16 سبتمبر 2015 المشار إليه أعلاه.",
+   "erreur": "",
+   "nombres_gardes": true,
+   "nombre_a_l_envers": false,
+   "sans_reponse": false,
+   "secondes": 21.712
+  }
+ ],
+ "preparation": "première question : « Bonjour. » en 0.9 s"
+}

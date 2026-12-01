@@ -1,0 +1,5 @@
+=== sans-ia : 2026-12-01T20:23:11Z, 4 processeurs, 15 Go de mémoire
+IA « glossaire-seul » :
+  glossaire-seul, du français vers l'arabe, variante « seule » : 60 réponses sur 60
+  glossaire-seul, de l'arabe vers le français, variante « seule » : 60 réponses sur 60
+  état : fait ; 120 traductions sur 120

@@ -1,0 +1,11 @@
+# Fins de ligne. Dans le dépôt comme sur chaque ordinateur, les fichiers de texte gardent des fins de ligne
+# simples (LF). Sans ce réglage, Git pour Windows peut les remplacer par les fins de ligne de Windows (CRLF) :
+# le glossaire et les autres fichiers placés dans l'installeur ne seraient plus exactement ceux du dépôt.
+* text=auto eol=lf
+
+# Fichiers qui ne sont pas du texte : Git ne les modifie jamais.
+*.png binary
+*.ico binary
+*.doc binary
+*.docx binary
+*.msi binary

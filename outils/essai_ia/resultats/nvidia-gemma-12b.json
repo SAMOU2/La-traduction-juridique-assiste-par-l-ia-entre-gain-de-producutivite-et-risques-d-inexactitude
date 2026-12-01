@@ -1,0 +1,36 @@
+{
+ "moteur": {
+  "cle": "nvidia-gemma-12b",
+  "nom": "Gemma 3 12B, chez NVIDIA",
+  "sorte": "IA généraliste en ligne",
+  "fournisseur": "NVIDIA (modèle de Google)",
+  "modele": "google/gemma-3-12b-it",
+  "installation": "rien",
+  "groupe": "nvidia",
+  "style": "consigne",
+  "adresse": "https://integrate.api.nvidia.com/v1",
+  "variable_de_la_cle": "NVIDIA_API_KEY",
+  "lot": 1,
+  "pause": 1.6,
+  "delai": 90,
+  "avec_glossaire": true,
+  "textes_publics": false,
+  "licence": "Service d'essai de NVIDIA",
+  "remarque": "Les conditions du service d'essai de NVIDIA ne permettent pas de mettre ses réponses à la disposition d'autres personnes : seules les mesures sont gardées."
+ },
+ "passage": {
+  "date": "2026-12-01T20:23:13Z",
+  "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+  "python": "3.11.18",
+  "fabrication": "46737037974",
+  "commit": "d005de6"
+ },
+ "etat": "clé absente",
+ "corpus": {
+  "empreinte": "75e781244f264be3",
+  "phrases": 60,
+  "limite": 0
+ },
+ "traductions": [],
+ "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt."
+}

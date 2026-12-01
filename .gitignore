@@ -17,3 +17,9 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Clés d'accès : jamais dans le dépôt, qui est public. Une clé se range dans les « secrets » de GitHub
+# (voir docs/essai-des-ia.md). Ces fichiers, où l'on écrit d'habitude une clé, ne sont donc jamais envoyés.
+.env
+.env.*
+*.enc
