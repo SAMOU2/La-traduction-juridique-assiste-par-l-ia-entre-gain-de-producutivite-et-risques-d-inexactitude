@@ -1,0 +1,12 @@
+--- facebook/nllb-200-distilled-1.3B
+1.3G	/home/runner/work/_temp/modeles/nllb-1300m
+ctranslate2        4.5.0
+numpy              2.4.6
+sentencepiece      0.2.0
+torch              2.5.1+cpu
+transformers       4.46.3
+=== ctranslate2-grand : 2026-12-01T20:24:28Z, 4 processeurs, 15 Go de mémoire
+IA « nllb-1300m » :
+  nllb-1300m, du français vers l'arabe, variante « seule » : 60 réponses sur 60
+  nllb-1300m, de l'arabe vers le français, variante « seule » : 60 réponses sur 60
+  état : fait ; 120 traductions sur 120

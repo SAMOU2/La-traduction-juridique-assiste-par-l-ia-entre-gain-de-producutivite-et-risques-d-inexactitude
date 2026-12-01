@@ -1,25 +1,36 @@
-Phrases d'essai : 60. Calcul comparé à sacreBLEU 2.6.0 (nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0) sur 10 ensembles de phrases : écart maximal 7.11e-15.
+Phrases d'essai : 60. Calcul comparé à sacreBLEU 2.6.0 (nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0) sur 16 ensembles de phrases : écart maximal 1.42e-14.
 
 ### Du français vers l'arabe
 
 | IA | Ressemblance avec le texte officiel | Départagée de la première ? | Termes officiels repris | Nombres gardés | Forme correcte | Sans réponse | Temps par phrase |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Opus-MT | 59,0 (de 50,6 à 67,4) | — | 26 sur 31 (84 %) | — | 6 sur 6 (100 %) | 0 sur 6 | 0,3 s |
-| NLLB-200 (600 M) | 57,9 (de 52,8 à 63,8) | non | 28 sur 31 (90 %) | — | 6 sur 6 (100 %) | 0 sur 6 | 1,8 s |
-| TranslateGemma 4B | 51,6 (de 45,9 à 59,7) | oui | 18 sur 31 (58 %) | — | 6 sur 6 (100 %) | 0 sur 6 | 6,5 s |
-| L'application aujourd'hui (glossaire seul, sans IA) | 30,3 (de 21,2 à 38,1) | oui | 31 sur 31 (100 %) | — | 0 sur 6 (0 %) | 0 sur 6 | 0,0 s |
-| Riva Translate 4B v2, sur l'ordinateur | 0,1 (de 0,1 à 0,2) | oui | 0 sur 31 (0 %) | — | 0 sur 6 (0 %) | 0 sur 6 | 7,3 s |
+| Gemma 3 4B + glossaire | 58,4 (de 55,4 à 61,2) | — | 202 sur 212 (95 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 9,0 s |
+| Opus-MT | 58,1 (de 55,0 à 61,3) | non | 147 sur 212 (69 %) | 0 sur 1 (0 %) | 60 sur 60 (100 %) | 0 sur 60 | 0,3 s |
+| Riva Translate 4B v2, sur l'ordinateur, sans l'anglais (hors notice) | 57,7 (de 54,7 à 60,7) | non | 142 sur 212 (67 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 5,3 s |
+| NLLB-200 (1,3 Md) | 56,7 (de 53,9 à 59,6) | non | 141 sur 212 (67 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 5,2 s |
+| Riva Translate 4B v2, sur l'ordinateur, par l'anglais | 56,6 (de 53,6 à 59,7) | non | 144 sur 212 (68 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 8,8 s |
+| NLLB-200 (600 M) | 54,9 (de 52,1 à 57,6) | oui | 137 sur 212 (65 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 2,7 s |
+| TranslateGemma 4B | 52,9 (de 50,2 à 56,0) | oui | 126 sur 212 (59 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 7,4 s |
+| Gemma 3 4B | 49,2 (de 41,4 à 55,5) | oui | 122 sur 212 (58 %) | 1 sur 1 (100 %) | 58 sur 60 (97 %) | 0 sur 60 | 8,7 s |
+| L'application aujourd'hui (glossaire seul, sans IA) | 25,2 (de 22,4 à 28,1) | oui | 212 sur 212 (100 %) | 1 sur 1 (100 %) | 1 sur 60 (2 %) | 0 sur 60 | 0,0 s |
 
 ### De l'arabe vers le français
 
 | IA | Ressemblance avec le texte officiel | Départagée de la première ? | Termes officiels repris | Nombres gardés | Forme correcte | Sans réponse | Temps par phrase |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Opus-MT | 67,5 (de 57,4 à 78,8) | — | 25 sur 29 (86 %) | — | 6 sur 6 (100 %) | 0 sur 6 | 0,5 s |
-| NLLB-200 (600 M) | 63,6 (de 56,6 à 69,9) | non | 25 sur 29 (86 %) | — | 6 sur 6 (100 %) | 0 sur 6 | 2,0 s |
-| TranslateGemma 4B | 57,2 (de 51,5 à 62,8) | oui | 21 sur 29 (72 %) | — | 6 sur 6 (100 %) | 0 sur 6 | 6,6 s |
-| L'application aujourd'hui (glossaire seul, sans IA) | 36,6 (de 30,5 à 41,6) | oui | 29 sur 29 (100 %) | — | 0 sur 6 (0 %) | 0 sur 6 | 0,0 s |
-| Riva Translate 4B v2, sur l'ordinateur | 31,3 (de 27,0 à 34,0) | oui | 5 sur 29 (17 %) | — | 6 sur 6 (100 %) | 0 sur 6 | 7,3 s |
+| NLLB-200 (1,3 Md) | 65,3 (de 62,4 à 68,3) | — | 142 sur 199 (71 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 4,8 s |
+| Opus-MT | 64,9 (de 61,7 à 67,9) | non | 144 sur 199 (72 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 0,5 s |
+| NLLB-200 (600 M) | 62,1 (de 59,4 à 64,9) | oui | 135 sur 199 (68 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 2,6 s |
+| Riva Translate 4B v2, sur l'ordinateur, par l'anglais | 62,0 (de 59,2 à 65,0) | oui | 140 sur 199 (70 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 9,2 s |
+| Riva Translate 4B v2, sur l'ordinateur, sans l'anglais (hors notice) | 61,0 (de 56,8 à 65,1) | oui | 115 sur 199 (58 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 6,1 s |
+| TranslateGemma 4B | 60,1 (de 57,7 à 62,5) | oui | 128 sur 199 (64 %) | 1 sur 1 (100 %) | 60 sur 60 (100 %) | 0 sur 60 | 7,1 s |
+| Gemma 3 4B + glossaire | 39,4 (de 29,8 à 48,0) | oui | 102 sur 199 (51 %) | 1 sur 1 (100 %) | 31 sur 60 (52 %) | 0 sur 60 | 9,2 s |
+| L'application aujourd'hui (glossaire seul, sans IA) | 29,5 (de 26,8 à 32,3) | oui | 198 sur 199 (99 %) | 1 sur 1 (100 %) | 5 sur 60 (8 %) | 0 sur 60 | 0,0 s |
+| Gemma 3 4B | 11,7 (de 5,6 à 19,0) | oui | 15 sur 199 (8 %) | 1 sur 1 (100 %) | 11 sur 60 (18 %) | 0 sur 60 | 8,5 s |
 
 ### IA qui n'ont pas pu être essayées
 
-- Riva Translate 4B v2, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+- Gemma 3 12B, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+- Mistral Large 4, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+- Nemotron 3 Ultra, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+- Riva Translate 4B v2, chez NVIDIA, par l'anglais : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.

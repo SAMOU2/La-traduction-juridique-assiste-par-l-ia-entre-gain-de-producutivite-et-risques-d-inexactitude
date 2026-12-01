@@ -1,3 +1,2 @@
-=== catalogues : 2026-12-01T20:14:26Z, 4 processeurs, 15 Go de mémoire
-github : code 200, 0 modèles
+=== catalogues : 2026-12-01T20:23:17Z, 4 processeurs, 15 Go de mémoire
 nvidia : liste reçue, 30 modèles

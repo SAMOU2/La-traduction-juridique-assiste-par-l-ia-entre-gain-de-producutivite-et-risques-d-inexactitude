@@ -19,17 +19,17 @@
   "remarque": "Les termes du glossaire sont remplacés ; le reste de la phrase n'est pas traduit."
  },
  "passage": {
-  "date": "2026-12-01T20:14:29Z",
+  "date": "2026-12-01T20:23:12Z",
   "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
   "python": "3.11.18",
-  "fabrication": "46735356113",
-  "commit": "ff10d64"
+  "fabrication": "46737037974",
+  "commit": "d005de6"
  },
  "etat": "fait",
  "corpus": {
   "empreinte": "75e781244f264be3",
   "phrases": 60,
-  "limite": 6
+  "limite": 0
  },
  "traductions": [
   {
@@ -37,7 +37,7 @@
    "sens": "fr-ar",
    "variante": "seule",
    "texte": "L'Algérie مصنف au renforcement de la coopération internationale et au développement des relations amicales entre الدول، sur la base de المساواة، de المصلحة mutuel et de عدم التدخل في الشؤون الداخلية. Elle souscrit aux المبادئ et objectifs de ميثاق منظمة الأمم المتحدة.",
-   "secondes": 0.005,
+   "secondes": 0.006,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -47,7 +47,7 @@
    "sens": "fr-ar",
    "variante": "seule",
    "texte": "القانون peut en interdire ou en limiter l'exercice dans les domaines de دفاع وطني et de sécurité، ou pour tous خدمات ou activités publics d'مصلحة vital pour الأمة.",
-   "secondes": 0.004,
+   "secondes": 0.005,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -57,7 +57,7 @@
    "sens": "fr-ar",
    "variante": "seule",
    "texte": "L'ensemble حريات de chaque مواطن s'exerce dans le respect حقوق reconnus à autrui par الدستور، particulièrement dans le respect du الحق في الشرف، à الحياة الخاصة، à حماية الأسرة et à celle de l'enfance et de la jeunesse.",
-   "secondes": 0.005,
+   "secondes": 0.006,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -67,7 +67,7 @@
    "sens": "fr-ar",
    "variante": "seule",
    "texte": "Les modalités d’انتخاب النواب et celles relatives à الانتخاب ou à تعيين أعضاء مجلس الأمة، شروط قابلية الانتخاب، le régime عدم القابلية للانتخاب et تنافٍ et le régime تعويضة برلمانية sont fixés par قانون عضوي.",
-   "secondes": 0.005,
+   "secondes": 0.007,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -77,7 +77,7 @@
    "sens": "fr-ar",
    "variante": "seule",
    "texte": "المحكمة العليا constitue الهيئة régulateur de l'activité مجالس قضائية et محاكم.",
-   "secondes": 0.001,
+   "secondes": 0.002,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -87,7 +87,547 @@
    "sens": "fr-ar",
    "variante": "seule",
    "texte": "Il est pourvu aux fonctions judiciaires spécifiques par مرسوم رئاسي après avis conforme du المجلس الأعلى للقضاء.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 7,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Les institutions et هيئات de contrôle sont chargés de vérifier مطابقة الدعوى législative et réglementaire avec الدستور et de vérifier الشروط d’utilisation et de تسيير des moyens matériels et des fonds publics.",
+   "secondes": 0.008,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 8,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Lorsque المحكمة الدستورية قاضٍ qu’حكم législative ou réglementaire est inconstitutionnelle sur le fondement de المادة 195 ci-dessus، celle-ci perd tout effet، à compter du jour fixé par قرار المجلس القضائي.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 9,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "مجلس المحاسبة contribue au développement de الحكم الراشد، à الشفافية dans تسيير المالية العمومية et à تقديم الحسابات.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 10,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "السلطة الوطنية المستقلة للانتخابات a pour mission de préparer، d’organiser، de gérer et de superviser الانتخابات الرئاسية، législatives، locales، ainsi que les opérations de استفتاء.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 11,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "نظام قضائي عادي ordinaire comprend المحكمة العليا، المجالس القضائية et المحاكم.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 12,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Les jours، heures et lieux جلسات الجهات القضائية، sont déterminés au début de chaque سنة قضائية par أوامر rendues par les chefs de ces الجهات القضائية، après avis du النائب العام ou du محافظ الدولة، selon le cas.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 13,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الأوامر relatives aux الجلسات de vacation doivent fixer le nombre، l’horaire، le jour et la nature de الجلسة.",
    "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 14,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "قضاة النيابة exercent، au niveau de المجلس القضائي et محاكم en relevant، les missions qui leur sont dévolues par تقنين الإجراء pénale، تقنين الإجراء civile et administrative et النصوص particuliers.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 15,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Sauf أحكام contraires prévues par القانون، المجلس القضائي statue en تشكيلة جماعية.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 16,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "En cas d'empêchement d'un magistrat، celui-ci est remplacé par un autre magistrat par أمر رئيس المجلس القضائي، après avis du النائب العام.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 17,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "القواعد relatives à الاختصاص، à l’organisation et au fonctionnement جهات قضائية militaires sont fixées par تقنين العدل militaire.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 18,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المحكمة الإدارية est جهة قضائية من الدرجة الأولى en matière administrative.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 19,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "رئيس المحكمة commercial spécialisé exerce toutes الصلاحيات conférées au رئيس المحكمة ordinaire en matière de contentieux commercial.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 20,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المحاكم الإدارية sont جهة قضائية عادية en matière de المنازعات الإدارية، à l’exclusion de ceux confiés à d’autres جهات قضائية.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 21,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الدعوى introduite devant الجهة القضائية الإدارية ne suspend pas تنفيذ القرار الإداري litigieux، sauf si القانون en dispose autrement.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 22,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "مجلس الدولة، à l’occasion de l’examen de الاستئناف dont il est saisi et المحكمة الإدارية للاستئناف، statuant en premier ressort ou en استئناف، peuvent accorder رصيد au الدائن qui en fait الطلب lorsque l’existence de الدين n’est pas sérieusement contestable.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 23,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المستأنف عليه peut interjeter استئناف فرعي même s'il est forclos pour interjeter استئناف أصلي.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 24,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "اعتراض الغير الخارج عن الخصومة vise à réformer ou rétracter حكم، قرار ou أمر qui a tranché le fond du النزاع.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 25,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Les médias doivent inclure dans leurs programmes، la diffusion de la culture de prévention de toutes les formes de تمييز بين الأشخاص et de خطاب الكراهية، de تسامح et de valeurs humaines.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 26,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "L’observatoire est un organisme national qui jouit de la personnalité morale et de الاستقلال المالي et administrative.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 27,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Le président de l'observatoire et ses membres bénéficient de toutes الضمانات qui leur permettent d'accomplir leurs missions en toute indépendance، intégrité et حياد. Ils bénéficient de الحماية contre التهديدات، الإكراه et الإهانة، conformément à التشريع en vigueur.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 28,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "L'observatoire élabore et adopte son نظام داخلي qui est publié au الجريدة الرسمية للجمهورية algérienne démocratique et populaire.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 29,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Outre قواعد الاختصاص prévues par تقنين الإجراء pénale، الجهات القضائية algériennes sont compétentes pour connaître جرائم prévues par la présente قانون، commises en dehors du الإقليم الوطني، lorsque الضحية est un algérien ou أجنبي résident en Algérie.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 30,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الجهة القضائية compétente peut، le cas échéant، ordonner aux موردو الخدمات، الحجز immédiate des données relatives au contenu et/ou au trafic se rapportant aux الجرائم prévues par la présente قانون، conformément aux modalités fixées par التشريع en vigueur.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 31,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الشخص المعنوي qui commet جريمة prévue par la présente قانون، est passible عقوبات prévues par التقنين pénal.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 32,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "طلبات التعاون القضائي internationale tendant à المقايضة d’informations ou à la prise de toute تدبير تحفظي sont satisfaites conformément aux الاتفاقيات الدولية pertinentes، aux الاتفاقات bilatéraux et en application du مبدأ المعاملة بالمثل.",
+   "secondes": 0.006,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 33,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Le produit de cette البيع doit، après son وفاء، être porté sur le compte de المورد الإلكتروني domicilié en Algérie auprès d’بنك agréée par بنك الجزائر، ou auprès d’Algérie Poste.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 34,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Toute صلح تجارة إلكترونية doit être précédée par عرض تجاري إلكتروني et formalisée par عقد إلكتروني validé par المستهلك الإلكتروني.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 35,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المستهلك الإلكتروني ne peut pas refuser de signer إشعار بالاستلام.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 36,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Lorsque المورد الإلكتروني livre un produit ou خدمة non commandé par المستهلك الإلكتروني، il ne peut exiger الوفاء de son ثمن ou de ses frais de livraison.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 37,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المورد الإلكتروني doit reprendre sa بضاعة، en cas de livraison d’مادة non conforme à la commande ou dans la cas d’منتوج معيب.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 38,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المورد الإلكتروني ne doit pas valider la commande d’un produit non disponible en stock.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 39,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "وفاء الصلح commerciales électroniques s’effectue، à distance ou à la livraison du produit، par وسائل الدفع autorisés conformément à التشريع en vigueur.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 40,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Outre les officiers et agents de الشرطة القضائية prévus par تقنين الإجراء pénale sont habilités à constater الجرائم aux الأحكام de la présente قانون، les personnels appartenant au corps spécifique du contrôle relevant إدارات chargées du commerce.",
+   "secondes": 0.007,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 41,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Aucune مقرر قضائي impliquant une appréciation sur le comportement d’شخص ne peut avoir pour fondement un traitement automatisé de المعطيات ذات الطابع الشخصي destiné à évaluer certains aspects de sa personnalité.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 42,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المسؤول عن المعالجة dispensé de déclaration doit communiquer à toute شخص qui en fait الطلب، les informations relatives à غاية المعالجة، à الهوية et l’adresse du المسؤول عن المعالجة، aux données traitées et à leurs مرسل إليه.",
+   "secondes": 0.006,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 43,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "القانون الأساسي des personnels de l’autorité nationale est fixé par نص spécial.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 44,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Ces mesures doivent assurer، un niveau de sécurité approprié au regard أخطار présentés par le traitement et de la nature des données à protéger.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 45,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المسؤول عن المعالجة ainsi que الأشخاص qui، dans l’exercice de leurs fonctions، ont eu connaissance de المعطيات ذات الطابع الشخصي، sont tenues au respect du السر المهني même après avoir cessé d’exercer leurs fonctions، sous peine جزاءات prévues par التشريع en vigueur.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 46,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الجرائم aux الأحكام de la présente قانون sont constatées par محاضر. Ces derniers doivent être transmis sans délai، au وكيل الجمهورية territorialement compétent.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 47,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الجهات القضائية algériennes sont compétentes pour connaître جرائم prévues par la présente قانون، commises hors du إقليم الجمهورية، par un algérien، شخص étrangère ayant son موطن en Algérie ou شخص معنوي de droit algérien.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 48,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الشخص المعنوي qui commet الجرائم prévues par la présente قانون، est punie conformément aux القواعد édictées par التقنين pénal.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 49,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Investissement d’extension: Tout investissement réalisé en vue de l’augmentation أهلية de production de أموال et/ou de خدمات، par الاكتساب de nouveaux moyens de production qui se rajoutent à ceux existants.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 50,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الدولة garantit حماية حقوق الملكية الفكرية، conformément à التشريع en vigueur.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 51,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Le Conseil national de l’investissement élabore un rapport annuel d’تقييم qu’il adresse au رئيس الجمهورية.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 52,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Cette plate-forme numérique، interconnectée aux systèmes d’informations des organismes et إدارات chargés de l’acte d’investir، permet la dématérialisation de l’ensemble إجراءات et l’accomplissement en ligne de toutes الشكليات liées à l’investissement.",
+   "secondes": 0.008,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 53,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Les modalités d’application du présent مادة ainsi que la liste أموال et خدمات non éligibles aux avantages، prévus par الأحكام de la présente قانون، sont fixées par voie réglementaire.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 54,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Sont maintenus الحقوق et avantages acquis légalement par l’investisseur، en vertu تشريعات antérieures à la présente قانون.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 55,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "صفقة الأشغال a pour محل la réalisation d’un ouvrage ou des travaux de bâtiment ou de génie civil ainsi que des travaux de réseaux divers، par متعامل اقتصادي، dans le respect des besoins déterminés par المصلحة المتعاقدة en sa صفة رب العمل.",
+   "secondes": 0.007,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 56,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المصلحة المتعاقدة peut recourir، selon le cas، à la passation de contrats-programmes ou de أسواق à commandes.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 57,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Un fichier national، des fichiers sectoriels et un fichier au niveau de chaque مصلحة متعاقدة للمتعاملون الاقتصاديون، sont tenus et régulièrement mis à jour. Le contenu de ces fichiers ainsi que الشروط de leur mise à jour sont déterminés par arrêté du الوزير chargé des finances.",
+   "secondes": 0.006,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 58,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "La dispense de وفاء غرامات التأخير relève de مسؤولية المصلحة المتعاقدة. Elle intervient lorsque le retard n’est pas imputable au المتعامل المتعاقد.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 59,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "Il est institué un comité de règlement amiable نزاعات nés de تنفيذ الصفقات العمومية conclus avec متعامل متعاقد nationaux، auprès de chaque وزارة et de chaque ولاية.",
+   "secondes": 0.007,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 60,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الملفات qui relèvent des attributions لجنة الصفقات العمومية sont soumis au الرقابة البعدية، conformément aux الأحكام législatives et réglementaires en vigueur.",
+   "secondes": 0.004,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -97,7 +637,7 @@
    "sens": "ar-fr",
    "variante": "seule",
    "texte": "تعمل الجزائر من أجل دعم التعاون الدولي, وتنمية العلاقات الودية بين les États, على أساس l’égalité, و l’intérêt المتبادلة, و la non-ingérence dans les affaires intérieures. وتتبنّى les principes de la charte de l’Organisation des Nations Unies وأهدافه.",
-   "secondes": 0.002,
+   "secondes": 0.003,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -107,7 +647,7 @@
    "sens": "ar-fr",
    "variante": "seule",
    "texte": "يمكن أن يمنع la loi ممارسة هذا le droit, أو يجعل حدودا لممارسته في ميادين la défense nationale والأمن, أو في جميع les services أو الأنشطة العموميّة ذات l’intérêt الحيويّة لـ la nation.",
-   "secondes": 0.002,
+   "secondes": 0.003,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -117,7 +657,7 @@
    "sens": "ar-fr",
    "variante": "seule",
    "texte": "يمارس كل personne جميع les libertés في إطار احترام les droits المعترف بها للغير في la constitution, لاسيّما منها احترام le droit à l'honneur, و la vie privée, و la protection de la famille والطفولة والشّباب.",
-   "secondes": 0.002,
+   "secondes": 0.003,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -127,7 +667,7 @@
    "sens": "ar-fr",
    "variante": "seule",
    "texte": "تحدد كيفيات l’élection des députés وكيفيات l’élection des membres du Conseil de la Nation أو leur désignation, و conditions قابليّتهم لـ l’élection, ونظام عدم قابليّتهم لـ l’élection, و les cas d'incompatibilité, ونظام les réparations البرلمانية, بموجب loi organique.",
-   "secondes": 0.003,
+   "secondes": 0.004,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -147,7 +687,547 @@
    "sens": "ar-fr",
    "variante": "seule",
    "texte": "يتم la désignation في الوظائف القضائية النوعية بموجب décret présidentiel بعد رأي مطابق لـ le Conseil supérieur de la magistrature.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 7,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تكلف les entreprises la constitutionnalité وأجهزة الرقابة بـ l’enquête في conformité العمل التّشريعيّ والتّنظيمي لـ la constitution, وفي كيفيات استخدام الوسائل المادّّية و les deniers publics و sa gestion.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 8,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "إذا قررت la Cour constitutionnelle أنّ نصّا تشريعيّا أو تنظيميّا غير دستوريّ على أساس l’article 195 أعلاه, يفقد أثره ابتداء من اليوم الذي يحدّده la décision de la Cour constitutionnelle.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 9,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يساهم la Cour des comptes في la promotion de la bonne gouvernance و la transparence في la gestion des deniers publics وإيداع الحسابات.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 10,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تتولى l’Autorité nationale indépendante des élections مهمة تحضير و réglementation و la gestion de l’élection présidentielle والتشريعية والمحلية وعمليات le référendum والإشراف عليها.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 11,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يشمل l’ordre judiciaire la Cour suprême و les cours و les tribunaux.",
    "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 12,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تحدد أيام وساعات وأماكن انعقاد les audiences des juridictions في بداية كل année judiciaire بموجب ordonnances يصدرها رؤساء تلك الجهات, بعد استطلاع رأي le procureur général أو le commissaire d'État, حسب الحالة.",
+   "secondes": 0.006,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 13,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يجب أن يتضمن ordonnance تحديد les audiences خلال les vacances judiciaires, عدد وساعة ويوم ونوع les audiences.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 14,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يتولى les magistrats du parquet العامة في la cour و les tribunaux التابعة له المهام المنوطة بهم في le droit des procédures الجزائية و le droit des procédures المدنية والإدارية و les textes الخاصة.",
+   "secondes": 0.006,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 15,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يفصل la cour بـ formation collégiale, ما لم ينص la loi على خلاف ذلك.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 16,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "وفي حالة حدوث مانع لأحد les juges, يستخلفه juge آخر بموجب ordonnance من le président de la cour, بعد استطلاع رأي le procureur général.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 17,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تحدد les règles المتعلقة بـ la compétence des juridictions العسكرية و sa réglementation وسيرها بموجب le droit de la magistrature العسكري.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 18,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le tribunal administratif درجة أولى للتقاضي في l’article الإدارية.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 19,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يمارس le président du tribunal التجارية المتخصصة كل les prérogatives الموكلة لـ le président du tribunal العادية في المنازعات التجارية.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 20,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les tribunaux administratifs هي جهات la tutelle العامة في le contentieux administratif, بـ dérogation المنازعات الموكلة إلى juridictions أخرى.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 21,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "لا توقف l’action المرفوعة أمام la juridiction administrative l’exécution de l’acte administratif المتنازع فيه, ما لم ينص la loi على خلاف ذلك.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 22,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يجوز لـ le Conseil d'État عند نظره كـ juridiction d'appel و لـ le tribunal administratif d'appel بمناسبة نظرها كجهة ابتدائية أو في l’appel أن يمنحا un acompte ماليا إلى le créancier الذي يطلب ذلك, ما لم ينازع في وجود la créance بـ qualité جدية.",
+   "secondes": 0.008,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 23,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يجوز لـ l’intimé l’appel de la disposition فرعيا حتى في حالة سقوط حقه في رفع l’appel principal.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 24,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يهدف la tierce opposition إلى مراجعة أو l’abrogation du jugement أو l’arrêt أو l’ordonnance الذي فصل في l’objet du litige.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 25,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يجب على وسائل الإعلام أن تضمن برامجها publication ثقافة الوقاية من كل أشكال le discernement و le discours de haine و la tolérance والقيم الإنسانية.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 26,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "المرصد organe وطنية تتمتع بالشخصية المعنوية و l’autonomie financière والإداري.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 27,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يتمتع رئيس المرصد وأعضاؤه بكل les garanties التي تمكنهم من prestation مهامهم بكل استقلالية و loyauté و impartialité ويستفيدون من la protection من la menace والعنف و l’outrage طبقا لـ la législation الساري المفعول.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 28,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يعد المرصد نظامه الداخلي ويصادق عليه وينشر في le Journal officiel.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 29,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "زيادة على les règles de la compétence المنصوص عليها في la loi des procédures الجزائية, تختص les juridictions الجزائرية بالنظر في les infractions المنصوص عليها في هذا la loi, المرتكبة خارج le territoire national, إذا كانت la victime جزائريا أو un étranger مقيما بالجزائر.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 30,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يمكن la juridiction المختصة, عند الاقتضاء, promulgation d’ordonnance إلى مقدمي les services بـ la réserve الفوري على المعطيات المتعلقة بالمحتوى و/أو بحركة السير المرتبطة بـ les infractions المنصوص عليها في هذا la loi, وفقا للكيفيات المحددة في la législation الساري المفعول.",
+   "secondes": 0.006,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 31,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يعاقب la personne morale الذي يرتكب إحدى les infractions المنصوص عليها في هذا la loi بـ les peines المنصوص عليها في la loi des peines.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 32,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تتم الاستجابة لـ les demandes de l’entraide judiciaire internationale الرامية لتبادل المعلومات أو اتخاذ أي procédures تحفظية وفقا لـ les conventions internationales ذات الصلة و les accords internationaux الثنائية و le principe de réciprocité.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 33,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يجب أن تحوّل عائدات هذا la vente بعد le paiement إلى حساب le fournisseur électronique le domicile في الجزائر لدى banque معتمد من قبل la Banque d'Algérie, أو لدى بريد الجزائر.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 34,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يجب أن تكون كل معاملة تجارية إلكترونية مسبوقة بـ offre commerciale électronique وأن توثق بموجب contrat électronique يصادق عليه le consommateur électronique.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 35,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "لا يمكن le consommateur électronique أن يرفض signature وصل الاستلام.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 36,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "عندما يسلم le fournisseur électronique منتوجا أو service لم يتم sa demande من طرف le consommateur électronique, لا يمكنه المطالبة بـ le paiement du prix أو مصاريف la délivrance.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 37,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يجب على le fournisseur électronique استعادة سلعته, في حالة délivrance غرض غير مطابق للطلبية أو في حالة ما إذا كان le produit défectueux.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 38,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "على le fournisseur électronique عدم الموافقة على طلبية منتوج غير متوفر في مخزونه.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 39,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يتم le paiement في المعاملات التجارية الإلكترونية إما عن بعد أو عند délivrance المنتوج, عن طريق les moyens de paiement المرخص بها, وفقا لـ la législation المعمول به.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 40,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "زيادة على ضباط وأعوان la police judiciaire المنصوص عليهم بموجب la loi des procédures الجزائية, يؤهل لـ constat de contraventions de dispositions هذا la loi, الأعوان المنتمون للأسلاك الخاصة بالرقابة les préposés لـ les administrations المكلفة بالتجارة.",
+   "secondes": 0.006,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 41,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "لا يمكن أن تؤسس les dispositions القضائية التي تقتضي une évaluation لسلوك personne, على المعالجة الآلية لـ les données à caractère personnel المتضمنة évaluation بعض جوانب شخصيته.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 42,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يجب على le responsable du traitement المعفى من التصريح, أن يوصل إلى كل personne قدم une demande بذلك المعلومات المتعلقة بالغاية من المعالجة و identité المسؤول عنها وعنوانه والمعطيات المعالجة والمرسل إليهم.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 43,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يحدد le statut لمستخدمي السلطة الوطنية بـ texte خاص.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 44,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "ويجب أن تضمن هذه التدابير مستوى ملائما من السلامة بالنظر إلى المخاطر التي تمثلها المعالجة وطبيعة المعطيات الواجب sa protection.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 45,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يلزم le responsable du traitement و les personnes الذين أطلّعوا, أثناء ممارسة مهامهم على données à caractère personnel, بـ le secret professionnel, حتى بعد انتهاء مهامهم, تحت طائلة les peines المنصوص عليها في la législation الساري المفعول.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 46,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تعاين les infractions المنصوص عليها في هذا la loi بواسطة procès-verbaux, يجب أن توجه فورا إلى le procureur de la République المختص إقليميا.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 47,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تختص les juridictions الجزائرية بـ la poursuite des infractions المنصوص عليها في هذا la loi, التي ترتكب خارج le territoire de la république, من طرف جزائري أو personne d’étranger مقيم في الجزائر أو personne morale خاضع لـ la loi الجزائري.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 48,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يعاقب la personne morale الذي يرتكب les infractions المنصوص عليها في هذا la loi, وفقا لـ les règles المنصوص عليها في la loi des peines.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 49,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "استثمار التوسع : كل استثمار منجز بهدف رفع قدرات إنتاج السلع و/أو les services عن طريق اقتناء وسائل إنتاج جديدة تضاف إلى تلك الموجودة.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 50,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تضمن l’État la protection des droits de la propriété intellectuelle طبقا لـ la législation المعمول به.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 51,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يُعدّ المجلس الوطني للاستثمار تقريرا تقييميا سنويا يرفعه إلى le président de la République.",
+   "secondes": 0.001,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 52,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "وتسمح هذه المنصة الرقمية المتصلة بينياً بالأنظمة المعلوماتية لـ les organes و les administrations المكلفة بالعملية الاستثمارية, بإزالة الطابع المادي عن جميع les procédures والقيام بواسطة الإنترنت بجميع les procédures المتصلة بالاستثمار.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 53,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تحدد كيفيات تطبيق هذه l’article وكذا قائمة السلع و les services غير القابلة للاستفادة من المزايا المحددة في dispositions هذا la loi, عن طريق la réglementation.",
+   "secondes": 0.004,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 54,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يحتفظ المستثمر بـ les droits والمزايا المكتسبة بطريقة قانونية بموجب les législations السابقة لهذا la loi.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 55,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تهدف le marché de travaux إلى إنجاز منشأة أو أشغال بناء أو هندسة مدنية وكذا أشغال الشبكات المختلفة من طرف opérateur économique, في ظل احترام الحاجات التي تحددها le service contractant بـ sa qualité صاحبة المشروع.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 56,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يمكن لـ le service contractant أن تلجأ, حسب الحالة, إلى إبرام contrats برامج أو صفقات demandes.",
+   "secondes": 0.002,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 57,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تمسك بطاقية وطنية وبطاقيات قطاعية وبطاقية على مستوى كل service contractant وتحين بانتظام للمتعاملين الاقتصاديين. ويحدد محتوى هذه البطاقيات و conditions تحيينها بموجب décision من le ministre المكلف بالمالية.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 58,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "يعود la décision de l’exonération من le paiement des sanctions pécuniaire بـ cause التأخير, إلى la responsabilité du service contractant. ويطبق هذا l’exonération عندما لا يكون التأخير قد تسبب فيه le partenaire cocontractant.",
+   "secondes": 0.003,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 59,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "تنشأ لجنة للتسوية الودية لـ les litiges الناجمة عن l’exécution des marchés publics المبرمة مع المتعاملين les contractants الوطنيين, على مستوى كل ministère و wilaya.",
+   "secondes": 0.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 60,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "وتخضع les dossiers التي intervention ضمن compétence لجان الصفقات لـ le contrôle a posteriori, طبقا لـ les dispositions التشريعية والتنظيمية المعمول بها.",
+   "secondes": 0.003,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []

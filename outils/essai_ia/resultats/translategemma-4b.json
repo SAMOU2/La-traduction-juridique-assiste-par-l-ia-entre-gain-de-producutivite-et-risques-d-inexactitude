@@ -16,28 +16,28 @@
   "avec_glossaire": false,
   "textes_publics": true,
   "licence": "Conditions d'utilisation de Gemma",
-  "remarque": "3,3 Go à télécharger."
+  "remarque": "Modèle fait pour traduire. 3,3 Go."
  },
  "passage": {
-  "date": "2026-12-01T20:16:02Z",
-  "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+  "date": "2026-12-01T20:24:40Z",
+  "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
   "python": "3.11.18",
-  "fabrication": "46735356113",
-  "commit": "ff10d64"
+  "fabrication": "46737037974",
+  "commit": "d005de6"
  },
  "etat": "fait",
  "corpus": {
   "empreinte": "75e781244f264be3",
   "phrases": 60,
-  "limite": 6
+  "limite": 0
  },
  "traductions": [
   {
    "numero": 1,
    "sens": "fr-ar",
    "variante": "seule",
-   "texte": "تساهم الجزائر في تعزيز التعاون الدولي وتطوير العلاقات الصديقة بين الدول، على أساس المساواة والمنفعة المتبادلة وعدم التدخل في الشؤون الداخلية. وهي تلتزم بمبادئ وأهداف ميثاق الأمم المتحدة.",
-   "secondes": 7.496,
+   "texte": "تساهم الجزائر في تعزيز التعاون الدولي وتطوير العلاقات الصديقة بين الدول، على أساس المساواة والمنفعة المتبادلة وعدم التدخل في الشؤون الداخلية. وهي تلتزم بمبادئ وأهداف الميثاق التأسيسي للأمم المتحدة.",
+   "secondes": 10.494,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -46,8 +46,8 @@
    "numero": 2,
    "sens": "fr-ar",
    "variante": "seule",
-   "texte": "يمكن للقانون أن يحظر أو يحد من ممارسة هذه الحقوق في مجالات الدفاع الوطني والأمن، أو في جميع الخدمات والأنشطة العامة التي تعتبر ضرورية للدولة.",
-   "secondes": 5.434,
+   "texte": "يمكن للقانون حظر أو تقييد ممارسة هذه المهنة في مجالات الدفاع الوطني والأمن، أو في جميع الخدمات والأنشطة العامة التي تعتبر ضرورية للدولة.",
+   "secondes": 6.858,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -56,8 +56,8 @@
    "numero": 3,
    "sens": "fr-ar",
    "variante": "seule",
-   "texte": "تتم ممارسة جميع الحريات الممنوحة لكل مواطن، مع الالتزام بحقوق الآخرين التي تحددها الدستور، وعلى وجه الخصوص، مع احترام الحق في الكرامة، والحفاظ على الخصوصية، وحماية الأسرة، وحماية الأطفال والشباب.",
-   "secondes": 7.766,
+   "texte": "تتم ممارسة جميع الحريات الممنوحة لكل مواطن، مع الالتزام بحقوق الآخرين التي تنص عليها الدستور، وعلى وجه الخصوص، مع احترام الحق في الكرامة، والحياة الخاصة، وحماية الأسرة، وحماية الأطفال والشباب.",
+   "secondes": 10.355,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -67,7 +67,7 @@
    "sens": "fr-ar",
    "variante": "seule",
    "texte": "تحدد القواعد المتعلقة باختيار النواب، والقواعد المتعلقة باختيار أو تعيين أعضاء المجلس الوطني، والشروط اللازمة للترشح، ونظام الحالات التي لا تسمح بالترشح، ونظام عدم التضارب في المصالح، ونظام التعويضات البرلمانية، بموجب قانون تنظيمي.",
-   "secondes": 8.661,
+   "secondes": 12.353,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -76,8 +76,8 @@
    "numero": 5,
    "sens": "fr-ar",
    "variante": "seule",
-   "texte": "تمثل المحكمة العليا هي الجهة التي تنظم عمل المحاكم والمحاكم.",
-   "secondes": 3.549,
+   "texte": "تُمثل المحكمة العليا هي الجهة التي تنظم عمل المحاكم والمحاكم الابتدائية.",
+   "secondes": 4.403,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -86,8 +86,548 @@
    "numero": 6,
    "sens": "fr-ar",
    "variante": "seule",
-   "texte": "يتم تفويض المهام القضائية الخاصة بموجب مرسوم صادر عن الرئيس، بعد الحصول على موافقة من المجلس الأعلى للمحامين.",
-   "secondes": 4.679,
+   "texte": "يتم تفويض المهام القضائية الخاصة بموجب مرسوم صادر عن الرئيس، بعد الحصول على موافقة من المجلس الأعلى للمحاماة.",
+   "secondes": 6.098,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 7,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُكلف المؤسسات والجهات الرقابية بفحص مدى توافق الإجراءات التشريعية والتنظيمية مع الدستور، وكذلك التحقق من شروط استخدام وإدارة الموارد المادية والتمويل العام.",
+   "secondes": 8.274,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 8,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "عندما تقرّ الهيئة الدستورية بأن نصًا قانونيًا أو تنظيميًا يتعارض مع الدستور وفقًا للمادة 195 المذكورة أعلاه، فإن هذا النص يفقد ساريته اعتبارًا من التاريخ المحدد في قرار الهيئة.",
+   "secondes": 9.382,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 9,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تساهم المحكمة الحسابية في تعزيز مبادئ الحكم الرشيد، والشفافية في إدارة الشؤون المالية العامة، ومحاسبة المسؤولين.",
+   "secondes": 6.75,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 10,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تتمتع السلطة الوطنية المستقلة للانتخابات بمهمة إعداد وتنظيم وإدارة والإشراف على الانتخابات الرئاسية والبرلمانية والبلدية، بالإضافة إلى عمليات الاستفتاء.",
+   "secondes": 7.95,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 11,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يشمل النظام القضائي العادي المحكمة العليا، والمحاكم، والمحاكم الابتدائية.",
+   "secondes": 4.381,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 12,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُحدد أيام ومواعيد وأماكن جلسات المحاكم، في بداية كل سنة قضائية، من خلال قرارات تصدرها رؤساء هذه المحاكم، بعد استشارة المدعي العام أو مسؤول الدولة، حسب الحالة.",
+   "secondes": 8.198,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 13,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب أن تحدد الأحكام المتعلقة بمواعيد الإجازات عدد المواعيد، وجدولها الزمني، واليوم، وطبيعة الاجتماع.",
+   "secondes": 6.552,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 14,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يقوم قضاة النيابة العامة، على مستوى المحكمة والمحاكم، بتنفيذ المهام الموكلة إليهم بموجب قانون الإجراءات الجنائية وقانون الإجراءات المدنية والإدارية، بالإضافة إلى النصوص الخاصة الأخرى.",
+   "secondes": 9.129,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 15,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "إلا إذا نصت القوانين على خلاف ذلك، فإن المحكمة تصدر أحكامها في هيئة تشكيلية.",
+   "secondes": 5.123,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 16,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "في حال وجود عائق أمام قاض، يتم استبداله بقاض آخر بناءً على أمر يصدره رئيس المحكمة، بعد استشارة المدعي العام.",
+   "secondes": 6.337,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 17,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تحدد القواعد المتعلقة بالصلاحية، والتنظيم، وعمل المحاكم العسكرية، وفقًا لقانون العدالة العسكرية.",
+   "secondes": 5.924,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 18,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المحكمة الإدارية هي المحكمة ذات المستوى الأول في المسائل الإدارية.",
+   "secondes": 4.013,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 19,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يتمتع رئيس المحكمة التجارية المتخصصة بجميع الصلاحيات الممنوحة لرئيس المحكمة العادية في المسائل المتعلقة بالنزاعات التجارية.",
+   "secondes": 6.313,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 20,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المحاكم الإدارية هي المحاكم التي تتولى النظر في المنازعات الإدارية، باستثناء تلك التي يتم التعامل معها من قبل محاكم أخرى.",
+   "secondes": 6.515,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 21,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "إن الطعن المقدم أمام الهيئة الإدارية لا يوقف تنفيذ الإجراء الإداري المذكور، إلا إذا نصت القانون على خلاف ذلك.",
+   "secondes": 6.112,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 22,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يمكن للمجلس الأعلى، في سياق مراجعة الدعوى التي تم تقديمها إليه، والمحكمة الإدارية الاستئنافية، سواء كانت أصلاً أو في سياق الاستئناف، أن يصدر حكمًا يمنح المستحق ما يطلبه، عندما لا توجد شكوك جادة حول وجود الدين.",
+   "secondes": 11.649,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 23,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يمكن للمدعي تقديم استئناف مؤقت حتى لو تم رفض الاستئناف الأولي، وذلك لتقديم استئناف نهائي.",
+   "secondes": 5.346,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 24,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تهدف الدعوى الثالثة إلى إصلاح أو إلغاء حكم أو قرار أو أمر قضائي قد قرر بشكل نهائي في القضية.",
+   "secondes": 5.791,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 25,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب على وسائل الإعلام أن تتضمن في برامجها، بث محتوى يهدف إلى نشر ثقافة الوقاية من جميع أشكال التمييز والخطاب الكاره، بالإضافة إلى تعزيز قيم التسامح والقيم الإنسانية.",
+   "secondes": 8.389,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 26,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "المعهد هو مؤسسة وطنية تتمتع بالشخصية القانونية والاستقلالية المالية والإدارية.",
+   "secondes": 4.46,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 27,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "رئيس المعهد وأعضائه يتمتعون بجميع الضمانات التي تمكنهم من أداء مهامهم بشكل مستقل، ونزيه، وبدون تحيز. كما يتمتعون بحماية من التهديدات والعنف والإساءة، وفقًا للقوانين المعمول بها.",
+   "secondes": 10.877,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 28,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يضع المعهد قواعده الداخلية ويصدرها، ويتم نشرها في الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية.",
+   "secondes": 6.205,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 29,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "بالإضافة إلى القواعد المتعلقة بالصلاحية المنصوص عليها في قانون الإجراءات الجنائية، فإن المحاكم الجزائرية مختصة بالفصل في الجرائم المنصوص عليها في هذا القانون، والتي يتم ارتكابها خارج حدود الدولة، عندما تكون الضحية مواطنًا جزائريًا أو مقيمًا أجنبيًا في الجزائر.",
+   "secondes": 12.302,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 30,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يمكن للجهة القضائية المختصة، إذا لزم الأمر، أن تأمر موردي الخدمات بتجميد البيانات المتعلقة بالمحتوى و/أو حركة المرور التي تتعلق بالجرائم المنصوص عليها في هذا القانون، وفقًا للإجراءات المحددة في التشريعات الحالية.",
+   "secondes": 10.688,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 31,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الشخص الطبيعي الذي يرتكب مخالفة تنص عليها هذه المادة، يخضع للعقوبات المنصوص عليها في قانون العقوبات.",
+   "secondes": 5.674,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 32,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تتم معالجة طلبات التعاون القضائي الدولي التي تهدف إلى تبادل المعلومات أو اتخاذ أي إجراءات احترازية، وفقًا للمعاهدات الدولية ذات الصلة، والاتفاقيات الثنائية، وبموجب مبدأ التكافؤ.",
+   "secondes": 9.243,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 33,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب تسجيل عملية البيع، بعد إتمامها، في حساب المورد الإلكتروني المسجل في الجزائر لدى بنك معتمد من البنك الجزائري، أو لدى \"البريد الجزائري\".",
+   "secondes": 7.505,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 34,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب أن تسبق أي معاملة تجارية إلكترونية عرضًا تجاريًا إلكترونيًا، ويجب أن يتم توثيقها بموجب عقد إلكتروني يتم اعتماده من قبل المستهلك عبر الإنترنت.",
+   "secondes": 8.56,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 35,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "لا يمكن للمستهلك عبر الإنترنت أن يرفض التوقيع على إشعار الاستلام.",
+   "secondes": 4.253,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 36,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "عندما يورد المورد الإلكتروني منتجًا أو خدمة لم يتم طلبها من قبل المستهلك الإلكتروني، فإنه لا يمكنه المطالبة بدفع سعر المنتج أو رسوم الشحن.",
+   "secondes": 7.668,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 37,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب على المورد إعادة المنتج، في حالة تسليم منتج غير مطابق للطلب أو في حالة وجود عيب في المنتج.",
+   "secondes": 5.393,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 38,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب على المورد الإلكتروني عدم الموافقة على طلب شراء منتج غير متوفر في المخزون.",
+   "secondes": 4.603,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 39,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يتم إجراء الدفع للمعاملات التجارية الإلكترونية، سواء عن بعد أو عند تسليم المنتج، باستخدام وسائل الدفع المعتمدة وفقًا للتشريعات الحالية.",
+   "secondes": 6.633,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 40,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "بالإضافة إلى ضباط وموظفي الشرطة القضائية المنصوص عليهم في قانون الإجراءات الجنائية، فإن الموظفين التابعين للإدارة المسؤولة عن الرقابة في مجال التجارة، هم أيضًا مؤهلون لإثبات المخالفات التي تنتهك أحكام هذه القانون.",
+   "secondes": 10.744,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 41,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "لا يمكن أن تستند أي قرار قضائي يتضمن تقييمًا لسلوك شخص ما إلى معالجة آلية للبيانات الشخصية بهدف تقييم جوانب معينة من شخصيته.",
+   "secondes": 7.522,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 42,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب على الشخص المسؤول عن معالجة البيانات، الذي يتم من خلاله الامتثال لمتطلبات الإفصاح، أن يزوّد أي شخص يطلب ذلك بالمعلومات المتعلقة بهدف المعالجة، ومعلومات عن الشخص المسؤول عن المعالجة، والبيانات التي يتم معالجتها، وأصحابها.",
+   "secondes": 11.146,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 43,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يتم تحديد وضع الموظفين في السلطة الوطنية من خلال نص خاص.",
+   "secondes": 3.589,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 44,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب أن تضمن هذه الإجراءات مستوى مناسبًا من الأمان، مع الأخذ في الاعتبار المخاطر المرتبطة بالعملية، وطبيعة البيانات التي يجب حمايتها.",
+   "secondes": 7.363,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 45,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الشخص المسؤول عن معالجة البيانات، بالإضافة إلى الأشخاص الذين اكتسبوا معرفة بالبيانات الشخصية أثناء ممارسة مهامهم، ملزمون بالحفاظ على السر المهني حتى بعد انتهاء ممارسة مهامهم، وذلك تخفيفًا للعقوبات المنصوص عليها في التشريعات الحالية.",
+   "secondes": 11.19,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 46,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تُسجل المخالفات المنصوص عليها في هذا القانون من خلال محاضر رسمية. ويجب إرسال هذه المحاضر إلى النيابة العامة المختصة في أقرب وقت ممكن.",
+   "secondes": 7.348,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 47,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الجهات القضائية الجزائرية مختصة في النظر في الجرائم المنصوص عليها في هذا القانون، والتي ارتكبت خارج حدود الجمهورية، من قبل جزائري، أو شخص أجنبي مقيم في الجزائر، أو أي كيان قانوني يحمل صفة قانونية جزائرية.",
+   "secondes": 9.98,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 48,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الشخص الطبيعي الذي يرتكب الجرائم المنصوص عليها في هذا القانون، يخضع للعقوبات المنصوص عليها في قانون العقوبات.",
+   "secondes": 5.845,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 49,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "الاستثمار في التوسع: أي استثمار يتم تنفيذه بهدف زيادة القدرة الإنتاجية للمنتجات والخدمات، من خلال الحصول على وسائل إنتاج جديدة، وتضاف إلى الوسائل الموجودة.",
+   "secondes": 7.775,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 50,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تضمن الدولة حماية حقوق الملكية الفكرية، وفقًا للتشريعات المعمول بها.",
+   "secondes": 4.439,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 51,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُعد المجلس الوطني للاستثمار تقريرًا سنويًا لتقييم، ويقدمه إلى رئيس الجمهورية.",
+   "secondes": 5.28,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 52,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تتيح هذه المنصة الرقمية، التي تتصل بأنظمة المعلومات الخاصة بالجهات والوحدات الحكومية المسؤولة عن الاستثمار، عملية إلكترونية لجميع الإجراءات، وإتمام جميع الإجراءات المتعلقة بالاستثمار عبر الإنترنت.",
+   "secondes": 9.434,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 53,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تحدد هذه الفقرة الإجراءات اللازمة لتطبيق هذا المادة، بالإضافة إلى قائمة السلع والخدمات التي لا تتوفر فيها شروط الاستفادة، وذلك وفقًا للإحكام الواردة في هذه القانون.",
+   "secondes": 8.243,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 54,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يُحترم الحقوق والمزايا التي اكتسبها المستثمر بشكل قانوني، وفقًا للقوانين السابقة على هذا القانون.",
+   "secondes": 5.923,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 55,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يهدف سوق الأعمال إلى تنفيذ مشروع أو أعمال بناء أو هندسة مدنية، بالإضافة إلى أعمال شبكات متنوعة، من قبل جهة اقتصادية، مع الالتزام بالاحتياجات المحددة من قبل الجهة المتعاقدة، والتي تعمل كمالك للمشروع.",
+   "secondes": 10.058,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 56,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يمكن للجهة المتعاقدة، حسب الحالة، أن تلجأ إلى توقيع عقود برامج أو مناقصات.",
+   "secondes": 5.362,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 57,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "يجب الاحتفاظ بملف وطني، وملفات خاصة بالقطاعات، وملف لكل جهة متعاقدة مع مشغلي الخدمات، ويتم تحديثها بانتظام. يتم تحديد محتوى هذه الملفات، بالإضافة إلى شروط تحديثها، بموجب قرار يصدره وزير الشؤون المالية.",
+   "secondes": 11.005,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 58,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "إن إعفاء الطرف المتعاقد من دفع الغرامات المتعلقة بالتأخير هو مسؤولية الطرف المتعاقد. ويحدث ذلك عندما يكون التأخير غير مسؤول عن الطرف الآخر في العقد.",
+   "secondes": 7.391,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 59,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "تم إنشاء لجنة لحل النزاعات بشكل ودي، والتي تتولى النظر في المنازعات الناجمة عن تنفيذ العقود الحكومية المبرمة مع الشركاء المحليين، في كل وزارة وكل ولاية.",
+   "secondes": 7.728,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 60,
+   "sens": "fr-ar",
+   "variante": "seule",
+   "texte": "السجلات المتعلقة بمسؤوليات لجان المشتريات العامة تخضع للتدقيق اللاحق، وفقًا للإجراءات التشريعية واللوائح المعمول بها.",
+   "secondes": 6.845,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -96,8 +636,8 @@
    "numero": 1,
    "sens": "ar-fr",
    "variante": "seule",
-   "texte": "L'Algérie s'engage à promouvoir la coopération internationale, ainsi qu'à développer des relations amicales entre les États, fondées sur l'égalité, l'intérêt mutuel et le respect de la souveraineté nationale. Elle adhère aux principes de la Charte des Nations Unies et à ses objectifs.",
-   "secondes": 8.323,
+   "texte": "L'Algérie s'engage à promouvoir la coopération internationale et à développer des relations amicales entre les États, fondées sur l'égalité, l'intérêt mutuel et le respect de la souveraineté nationale. Elle adhère aux principes de la Charte des Nations Unies et à ses objectifs.",
+   "secondes": 10.714,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -107,7 +647,7 @@
    "sens": "ar-fr",
    "variante": "seule",
    "texte": "La loi peut empêcher l'exercice de ce droit, ou établir des limites à son exercice dans les domaines de la défense nationale et de la sécurité, ou dans tous les services et activités publiques d'intérêt vital pour la nation.",
-   "secondes": 6.338,
+   "secondes": 7.762,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -116,8 +656,8 @@
    "numero": 3,
    "sens": "ar-fr",
    "variante": "seule",
-   "texte": "Chaque personne exerce tous ses droits dans le respect des droits reconnus aux autres, tels que le droit à la dignité, à la vie privée, ainsi qu'à la protection de la famille, de l'enfance et de l'adolescence.",
-   "secondes": 6.768,
+   "texte": "Chaque personne exerce tous ses droits dans le respect des droits reconnus aux autres, tels que les droits à la dignité, à la vie privée, à la protection de la famille, de l'enfance et de l'adolescence.",
+   "secondes": 8.356,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -126,8 +666,8 @@
    "numero": 4,
    "sens": "ar-fr",
    "variante": "seule",
-   "texte": "Les modalités de l'élection des députés, ainsi que les modalités de l'élection ou de la nomination des membres du Parlement, les conditions de leur éligibilité, le système de non-éligibilité, les cas de conflit d'intérêts, et le système de compensation parlementaire, sont définies par une loi organique.",
-   "secondes": 8.513,
+   "texte": "Les modalités de l'élection des députés, ainsi que les modalités de l'élection ou de la nomination des membres du Parlement, les conditions de leur éligibilité, le système de leur inéligibilité, les cas de conflit d'intérêt, et le système de compensation parlementaire, sont définies par une loi organique.",
+   "secondes": 11.637,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -137,7 +677,7 @@
    "sens": "ar-fr",
    "variante": "seule",
    "texte": "La Cour supérieure est l'instance chargée d'évaluer l'activité des conseils de juridiction et des tribunaux.",
-   "secondes": 4.043,
+   "secondes": 4.856,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
@@ -147,11 +687,551 @@
    "sens": "ar-fr",
    "variante": "seule",
    "texte": "Les nominations aux postes de magistrat spécialisé sont effectuées par décret présidentiel, après l'avis du Conseil supérieur de la magistrature.",
-   "secondes": 4.563,
+   "secondes": 5.631,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 7,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les institutions constitutionnelles et les organes de contrôle sont chargés d'examiner la conformité de la législation et de la réglementation à la Constitution, ainsi que les modalités d'utilisation et de gestion des ressources matérielles et des fonds publics.",
+   "secondes": 8.781,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 8,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Si la Cour constitutionnelle juge qu'une loi ou un règlement, fondé sur l'article 195 ci-dessus, est inconstitutionnel, cette disposition perdra de son efficacité à compter de la date fixée par la décision de la Cour constitutionnelle.",
+   "secondes": 9.428,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 9,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le conseil de surveillance contribue à promouvoir la bonne gouvernance et la transparence dans la gestion des fonds publics et dans le traitement des comptes.",
+   "secondes": 5.431,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 10,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'instance nationale indépendante électorale est chargée de préparer, d'organiser et de gérer les élections présidentielles, législatives et locales, ainsi que les référendums, et de superviser leur déroulement.",
+   "secondes": 7.65,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 11,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le système judiciaire normal comprend la Cour suprême, les conseils de justice et les tribunaux.",
+   "secondes": 4.062,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 12,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les dates, les heures et les lieux des réunions des autorités judiciaires sont fixés au début de chaque année judiciaire par des décisions émises par les chefs de ces autorités, après consultation du procureur général ou du gouverneur, selon le cas.",
+   "secondes": 8.578,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 13,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La décision fixant le calendrier des audiences pendant la période de suspension des audiences doit préciser le nombre, l'heure et le jour, ainsi que le type des audiences.",
+   "secondes": 6.22,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 14,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les juges du ministère public, au sein du conseil judiciaire et des tribunaux qui lui sont subordonnés, sont chargés de l'exécution des tâches qui leur sont confiées par le Code de procédure pénale, le Code de procédure civile et administrative, ainsi que par les textes spécifiques.",
+   "secondes": 9.424,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 15,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le conseil judiciaire rend sa décision par un vote à la majorité, sauf si la loi prévoit autrement.",
+   "secondes": 4.123,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 16,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "En cas d'empêchement d'un juge, un autre juge est désigné par ordre du président du conseil judiciaire, après consultation avec le procureur général.",
+   "secondes": 6.354,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 17,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les règles relatives à l'attribution des compétences aux juridictions militaires, à leur organisation et à leur fonctionnement sont définies par la loi sur le pouvoir judiciaire militaire.",
+   "secondes": 6.219,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 18,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Tribunal administratif de première instance pour les litiges administratifs.",
+   "secondes": 3.238,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 19,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le président de la chambre commerciale spécialisée exerce toutes les fonctions qui sont confiées au président de la chambre ordinaire dans les litiges commerciaux.",
+   "secondes": 5.577,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 20,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les juridictions administratives sont les instances de l'État chargées de trancher dans les litiges administratifs, à l'exception de ceux qui sont attribués à d'autres juridictions.",
+   "secondes": 7.269,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 21,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La requête déposée devant la juridiction administrative ne suspend pas l'exécution de la décision administrative contestée, sauf indication contraire dans la loi.",
+   "secondes": 5.675,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 22,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le Conseil d'État, lorsqu'il est saisi en tant que juridiction de recours et le tribunal administratif de recours, lorsqu'il est saisi en tant que juridiction première ou en recours, peuvent accorder une avance financière au créancier qui en fait la demande, à condition qu'il ne conteste pas sérieusement l'existence de la dette.",
+   "secondes": 12.25,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 23,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Il est possible pour la partie qui conteste le jugement de faire appel au tribunal de première instance, même si son droit de faire appel devant la cour supérieure a été annulé.",
+   "secondes": 6.532,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 24,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le recours des tiers non impliqués dans le litige vise à faire réviser ou annuler la décision, l'ordonnance ou la sentence qui traite de la question en litige.",
+   "secondes": 7.118,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 25,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les médias doivent veiller à ce que leurs programmes promeuvent une culture de prévention contre toutes les formes de discrimination, de discours haineux, de tolérance et de valeurs humaines.",
+   "secondes": 7.141,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 26,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le centre de recherche est une entité nationale dotée de personnalité morale, d'autonomie financière et administrative.",
+   "secondes": 4.655,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 27,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le président de l'observatoire et ses membres bénéficient de tous les garanties qui leur permettent d'exercer leurs fonctions de manière autonome, impartiale et éthique, et ils sont protégés contre toute forme de menace, d'agression et de dénigrement conformément à la législation en vigueur.",
+   "secondes": 10.968,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 28,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'observatoire établit et approuve son règlement intérieur, et le publie dans le journal officiel de la République Algérienne Démocratique et Populaire.",
+   "secondes": 6.243,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 29,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "En plus des règles de compétence prévues dans le Code de procédure pénale, les juridictions algériennes sont compétentes pour connaître des crimes définis dans ce code, commis en dehors du territoire national, à condition que la victime soit un ressortissant algérien ou un étranger résidant en Algérie.",
+   "secondes": 11.056,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 30,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La juridiction compétente peut, le cas échéant, ordonner aux prestataires de services de conserver immédiatement les données relatives au contenu et/ou au trafic lié aux infractions prévues par cette loi, conformément aux dispositions en vigueur.",
+   "secondes": 8.784,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 31,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La personne morale qui commet une des infractions prévues par cette loi est soumise aux sanctions prévues par le Code pénal.",
+   "secondes": 5.449,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 32,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Nous répondons aux demandes de coopération judiciaire internationale visant à échanger des informations ou à prendre des mesures provisoires conformément aux accords internationaux pertinents et aux accords bilatéraux, ainsi qu'en application du principe de réciprocité.",
+   "secondes": 8.143,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 33,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les revenus de cette vente doivent être transférés sur le compte du fournisseur électronique basé en Algérie auprès d'une banque agréée par la Banque d'Algérie, ou auprès de la Poste d'Algérie.",
+   "secondes": 7.622,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 34,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Chaque transaction commerciale électronique doit être précédée d'une publicité électronique et être documentée par un contrat électronique signé par le consommateur.",
+   "secondes": 5.581,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 35,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le consommateur en ligne ne peut pas refuser de signer le reçu de livraison.",
+   "secondes": 3.79,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 36,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Lorsqu'un fournisseur en ligne livre un produit ou un service qui n'a pas été commandé par le consommateur en ligne, il ne peut pas exiger le paiement ou les frais de livraison.",
+   "secondes": 7.301,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 37,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le fournisseur doit récupérer la marchandise, dans le cas où elle ne correspond pas à la commande ou si elle est défectueuse.",
+   "secondes": 5.416,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 38,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le site web doit refuser les commandes de produits qui ne sont pas disponibles en stock.",
+   "secondes": 3.906,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 39,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le paiement dans les transactions électroniques se fait soit à distance, soit lors de la livraison du produit, en utilisant les moyens de paiement autorisés, conformément à la législation en vigueur.",
+   "secondes": 6.918,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 40,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Outre les agents de police judiciaire et les assistants désignés par la loi sur les procédures pénales, les agents des services de contrôle relevant des administrations chargées du commerce sont également habilités à constater les infractions à cette loi.",
+   "secondes": 8.497,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 41,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Il est impossible que les décisions judiciaires, qui exigent une évaluation du comportement d'une personne, reposent sur le traitement automatisé des données personnelles, notamment l'évaluation de certains aspects de sa personnalité.",
+   "secondes": 7.559,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 42,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La personne responsable du traitement, exonérée de déclaration, doit transmettre à chaque personne ayant déposé une demande les informations relatives à l'objectif du traitement, à l'identité du responsable, à son adresse, ainsi que les données traitées et à la personne à qui elles ont été communiquées.",
+   "secondes": 9.772,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 43,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le texte de loi applicable aux utilisateurs de l'autorité nationale est précisé par une disposition spécifique.",
+   "secondes": 4.08,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 44,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Ces mesures doivent garantir un niveau de sécurité approprié, compte tenu des risques liés au traitement des données et de la nature des informations à protéger.",
+   "secondes": 5.678,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 45,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Il est obligatoire pour la personne responsable du traitement des données et pour toutes celles qui ont eu accès à ces données, lors de l'exercice de leurs fonctions, de respecter le secret professionnel, même après la fin de leurs missions, conformément aux dispositions de la législation en vigueur.",
+   "secondes": 9.693,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 46,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les infractions prévues par cette loi doivent être constatées par procès-verbaux, et ces procès-verbaux doivent immédiatement être adressés au procureur de la République compétent sur le plan régional.",
+   "secondes": 7.234,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 47,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les autorités judiciaires algériennes sont chargées de suivre les infractions prévues par cette loi, qui sont commises en dehors du territoire de la République, par un Algérien, une personne étrangère résidant en Algérie, ou une entité soumise au droit algérien.",
+   "secondes": 10.286,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 48,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La personne morale qui commet les infractions prévues par cette loi est soumise aux sanctions prévues par le Code pénal.",
+   "secondes": 5.282,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 49,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Investissement dans l'expansion : Chaque investissement est réalisé dans le but d'accroître les capacités de production de biens et/ou de services en acquérant de nouveaux moyens de production qui s'ajoutent à ceux déjà existants.",
+   "secondes": 8.382,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 50,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'État garantit la protection des droits de propriété intellectuelle conformément à la législation en vigueur.",
+   "secondes": 4.322,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 51,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Le Conseil National de l'Investissement produit un rapport d'évaluation annuel qui est remis au Président de la République.",
+   "secondes": 5.105,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 52,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Cette plateforme numérique, connectant les systèmes d'information des organismes et des administrations chargés de la gestion des investissements, permet de supprimer les aspects physiques et de réaliser, via Internet, toutes les démarches liées aux investissements.",
+   "secondes": 8.454,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 53,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les modalités d'application de cette matière, ainsi que la liste des biens et des services qui ne peuvent prétendre aux avantages spécifiés dans les dispositions de cette loi, sont définies par la réglementation.",
+   "secondes": 7.355,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 54,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'investisseur conserve les droits et avantages acquis conformément aux lois antérieures à cette loi.",
+   "secondes": 4.384,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 55,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'objectif de cette opération est de réaliser un projet de construction, une infrastructure, ou des travaux d'ingénierie civile, ainsi que divers travaux de réseaux, par un prestataire économique, tout en respectant les besoins définis par le client, qui est le maître d'ouvrage.",
+   "secondes": 10.435,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 56,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "L'entité contractante peut, selon les circonstances, recourir à la conclusion de contrats de programmes ou de contrats de commande.",
+   "secondes": 5.635,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 57,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Il est tenu de maintenir des cartes nationales, des cartes sectorielles et des cartes au niveau de chaque entité contractuelle, et de les mettre à jour régulièrement pour les acteurs économiques. Le contenu et les modalités de mise à jour de ces cartes sont définis par un arrêté ministériel.",
+   "secondes": 10.563,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 58,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "La décision de dispenser de paiement des pénalités financières en raison du retard revient à la responsabilité de l'entité contractante. Cette dispense s'applique lorsque le retard n'est pas imputable à l'entité contractante.",
+   "secondes": 8.578,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 59,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Une commission de règlement amiable des litiges découlant de l'exécution des contrats publics conclus avec les entreprises nationales est créée, au niveau de chaque ministère et chaque région.",
+   "secondes": 6.729,
+   "essais": 1,
+   "erreur": "",
+   "termes_proposes": []
+  },
+  {
+   "numero": 60,
+   "sens": "ar-fr",
+   "variante": "seule",
+   "texte": "Les documents relevant de la compétence des commissions de marchés sont soumis à un contrôle ultérieur, conformément aux lois et réglementations en vigueur.",
+   "secondes": 5.366,
    "essais": 1,
    "erreur": "",
    "termes_proposes": []
   }
  ],
- "preparation": "première question : « مرحبًا. » en 5.2 s"
+ "preparation": "première question : « مرحبًا. » en 5.1 s"
 }

@@ -1,10 +1,5 @@
 {
- "date": "2026-12-01T20:14:26Z",
- "github": {
-  "etat": "code 200",
-  "avec_cle": true,
-  "reponse": "OK\r\n"
- },
+ "date": "2026-12-01T20:23:17Z",
  "nvidia": {
   "etat": "liste reçue",
   "avec_cle": false,

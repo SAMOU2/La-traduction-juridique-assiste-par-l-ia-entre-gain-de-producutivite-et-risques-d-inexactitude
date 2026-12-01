@@ -1,4 +1,13 @@
-=== nvidia : 2026-12-01T20:14:28Z, 4 processeurs, 15 Go de mémoire
+=== nvidia : 2026-12-01T20:23:12Z, 4 processeurs, 15 Go de mémoire
 IA « nvidia-riva-translate » :
+  état : clé absente ; 0 traductions sur 0
+  Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+IA « nvidia-mistral-large » :
+  état : clé absente ; 0 traductions sur 0
+  Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+IA « nvidia-nemotron-ultra » :
+  état : clé absente ; 0 traductions sur 0
+  Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+IA « nvidia-gemma-12b » :
   état : clé absente ; 0 traductions sur 0
   Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.

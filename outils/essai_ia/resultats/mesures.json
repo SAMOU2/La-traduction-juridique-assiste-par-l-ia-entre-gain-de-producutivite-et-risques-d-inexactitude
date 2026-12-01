@@ -1,7 +1,21 @@
 {
  "phrases": 60,
- "controle": "Calcul comparé à sacreBLEU 2.6.0 (nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0) sur 10 ensembles de phrases : écart maximal 7.11e-15.",
+ "controle": "Calcul comparé à sacreBLEU 2.6.0 (nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0) sur 16 ensembles de phrases : écart maximal 1.42e-14.",
  "essais": [
+  {
+   "moteur": "gemma3-4b",
+   "nom": "Gemma 3 4B",
+   "etat": "fait",
+   "detail": "",
+   "preparation": "première question : « بِالصَّبَاحَةِ. » en 6.4 s",
+   "passage": {
+    "date": "2026-12-01T20:24:38Z",
+    "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+    "python": "3.11.18",
+    "fabrication": "46737037974",
+    "commit": "d005de6"
+   }
+  },
   {
    "moteur": "glossaire-seul",
    "nom": "L'application aujourd'hui (glossaire seul, sans IA)",
@@ -9,11 +23,25 @@
    "detail": "",
    "preparation": "",
    "passage": {
-    "date": "2026-12-01T20:14:29Z",
+    "date": "2026-12-01T20:23:12Z",
     "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46735356113",
-    "commit": "ff10d64"
+    "fabrication": "46737037974",
+    "commit": "d005de6"
+   }
+  },
+  {
+   "moteur": "nllb-1300m",
+   "nom": "NLLB-200 (1,3 Md)",
+   "etat": "fait",
+   "detail": "",
+   "preparation": "",
+   "passage": {
+    "date": "2026-12-01T20:24:29Z",
+    "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
+    "python": "3.11.18",
+    "fabrication": "46737037974",
+    "commit": "d005de6"
    }
   },
   {
@@ -23,25 +51,67 @@
    "detail": "",
    "preparation": "",
    "passage": {
-    "date": "2026-12-01T20:15:57Z",
-    "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+    "date": "2026-12-01T20:25:11Z",
+    "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46735356113",
-    "commit": "ff10d64"
+    "fabrication": "46737037974",
+    "commit": "d005de6"
    }
   },
   {
-   "moteur": "nvidia-riva-translate",
-   "nom": "Riva Translate 4B v2, chez NVIDIA",
+   "moteur": "nvidia-gemma-12b",
+   "nom": "Gemma 3 12B, chez NVIDIA",
    "etat": "clé absente",
    "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.",
    "preparation": "",
    "passage": {
-    "date": "2026-12-01T20:14:29Z",
+    "date": "2026-12-01T20:23:13Z",
     "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46735356113",
-    "commit": "ff10d64"
+    "fabrication": "46737037974",
+    "commit": "d005de6"
+   }
+  },
+  {
+   "moteur": "nvidia-mistral-large",
+   "nom": "Mistral Large 4, chez NVIDIA",
+   "etat": "clé absente",
+   "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.",
+   "preparation": "",
+   "passage": {
+    "date": "2026-12-01T20:23:13Z",
+    "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+    "python": "3.11.18",
+    "fabrication": "46737037974",
+    "commit": "d005de6"
+   }
+  },
+  {
+   "moteur": "nvidia-nemotron-ultra",
+   "nom": "Nemotron 3 Ultra, chez NVIDIA",
+   "etat": "clé absente",
+   "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.",
+   "preparation": "",
+   "passage": {
+    "date": "2026-12-01T20:23:13Z",
+    "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+    "python": "3.11.18",
+    "fabrication": "46737037974",
+    "commit": "d005de6"
+   }
+  },
+  {
+   "moteur": "nvidia-riva-translate",
+   "nom": "Riva Translate 4B v2, chez NVIDIA, par l'anglais",
+   "etat": "clé absente",
+   "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.",
+   "preparation": "",
+   "passage": {
+    "date": "2026-12-01T20:23:13Z",
+    "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+    "python": "3.11.18",
+    "fabrication": "46737037974",
+    "commit": "d005de6"
    }
   },
   {
@@ -51,25 +121,39 @@
    "detail": "",
    "preparation": "",
    "passage": {
-    "date": "2026-12-01T20:15:51Z",
-    "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+    "date": "2026-12-01T20:24:20Z",
+    "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46735356113",
-    "commit": "ff10d64"
+    "fabrication": "46737037974",
+    "commit": "d005de6"
+   }
+  },
+  {
+   "moteur": "riva-translate-direct",
+   "nom": "Riva Translate 4B v2, sur l'ordinateur, sans l'anglais (hors notice)",
+   "etat": "fait",
+   "detail": "",
+   "preparation": "première question : « مرحبًا. » en 2.3 s",
+   "passage": {
+    "date": "2026-12-01T20:23:56Z",
+    "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
+    "python": "3.11.18",
+    "fabrication": "46737037974",
+    "commit": "d005de6"
    }
   },
   {
    "moteur": "riva-translate-local",
-   "nom": "Riva Translate 4B v2, sur l'ordinateur",
+   "nom": "Riva Translate 4B v2, sur l'ordinateur, par l'anglais",
    "etat": "fait",
    "detail": "",
-   "preparation": "première question : « Bonjour. » en 1.1 s",
+   "preparation": "première question : « Bonjour. » en 0.9 s",
    "passage": {
-    "date": "2026-12-01T20:14:32Z",
+    "date": "2026-12-01T20:23:56Z",
     "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46735356113",
-    "commit": "ff10d64"
+    "fabrication": "46737037974",
+    "commit": "d005de6"
    }
   },
   {
@@ -77,39 +161,130 @@
    "nom": "TranslateGemma 4B",
    "etat": "fait",
    "detail": "",
-   "preparation": "première question : « مرحبًا. » en 5.2 s",
+   "preparation": "première question : « مرحبًا. » en 5.1 s",
    "passage": {
-    "date": "2026-12-01T20:16:02Z",
-    "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
+    "date": "2026-12-01T20:24:40Z",
+    "machine": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46735356113",
-    "commit": "ff10d64"
+    "fabrication": "46737037974",
+    "commit": "d005de6"
    }
   }
  ],
  "mesures": [
   {
+   "moteur": "gemma3-4b",
+   "nom": "Gemma 3 4B",
+   "sorte": "IA installée sur l'ordinateur",
+   "variante": "seule",
+   "sens": "fr-ar",
+   "phrases": 60,
+   "echecs": 0,
+   "ressemblance": 49.16,
+   "intervalle": [
+    41.35,
+    55.5
+   ],
+   "termes_attendus": 212,
+   "termes_respectes": 122,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 58,
+   "defauts": {
+    "mauvaise langue": 1,
+    "trop long": 1
+   },
+   "secondes_medianes": 8.663
+  },
+  {
+   "moteur": "gemma3-4b",
+   "nom": "Gemma 3 4B",
+   "sorte": "IA installée sur l'ordinateur",
+   "variante": "seule",
+   "sens": "ar-fr",
+   "phrases": 60,
+   "echecs": 0,
+   "ressemblance": 11.72,
+   "intervalle": [
+    5.62,
+    18.96
+   ],
+   "termes_attendus": 199,
+   "termes_respectes": 15,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 11,
+   "defauts": {
+    "mauvaise langue": 49
+   },
+   "secondes_medianes": 8.466000000000001
+  },
+  {
+   "moteur": "gemma3-4b",
+   "nom": "Gemma 3 4B",
+   "sorte": "IA installée sur l'ordinateur",
+   "variante": "glossaire",
+   "sens": "fr-ar",
+   "phrases": 60,
+   "echecs": 0,
+   "ressemblance": 58.36,
+   "intervalle": [
+    55.45,
+    61.15
+   ],
+   "termes_attendus": 212,
+   "termes_respectes": 202,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
+   "defauts": {},
+   "secondes_medianes": 8.972
+  },
+  {
+   "moteur": "gemma3-4b",
+   "nom": "Gemma 3 4B",
+   "sorte": "IA installée sur l'ordinateur",
+   "variante": "glossaire",
+   "sens": "ar-fr",
+   "phrases": 60,
+   "echecs": 0,
+   "ressemblance": 39.45,
+   "intervalle": [
+    29.83,
+    48.04
+   ],
+   "termes_attendus": 199,
+   "termes_respectes": 102,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 31,
+   "defauts": {
+    "mauvaise langue": 29
+   },
+   "secondes_medianes": 9.2045
+  },
+  {
    "moteur": "glossaire-seul",
    "nom": "L'application aujourd'hui (glossaire seul, sans IA)",
    "sorte": "sans IA",
    "variante": "seule",
    "sens": "fr-ar",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 30.29,
+   "ressemblance": 25.18,
    "intervalle": [
-    21.19,
-    38.14
+    22.41,
+    28.08
    ],
-   "termes_attendus": 31,
-   "termes_respectes": 31,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 0,
+   "termes_attendus": 212,
+   "termes_respectes": 212,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 1,
    "defauts": {
-    "mauvaise langue": 6
+    "mauvaise langue": 59
    },
-   "secondes_medianes": 0.0045000000000000005
+   "secondes_medianes": 0.003
   },
   {
    "moteur": "glossaire-seul",
@@ -117,22 +292,65 @@
    "sorte": "sans IA",
    "variante": "seule",
    "sens": "ar-fr",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 36.56,
+   "ressemblance": 29.51,
    "intervalle": [
-    30.47,
-    41.62
+    26.77,
+    32.28
    ],
-   "termes_attendus": 29,
-   "termes_respectes": 29,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 0,
+   "termes_attendus": 199,
+   "termes_respectes": 198,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 5,
    "defauts": {
-    "mauvaise langue": 6
+    "mauvaise langue": 55,
+    "trop court": 1
    },
-   "secondes_medianes": 0.002
+   "secondes_medianes": 0.003
+  },
+  {
+   "moteur": "nllb-1300m",
+   "nom": "NLLB-200 (1,3 Md)",
+   "sorte": "IA installée sur l'ordinateur",
+   "variante": "seule",
+   "sens": "fr-ar",
+   "phrases": 60,
+   "echecs": 0,
+   "ressemblance": 56.74,
+   "intervalle": [
+    53.92,
+    59.63
+   ],
+   "termes_attendus": 212,
+   "termes_respectes": 141,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
+   "defauts": {},
+   "secondes_medianes": 5.161
+  },
+  {
+   "moteur": "nllb-1300m",
+   "nom": "NLLB-200 (1,3 Md)",
+   "sorte": "IA installée sur l'ordinateur",
+   "variante": "seule",
+   "sens": "ar-fr",
+   "phrases": 60,
+   "echecs": 0,
+   "ressemblance": 65.34,
+   "intervalle": [
+    62.38,
+    68.26
+   ],
+   "termes_attendus": 199,
+   "termes_respectes": 142,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
+   "defauts": {},
+   "secondes_medianes": 4.759
   },
   {
    "moteur": "nllb-600m",
@@ -140,20 +358,20 @@
    "sorte": "IA installée sur l'ordinateur",
    "variante": "seule",
    "sens": "fr-ar",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 57.94,
+   "ressemblance": 54.88,
    "intervalle": [
-    52.85,
-    63.81
+    52.05,
+    57.56
    ],
-   "termes_attendus": 31,
-   "termes_respectes": 28,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 6,
+   "termes_attendus": 212,
+   "termes_respectes": 137,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
    "defauts": {},
-   "secondes_medianes": 1.8045
+   "secondes_medianes": 2.6605
   },
   {
    "moteur": "nllb-600m",
@@ -161,20 +379,20 @@
    "sorte": "IA installée sur l'ordinateur",
    "variante": "seule",
    "sens": "ar-fr",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 63.63,
+   "ressemblance": 62.07,
    "intervalle": [
-    56.64,
-    69.89
+    59.38,
+    64.92
    ],
-   "termes_attendus": 29,
-   "termes_respectes": 25,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 6,
+   "termes_attendus": 199,
+   "termes_respectes": 135,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
    "defauts": {},
-   "secondes_medianes": 2.03
+   "secondes_medianes": 2.552
   },
   {
    "moteur": "opus-mt",
@@ -182,20 +400,20 @@
    "sorte": "IA installée sur l'ordinateur",
    "variante": "seule",
    "sens": "fr-ar",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 58.95,
+   "ressemblance": 58.08,
    "intervalle": [
-    50.61,
-    67.44
+    54.96,
+    61.35
    ],
-   "termes_attendus": 31,
-   "termes_respectes": 26,
-   "phrases_avec_nombres": 0,
+   "termes_attendus": 212,
+   "termes_respectes": 147,
+   "phrases_avec_nombres": 1,
    "nombres_gardes": 0,
-   "sans_defaut_de_forme": 6,
+   "sans_defaut_de_forme": 60,
    "defauts": {},
-   "secondes_medianes": 0.2525
+   "secondes_medianes": 0.292
   },
   {
    "moteur": "opus-mt",
@@ -203,64 +421,104 @@
    "sorte": "IA installée sur l'ordinateur",
    "variante": "seule",
    "sens": "ar-fr",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 67.53,
+   "ressemblance": 64.88,
    "intervalle": [
-    57.43,
-    78.76
+    61.75,
+    67.92
    ],
-   "termes_attendus": 29,
-   "termes_respectes": 25,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 6,
+   "termes_attendus": 199,
+   "termes_respectes": 144,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
    "defauts": {},
-   "secondes_medianes": 0.47550000000000003
+   "secondes_medianes": 0.475
   },
   {
-   "moteur": "riva-translate-local",
-   "nom": "Riva Translate 4B v2, sur l'ordinateur",
+   "moteur": "riva-translate-direct",
+   "nom": "Riva Translate 4B v2, sur l'ordinateur, sans l'anglais (hors notice)",
    "sorte": "IA installée sur l'ordinateur",
    "variante": "seule",
    "sens": "fr-ar",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 0.15,
+   "ressemblance": 57.69,
    "intervalle": [
-    0.11,
-    0.2
+    54.73,
+    60.71
    ],
-   "termes_attendus": 31,
-   "termes_respectes": 0,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 0,
-   "defauts": {
-    "mauvaise langue": 6
-   },
-   "secondes_medianes": 7.337
+   "termes_attendus": 212,
+   "termes_respectes": 142,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
+   "defauts": {},
+   "secondes_medianes": 5.3134999999999994
   },
   {
-   "moteur": "riva-translate-local",
-   "nom": "Riva Translate 4B v2, sur l'ordinateur",
+   "moteur": "riva-translate-direct",
+   "nom": "Riva Translate 4B v2, sur l'ordinateur, sans l'anglais (hors notice)",
    "sorte": "IA installée sur l'ordinateur",
    "variante": "seule",
    "sens": "ar-fr",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 31.25,
+   "ressemblance": 61.02,
    "intervalle": [
-    27.01,
-    34.03
+    56.78,
+    65.06
    ],
-   "termes_attendus": 29,
-   "termes_respectes": 5,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 6,
+   "termes_attendus": 199,
+   "termes_respectes": 115,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
    "defauts": {},
-   "secondes_medianes": 7.301500000000001
+   "secondes_medianes": 6.138999999999999
+  },
+  {
+   "moteur": "riva-translate-local",
+   "nom": "Riva Translate 4B v2, sur l'ordinateur, par l'anglais",
+   "sorte": "IA installée sur l'ordinateur",
+   "variante": "seule",
+   "sens": "fr-ar",
+   "phrases": 60,
+   "echecs": 0,
+   "ressemblance": 56.62,
+   "intervalle": [
+    53.6,
+    59.7
+   ],
+   "termes_attendus": 212,
+   "termes_respectes": 144,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
+   "defauts": {},
+   "secondes_medianes": 8.7605
+  },
+  {
+   "moteur": "riva-translate-local",
+   "nom": "Riva Translate 4B v2, sur l'ordinateur, par l'anglais",
+   "sorte": "IA installée sur l'ordinateur",
+   "variante": "seule",
+   "sens": "ar-fr",
+   "phrases": 60,
+   "echecs": 0,
+   "ressemblance": 62.04,
+   "intervalle": [
+    59.19,
+    64.98
+   ],
+   "termes_attendus": 199,
+   "termes_respectes": 140,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
+   "defauts": {},
+   "secondes_medianes": 9.152999999999999
   },
   {
    "moteur": "translategemma-4b",
@@ -268,20 +526,20 @@
    "sorte": "IA installée sur l'ordinateur",
    "variante": "seule",
    "sens": "fr-ar",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 51.62,
+   "ressemblance": 52.94,
    "intervalle": [
-    45.87,
-    59.67
+    50.16,
+    56.03
    ],
-   "termes_attendus": 31,
-   "termes_respectes": 18,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 6,
+   "termes_attendus": 212,
+   "termes_respectes": 126,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
    "defauts": {},
-   "secondes_medianes": 6.465
+   "secondes_medianes": 7.3555
   },
   {
    "moteur": "translategemma-4b",
@@ -289,20 +547,20 @@
    "sorte": "IA installée sur l'ordinateur",
    "variante": "seule",
    "sens": "ar-fr",
-   "phrases": 6,
+   "phrases": 60,
    "echecs": 0,
-   "ressemblance": 57.2,
+   "ressemblance": 60.09,
    "intervalle": [
-    51.47,
-    62.85
+    57.7,
+    62.45
    ],
-   "termes_attendus": 29,
-   "termes_respectes": 21,
-   "phrases_avec_nombres": 0,
-   "nombres_gardes": 0,
-   "sans_defaut_de_forme": 6,
+   "termes_attendus": 199,
+   "termes_respectes": 128,
+   "phrases_avec_nombres": 1,
+   "nombres_gardes": 1,
+   "sans_defaut_de_forme": 60,
    "defauts": {},
-   "secondes_medianes": 6.553
+   "secondes_medianes": 7.1295
   }
  ]
 }

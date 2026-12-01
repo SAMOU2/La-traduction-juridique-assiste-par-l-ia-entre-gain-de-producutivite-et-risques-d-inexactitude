@@ -23,8 +23,8 @@
 
 NAME                 ID              SIZE      MODIFIED               
 translategemma:4b    c49d986b0764    3.3 GB    Less than a second ago    
-=== ollama-translategemma-4b : 2026-12-01T20:16:01Z, 4 processeurs, 15 Go de mémoire
+=== ollama-translategemma-4b : 2026-12-01T20:24:39Z, 4 processeurs, 15 Go de mémoire
 IA « translategemma-4b » :
-  translategemma-4b, du français vers l'arabe, variante « seule » : 6 réponses sur 6
-  translategemma-4b, de l'arabe vers le français, variante « seule » : 6 réponses sur 6
-  état : fait ; 12 traductions sur 12
+  translategemma-4b, du français vers l'arabe, variante « seule » : 60 réponses sur 60
+  translategemma-4b, de l'arabe vers le français, variante « seule » : 60 réponses sur 60
+  état : fait ; 120 traductions sur 120

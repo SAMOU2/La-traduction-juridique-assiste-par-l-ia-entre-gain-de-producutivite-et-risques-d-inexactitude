@@ -9,12 +9,12 @@ numpy              2.4.6
 sentencepiece      0.2.0
 torch              2.5.1+cpu
 transformers       4.46.3
-=== ctranslate2 : 2026-12-01T20:15:50Z, 4 processeurs, 15 Go de mémoire
+=== ctranslate2 : 2026-12-01T20:24:19Z, 4 processeurs, 15 Go de mémoire
 IA « opus-mt » :
-  opus-mt, du français vers l'arabe, variante « seule » : 6 réponses sur 6
-  opus-mt, de l'arabe vers le français, variante « seule » : 6 réponses sur 6
-  état : fait ; 12 traductions sur 12
+  opus-mt, du français vers l'arabe, variante « seule » : 60 réponses sur 60
+  opus-mt, de l'arabe vers le français, variante « seule » : 60 réponses sur 60
+  état : fait ; 120 traductions sur 120
 IA « nllb-600m » :
-  nllb-600m, du français vers l'arabe, variante « seule » : 6 réponses sur 6
-  nllb-600m, de l'arabe vers le français, variante « seule » : 6 réponses sur 6
-  état : fait ; 12 traductions sur 12
+  nllb-600m, du français vers l'arabe, variante « seule » : 60 réponses sur 60
+  nllb-600m, de l'arabe vers le français, variante « seule » : 60 réponses sur 60
+  état : fait ; 120 traductions sur 120
