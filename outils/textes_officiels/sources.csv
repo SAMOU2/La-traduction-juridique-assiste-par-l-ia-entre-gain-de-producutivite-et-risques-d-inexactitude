@@ -1,4 +1,5 @@
 cle;langue;titre;adresse;texte_entier
+accueil;fr;Page d'accueil du site du Journal officiel;https://www.joradp.dz/HFR/Index.htm;non
 code_civil;fr;Code civil;https://www.joradp.dz/TRV/FCivil.pdf;oui
 code_civil;ar;القانون المدني;https://www.joradp.dz/TRV/ACivil.pdf;oui
 code_famille;fr;Code de la famille;https://www.joradp.dz/TRV/FFam.pdf;oui

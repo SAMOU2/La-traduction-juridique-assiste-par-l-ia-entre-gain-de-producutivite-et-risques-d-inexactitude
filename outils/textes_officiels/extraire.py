@@ -42,6 +42,11 @@ AGENT = "Mozilla/5.0 (compatible; traducteur-juridique-essai; +https://github.co
 MARQUE_DE_PAGE = "=== page {numero} ==="
 #: Pages recopiées dans le rapport quand le texte entier n'est pas demandé.
 PAGES_D_EXEMPLE = 3
+#: Temps laissé à une réponse du site, en secondes, et nombre d'essais par fichier.
+DELAI = 45
+ESSAIS = 2
+#: Durée maximale du passage entier, en minutes : au-delà, les textes restants ne sont pas demandés.
+DUREE_MAXIMALE = 20
 
 
 @dataclasses.dataclass(frozen=True)
@@ -67,7 +72,7 @@ def lire_les_sources(fichier: pathlib.Path = SOURCES) -> list[Source]:
 
 
 # ---------------------------------------------------------------------- téléchargement
-def telecharger(adresse: str, delai: int = 120, essais: int = 3) -> tuple[bytes | None, str]:
+def telecharger(adresse: str, delai: int = DELAI, essais: int = ESSAIS) -> tuple[bytes | None, str]:
     """Le contenu du fichier, ou ``None`` et la raison de l'échec."""
     raison = ""
     for essai in range(1, essais + 1):
@@ -81,7 +86,8 @@ def telecharger(adresse: str, delai: int = 120, essais: int = 3) -> tuple[bytes 
                 break  # réessayer ne changerait rien
         except (urllib.error.URLError, ssl.SSLError, TimeoutError, OSError) as erreur:
             raison = f"{type(erreur).__name__} : {erreur}"
-        time.sleep(3 * essai)
+        if essai < essais:
+            time.sleep(3)
     return None, raison
 
 
@@ -177,7 +183,7 @@ def rapport(constats: list[dict]) -> str:
     lignes.append("")
     for constat in constats:
         lignes += [f"## {constat['titre']} ({constat['langue']})", "", f"- Adresse : <{constat['adresse']}>",
-                   f"- État : {constat['etat']} ({constat.get('reponse', '')})"]
+                   f"- État : {constat['etat']} ({constat.get('reponse', '')}), en {constat.get('secondes', 0)} s"]
         if "sha256" in constat:
             lignes.append(f"- Empreinte SHA-256 du fichier reçu : `{constat['sha256']}`")
         for cle in ("producteur", "createur", "date", "images"):
@@ -199,17 +205,27 @@ def main(arguments: list[str] | None = None) -> int:
     lecteur = argparse.ArgumentParser(description="Télécharge des textes officiels et en tire le texte.")
     lecteur.add_argument("--sortie", type=pathlib.Path, default=SORTIE, help="dossier où écrire les textes")
     lecteur.add_argument("--sources", type=pathlib.Path, default=SOURCES, help="liste des textes (sources.csv)")
+    lecteur.add_argument("--duree", type=float, default=DUREE_MAXIMALE,
+                         help=f"durée maximale du passage, en minutes ({DUREE_MAXIMALE})")
     options = lecteur.parse_args(arguments)
     options.sortie.mkdir(parents=True, exist_ok=True)
+    debut = time.monotonic()
     constats = []
     for source in lire_les_sources(options.sources):
-        constat = traiter(source, options.sortie)
+        if time.monotonic() - debut > options.duree * 60:
+            constat = {"cle": source.cle, "langue": source.langue, "titre": source.titre, "adresse": source.adresse,
+                       "etat": "non demandé", "reponse": f"le passage durait depuis plus de {options.duree} minutes"}
+        else:
+            depart = time.monotonic()
+            constat = traiter(source, options.sortie)
+            constat["secondes"] = round(time.monotonic() - depart, 1)
         constats.append(constat)
-        print(f"{source.nom} : {constat['etat']} ({constat.get('reponse', '')}), {constat.get('pages', 0)} pages",
-              flush=True)
-    (options.sortie / "etat.json").write_text(json.dumps(constats, ensure_ascii=False, indent=2) + "\n",
-                                              encoding="utf-8")
-    (options.sortie / "etat.md").write_text(rapport(constats) + "\n", encoding="utf-8")
+        print(f"{source.nom} : {constat['etat']} ({constat.get('reponse', '')}), {constat.get('pages', 0)} pages, "
+              f"{constat.get('secondes', 0)} s", flush=True)
+        # Le rapport est récrit après chaque texte : si le passage est interrompu, ce qui est fait reste.
+        (options.sortie / "etat.json").write_text(json.dumps(constats, ensure_ascii=False, indent=2) + "\n",
+                                                  encoding="utf-8")
+        (options.sortie / "etat.md").write_text(rapport(constats) + "\n", encoding="utf-8")
     recus = sum(1 for constat in constats if constat["etat"] == "texte tiré")
     print(f"{recus} texte(s) tiré(s) sur {len(constats)}.")
     return 0 if recus else 1
