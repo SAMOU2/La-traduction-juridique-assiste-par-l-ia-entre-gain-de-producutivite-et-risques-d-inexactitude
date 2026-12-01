@@ -10,9 +10,9 @@ montre ce qu'il faut relire. La personne qui traduit décide.
 **Où on en est (1er décembre 2026).** Les étapes 1 et 2 sont commencées, aucune n'est finie.
 
 - Étape 1 : à chaque envoi de code, les tests s'exécutent sous Windows et sous Linux, et ils
-  réussissent. Il reste vos essais de la version 0.17.0 sur un vrai ordinateur, la clé de
-  NVIDIA à supprimer, votre décision sur la version 0.6.0, puis la fusion de la version 0.17
-  dans `main`.
+  réussissent. La version 0.17 est dans `main` : la demande de fusion n° 24 a été fusionnée à
+  votre demande, avant vos essais sur un vrai ordinateur. Il reste ces essais, à faire sur la
+  version 0.17.0 publiée, la clé de NVIDIA à supprimer et votre décision sur la version 0.6.0.
 - Étape 2 : les IA installées sur l'ordinateur sont essayées sur soixante phrases de textes
   officiels, et sur trente phrases à nombres : voir
   [docs/essai-des-ia.md](docs/essai-des-ia.md). Proposition provisoire : Gemma 3 4B, une IA de
@@ -135,7 +135,9 @@ L'assistant :
       Fait le 1er décembre 2026 : les 808 tests réussissent sous Windows et sous Linux. Sous
       Windows, 9 tests échouaient au premier passage ; la cause était dans les tests, pas dans
       l'application. Détail dans le [README](README.md#tests).
-- [ ] Ouvrir la demande de fusion (PR) de la version 0.17 quand vous le demandez.
+- [x] Ouvrir la demande de fusion (PR) de la version 0.17 quand vous le demandez.
+      Fait le 1er décembre 2026 : demande n° 24, ouverte puis fusionnée à votre demande. Elle
+      apporte aussi ce plan, les tests automatiques et l'essai des IA (étape 2).
 
 Les dix essais :
 
