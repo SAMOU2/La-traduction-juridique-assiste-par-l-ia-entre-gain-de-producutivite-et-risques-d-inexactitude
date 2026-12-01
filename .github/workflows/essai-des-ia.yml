@@ -1,0 +1,285 @@
+# Essai des IA : fait traduire les phrases d'essai par chaque IA, puis mesure le résultat.
+#
+# L'essai se fait sur des machines de GitHub, pas sur l'ordinateur de quelqu'un : elles ont internet, de la place
+# pour les modèles, et les clés des services, rangées dans les « secrets » du dépôt (jamais dans le code).
+#
+# Le travail est fait par un script du projet : outils/essai_ia/essai.py.
+#   - Les phrases d'essai sont dans outils/essai_ia/corpus.csv.
+#   - Les IA à essayer sont écrites dans outils/essai_ia/demande.txt, une par ligne. L'essai démarre quand ce
+#     fichier change (ou à la main, une fois ce fichier présent sur la branche principale : onglet « Actions »,
+#     « Essai des IA »).
+#   - Chaque groupe d'IA a sa machine. Les réponses sont enregistrées dans outils/essai_ia/resultats, par un
+#     commit signé « github-actions », avec les tableaux de mesures (tableaux.md).
+#
+# Clés : NVIDIA_API_KEY (service d'essai de NVIDIA) est lue dans les secrets du dépôt, si elle existe. Les modèles
+# de GitHub (« GitHub Models ») n'ont pas besoin de clé : la machine reçoit un jeton pour la durée de l'essai.
+name: Essai des IA
+
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+    paths:
+      - 'outils/essai_ia/demande.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write  # pour enregistrer les résultats dans le dépôt
+  models: read     # pour interroger les modèles de GitHub sans clé
+
+concurrency:
+  group: essai-des-ia-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  JETON: ${{ github.token }}
+
+jobs:
+  preparer:
+    name: Lire la demande
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrice: ${{ steps.demande.outputs.matrice }}
+      nombre: ${{ steps.demande.outputs.nombre }}
+      limite: ${{ steps.demande.outputs.limite }}
+    steps:
+      - name: Récupérer le projet
+        run: |
+          projet="$RUNNER_TEMP/tj"
+          git init --quiet "$projet"
+          cd "$projet"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          acces="$(printf 'x-access-token:%s' "$JETON" | base64 --wrap=0)"
+          git config http.extraheader "AUTHORIZATION: basic $acces"
+          git fetch --quiet --depth 1 origin "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          echo "PROJET=$projet" >> "$GITHUB_ENV"
+          git log -1 --format='Commit %h : %s'
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Installer ce que demande le script
+        run: python -m pip install --disable-pip-version-check regex
+
+      - name: Lire la demande
+        id: demande
+        working-directory: ${{ env.PROJET }}
+        run: python outils/essai_ia/essai.py matrice
+
+  traduire:
+    name: ${{ matrix.groupe }}
+    needs: preparer
+    if: needs.preparer.outputs.nombre != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.preparer.outputs.matrice) }}
+    env:
+      GROUPE: ${{ matrix.groupe }}
+      MOTEURS: ${{ matrix.moteurs }}
+      MODELES: ${{ matrix.modeles }}
+      LIMITE: ${{ needs.preparer.outputs.limite }}
+    steps:
+      - name: Récupérer le projet
+        run: |
+          projet="$RUNNER_TEMP/tj"
+          git init --quiet "$projet"
+          cd "$projet"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          acces="$(printf 'x-access-token:%s' "$JETON" | base64 --wrap=0)"
+          git config http.extraheader "AUTHORIZATION: basic $acces"
+          git fetch --quiet --depth 1 origin "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          echo "PROJET=$projet" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/resultats" "$RUNNER_TEMP/modeles"
+          echo "JOURNAL=$RUNNER_TEMP/resultats/journal-$GROUPE.txt" >> "$GITHUB_ENV"
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Installer ce que demande le script
+        run: python -m pip install --disable-pip-version-check regex
+
+      # --- Petits modèles de traduction, exécutés par la bibliothèque CTranslate2. Les versions sont fixées :
+      #     elles vont ensemble. Chaque modèle est téléchargé puis réduit (nombres sur 8 bits), comme il le serait
+      #     dans l'application. Un modèle qui manque n'arrête pas les autres : l'essai dira qu'il manque.
+      - name: Installer les petits modèles de traduction
+        if: matrix.installation == 'ctranslate2'
+        run: |
+          python -m pip install --disable-pip-version-check torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check ctranslate2==4.5.0 transformers==4.46.3 \
+            sentencepiece==0.2.0 sacremoses==0.1.1 protobuf
+          convertir() {
+            echo "--- $1" | tee -a "$JOURNAL"
+            if ct2-transformers-converter --model "$1" --output_dir "$2" --quantization int8 >> "$JOURNAL" 2>&1; then
+              du -sh "$2" | tee -a "$JOURNAL"
+            else
+              echo "::warning title=Essai des IA::Le modèle $1 n'a pas pu être préparé."
+              tail -n 5 "$JOURNAL"
+            fi
+          }
+          for moteur in $MOTEURS; do
+            case "$moteur" in
+              opus-mt)
+                convertir Helsinki-NLP/opus-mt-fr-ar "$RUNNER_TEMP/modeles/opus-mt/fr-ar"
+                convertir Helsinki-NLP/opus-mt-ar-fr "$RUNNER_TEMP/modeles/opus-mt/ar-fr" ;;
+              nllb-600m)
+                convertir facebook/nllb-200-distilled-600M "$RUNNER_TEMP/modeles/nllb-600m" ;;
+              nllb-1300m)
+                convertir facebook/nllb-200-distilled-1.3B "$RUNNER_TEMP/modeles/nllb-1300m" ;;
+            esac
+          done
+          python -m pip list 2>/dev/null | grep -i -E '^(torch|ctranslate2|transformers|sentencepiece|numpy) ' >> "$JOURNAL"
+
+      # --- Modèle servi par Ollama, un logiciel qui fait tourner une IA sur l'ordinateur.
+      - name: Installer Ollama et télécharger le modèle
+        if: matrix.installation == 'ollama'
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          pret=non
+          for essai in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:11434/api/version >> "$JOURNAL" 2>/dev/null; then pret=oui; break; fi
+            sleep 2
+          done
+          if [ "$pret" = non ]; then
+            nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+            sleep 8
+            curl -fsS http://127.0.0.1:11434/api/version >> "$JOURNAL"
+          fi
+          echo >> "$JOURNAL"
+          for modele in $MODELES; do
+            ollama pull "$modele"
+            ollama show "$modele" >> "$JOURNAL" 2>&1 || true
+          done
+          ollama list | tee -a "$JOURNAL"
+
+      # --- Modèle servi par llama.cpp : il lit la façon de présenter les questions dans le fichier du modèle.
+      - name: Installer llama.cpp et télécharger le modèle
+        if: matrix.installation == 'llamacpp'
+        run: |
+          mkdir -p "$RUNNER_TEMP/llama"
+          cd "$RUNNER_TEMP/llama"
+          curl -fsSL -o llama.tar.gz \
+            "https://github.com/ggml-org/llama.cpp/releases/download/b12900/llama-b12900-bin-ubuntu-x64.tar.gz"
+          tar -xzf llama.tar.gz
+          serveur="$(find "$PWD" -type f -name llama-server | head -n 1)"
+          echo "serveur : $serveur" | tee -a "$JOURNAL"
+          export LD_LIBRARY_PATH="$(dirname "$serveur"):${LD_LIBRARY_PATH:-}"
+          nohup "$serveur" -hf "$MODELES" --host 127.0.0.1 --port 8080 -c 4096 -t "$(nproc)" --jinja \
+            > "$RUNNER_TEMP/llama.log" 2>&1 &
+          pret=non
+          for essai in $(seq 1 180); do
+            if curl -fsS http://127.0.0.1:8080/health > /dev/null 2>&1; then pret=oui; break; fi
+            if ! pgrep -f llama-server > /dev/null; then break; fi
+            sleep 5
+          done
+          echo "serveur prêt : $pret" | tee -a "$JOURNAL"
+          tail -n 60 "$RUNNER_TEMP/llama.log" >> "$JOURNAL" || true
+          # La façon de présenter les questions (« chat template ») que le modèle demande.
+          curl -fsS http://127.0.0.1:8080/props 2>/dev/null | head -c 6000 >> "$JOURNAL" || true
+          echo >> "$JOURNAL"
+          if [ "$pret" = non ]; then
+            echo "::warning title=Essai des IA::Le modèle $MODELES n'a pas démarré : voir le journal."
+          fi
+
+      - name: Faire traduire les phrases d'essai
+        working-directory: ${{ env.PROJET }}
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "=== $GROUPE : $(date -u +%Y-%m-%dT%H:%M:%SZ), $(nproc) processeurs, $(free -g | awk '/^Mem:/ {print $2}') Go de mémoire"
+          } >> "$JOURNAL"
+          if [ "$MOTEURS" = "catalogues" ]; then
+            python outils/essai_ia/essai.py catalogues --sortie "$RUNNER_TEMP/resultats" | tee -a "$JOURNAL"
+          else
+            arguments=""
+            for moteur in $MOTEURS; do arguments="$arguments --moteur $moteur"; done
+            python outils/essai_ia/essai.py traduire $arguments --sortie "$RUNNER_TEMP/resultats" \
+              --modeles "$RUNNER_TEMP/modeles" --limite "${LIMITE:-0}" | tee -a "$JOURNAL"
+          fi
+
+      - name: Garder les résultats
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: resultats-${{ matrix.groupe }}
+          path: ${{ runner.temp }}/resultats/
+          if-no-files-found: warn
+          retention-days: 30
+
+  rassembler:
+    name: Mesurer et enregistrer les résultats
+    needs: [preparer, traduire]
+    if: always() && needs.preparer.outputs.nombre != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le projet
+        run: |
+          projet="$RUNNER_TEMP/tj"
+          git init --quiet "$projet"
+          cd "$projet"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          acces="$(printf 'x-access-token:%s' "$JETON" | base64 --wrap=0)"
+          git config http.extraheader "AUTHORIZATION: basic $acces"
+          echo "PROJET=$projet" >> "$GITHUB_ENV"
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      # sacreBLEU : la bibliothèque de référence pour la mesure de ressemblance. Le script refait le calcul
+      # avec elle et dit l'écart avec le sien.
+      - name: Installer ce que demandent les mesures
+        run: python -m pip install --disable-pip-version-check regex sacrebleu
+
+      - name: Récupérer les résultats de chaque machine
+        uses: actions/download-artifact@v8
+        with:
+          pattern: resultats-*
+          path: ${{ runner.temp }}/recus
+          merge-multiple: true
+
+      # Les résultats sont enregistrés sur le dernier commit de la branche : un autre envoi a pu arriver entre-temps.
+      - name: Mesurer, puis enregistrer dans le dépôt
+        working-directory: ${{ env.PROJET }}
+        run: |
+          ls -la "$RUNNER_TEMP/recus" || { echo "Aucun résultat reçu."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          enregistre=non
+          for essai in 1 2 3 4; do
+            git fetch --quiet --depth 1 origin "$GITHUB_REF_NAME"
+            git checkout --quiet --detach FETCH_HEAD
+            mkdir -p outils/essai_ia/resultats
+            cp "$RUNNER_TEMP"/recus/* outils/essai_ia/resultats/
+            python outils/essai_ia/essai.py mesurer > /dev/null
+            cp outils/essai_ia/resultats/tableaux.md "$RUNNER_TEMP/tableaux.md"
+            git add outils/essai_ia/resultats
+            if git diff --cached --quiet; then echo "Les résultats n'ont pas changé."; enregistre=oui; break; fi
+            git commit --quiet -m "Essai des IA : réponses et mesures (fabrication $GITHUB_RUN_ID)"
+            if git push --quiet origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+              git log -1 --format='Enregistré : %h %s'
+              enregistre=oui
+              break
+            fi
+            echo "La branche a changé pendant l'envoi : nouvel essai."
+            sleep $((essai * 5))
+          done
+          cat "$RUNNER_TEMP/tableaux.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$enregistre" = non ]; then
+            echo "::error title=Essai des IA::Les résultats n'ont pas pu être enregistrés dans le dépôt."
+            exit 1
+          fi

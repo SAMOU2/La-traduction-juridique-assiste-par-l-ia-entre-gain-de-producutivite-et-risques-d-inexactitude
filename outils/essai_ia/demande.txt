@@ -1,0 +1,21 @@
+# Demande d'essai des IA.
+#
+# Quand ce fichier change sur GitHub, des machines de GitHub font traduire les phrases d'essai
+# (corpus.csv) par les IA écrites ci-dessous, puis enregistrent les réponses et les mesures dans le
+# dossier « resultats ». Voir docs/essai-des-ia.md.
+#
+#   - une IA par ligne, par son nom court (la liste est dans moteurs.py) ;
+#   - « catalogues » : note les modèles que proposent GitHub et NVIDIA aujourd'hui ;
+#   - « limite : 6 » : ne traduire que les six premières phrases, pour essayer une installation ;
+#   - « passage : 2 » : ne sert qu'à changer ce fichier, pour relancer le même essai.
+
+passage : 1
+limite : 6
+
+catalogues
+glossaire-seul
+opus-mt
+nllb-600m
+translategemma-4b
+riva-translate-local
+nvidia-riva-translate
