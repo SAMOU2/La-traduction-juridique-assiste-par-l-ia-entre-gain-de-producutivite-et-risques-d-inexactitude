@@ -12,6 +12,9 @@ Le dépôt contient l'application (Python et PySide6) et les dessins qui l'ont p
 [proposition d'interface](#la-proposition-dinterface) et la
 [première maquette](#maquette-de-lapplication-de-bureau).
 
+**La suite :** le [plan de la version 1.0](PLAN.md). Une IA traduira le texte entier, le
+glossaire contrôlera les termes, et l'application montrera ce qu'il faut relire.
+
 ## L'application (version 0.17)
 
 La version 0.17 **allume le terme que le pointeur désigne** sur l'écran « Texte » : dans le
