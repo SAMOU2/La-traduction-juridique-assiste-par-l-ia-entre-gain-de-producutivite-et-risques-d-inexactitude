@@ -8,8 +8,9 @@ import pytest
 
 # Les tests de l'interface s'exécutent sans ouvrir de fenêtre à l'écran.
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-# Sous Windows, sans écran, Qt ne cherche les polices que dans son propre dossier, qui est vide : les textes
-# n'auraient ni lettres ni largeur. On lui indique les polices de Windows.
+# Sous Windows, sans écran, Qt ne cherche les polices que dans un dossier « fonts » de sa propre installation,
+# qui n'existe pas : il ne trouve aucune police, et chaque lettre devient un carré (constaté avec Qt 6.11.3). On
+# lui indique le dossier des polices de Windows.
 if sys.platform == "win32" and os.environ["QT_QPA_PLATFORM"] == "offscreen":
     os.environ.setdefault("QT_QPA_FONTDIR", str(Path(os.environ.get("SYSTEMROOT", r"C:\Windows")) / "Fonts"))
 
@@ -89,13 +90,25 @@ def sans_animation():
 
 @pytest.fixture(autouse=True)
 def fenetres_detruites():
-    """Après chaque test, détruit pour de bon les fenêtres qu'il a fermées (``deleteLater``).
+    """Après chaque test, retire les fenêtres qu'il a laissées à l'écran et détruit pour de bon celles qu'il a
+    fermées (``deleteLater``).
 
-    Les tests n'ont pas de boucle d'événements : Qt garderait ces fenêtres jusqu'à la première
+    Un test qui échoue n'arrive pas à la ligne qui ferme sa fenêtre, et pytest garde ses variables pour afficher
+    l'erreur : la fenêtre resterait à l'écran jusqu'au dernier test. Or, sans écran, Qt remet un déplacement du
+    pointeur à la première fenêtre qui contient le point : les tests suivants désigneraient cette fenêtre oubliée
+    au lieu de la leur, et échoueraient à leur tour. Un seul échec en a ainsi entraîné huit autres.
+
+    Les tests n'ont pas de boucle d'événements : Qt garderait les fenêtres fermées jusqu'à la première
     attente d'un test (``QTest.qWait``). Cette attente passerait alors son temps à en détruire
     une centaine, plus d'une seconde, et l'animation qu'elle devait laisser tourner n'avancerait pas.
     """
     yield
+    widgets = sys.modules.get("PySide6.QtWidgets")
+    if widgets is not None and widgets.QApplication.instance() is not None:
+        for fenetre in widgets.QApplication.topLevelWidgets():
+            if fenetre.isVisible():
+                fenetre.hide()  # cachée, et non fermée : la fermeture d'une fenêtre peut poser une question
+                fenetre.deleteLater()
     coeur = sys.modules.get("PySide6.QtCore")
     if coeur is not None and coeur.QCoreApplication.instance() is not None:
         coeur.QCoreApplication.sendPostedEvents(None, coeur.QEvent.Type.DeferredDelete)
@@ -120,12 +133,22 @@ def application(record_testsuite_property):
     """L'application Qt, avec le style et les couleurs que « traducteur.application » lui donne."""
     widgets = pytest.importorskip("PySide6.QtWidgets")
     from PySide6.QtCore import qVersion
-    from PySide6.QtGui import QFontInfo
+    from PySide6.QtGui import QFont, QFontInfo
 
     from traducteur.interface import theme
 
     application = widgets.QApplication.instance() or widgets.QApplication([])
     theme.appliquer(application)
+    police = application.font()
+    if sys.platform == "win32" and application.platformName() == "offscreen":
+        # Sans écran, Qt prend la première police du dossier de Windows (Arial). Les tests mesurent les textes avec
+        # la police que l'application installée reçoit de Windows : Segoe UI, en corps 9.
+        police = QFont("Segoe UI", 9)
+    # Certains systèmes lissent les caractères en couleurs (un tiers de point à la fois) : chaque lettre est alors
+    # bordée de points orange et bleus, que les tests qui comptent les points d'une couleur prendraient pour un
+    # signe ou pour un contour. Les tests demandent un lissage en gris.
+    police.setStyleStrategy(QFont.StyleStrategy.NoSubpixelAntialias)
+    application.setFont(police)
     # Notés dans le rapport des tests (option --junitxml de pytest) : avec quel Qt, quel affichage et quelle
     # police les tests de l'interface ont été exécutés. « outils/tests/verifier.py » les recopie dans son résumé.
     record_testsuite_property("qt", qVersion())

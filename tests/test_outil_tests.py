@@ -2,7 +2,7 @@
 
 GitHub lance ce script à chaque envoi de code, sous Windows et sous Linux. Ces tests vérifient qu'il lit le
 rapport de pytest, qu'il nomme les tests échoués et qu'il échoue quand il le faut : un test échoué, un test
-ignoré, des tests qui ne vont pas au bout. Trois d'entre eux lancent le script pour de bon, sur un petit
+ignoré, des tests qui ne vont pas au bout. Quatre d'entre eux lancent le script pour de bon, sur un petit
 dossier de tests écrit pour l'occasion.
 """
 

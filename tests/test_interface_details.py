@@ -434,7 +434,10 @@ def test_le_terme_est_ecrit_au_centre_de_la_roue(application):
     lignes, petite = roue.lignes_du_centre()
     assert " ".join(lignes) == "contrat de vente" and 1 <= len(lignes) <= 3 and petite <= taille
     # Un terme qui ne tient pas n'est pas abrégé : le centre porte le mot « TERME », l'infobulle donne le terme.
-    long = "responsabilité contractuelle du fait d’autrui"
+    # Ce terme-ci ne tient avec aucune police. Un terme deux fois plus court (« responsabilité contractuelle du
+    # fait d’autrui ») ne tient pas avec la police de Linux, mais tient en trois lignes avec celle de Windows, plus
+    # étroite : il ne convient pas à ce test.
+    long = "responsabilité contractuelle du fait d’autrui et du fait des choses que l’on a sous sa garde"
     roue.definir(etats, long, FR)
     assert roue.lignes_du_centre()[0] == [] and roue.info_du_centre() == f"<qt>{long}</qt>"
     assert RoueDesDetails.REPERE_DU_CENTRE == "TERME"
