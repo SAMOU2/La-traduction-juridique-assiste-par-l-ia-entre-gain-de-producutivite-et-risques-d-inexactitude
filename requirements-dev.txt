@@ -1,3 +1,5 @@
 # Pour lancer les tests : python -m pip install -r requirements-dev.txt, puis python -m pytest
 -r requirements.txt
 pytest>=7.4
+# Un test relit, avec cette bibliothèque, un fichier Word écrit par l'application. L'application ne s'en sert pas.
+python-docx>=1.1

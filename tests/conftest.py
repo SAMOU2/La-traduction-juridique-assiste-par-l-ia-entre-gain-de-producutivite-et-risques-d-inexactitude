@@ -8,6 +8,10 @@ import pytest
 
 # Les tests de l'interface s'exécutent sans ouvrir de fenêtre à l'écran.
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+# Sous Windows, sans écran, Qt ne cherche les polices que dans son propre dossier, qui est vide : les textes
+# n'auraient ni lettres ni largeur. On lui indique les polices de Windows.
+if sys.platform == "win32" and os.environ["QT_QPA_PLATFORM"] == "offscreen":
+    os.environ.setdefault("QT_QPA_FONTDIR", str(Path(os.environ.get("SYSTEMROOT", r"C:\Windows")) / "Fonts"))
 
 RACINE = Path(__file__).resolve().parents[1]
 # Le paquet « traducteur » est à la racine du projet ; certains tests reprennent aussi des
@@ -112,13 +116,21 @@ def pointeur_ecarte():
 
 
 @pytest.fixture(scope="session")
-def application():
+def application(record_testsuite_property):
     """L'application Qt, avec le style et les couleurs que « traducteur.application » lui donne."""
     widgets = pytest.importorskip("PySide6.QtWidgets")
+    from PySide6.QtCore import qVersion
+    from PySide6.QtGui import QFontInfo
+
     from traducteur.interface import theme
 
     application = widgets.QApplication.instance() or widgets.QApplication([])
     theme.appliquer(application)
+    # Notés dans le rapport des tests (option --junitxml de pytest) : avec quel Qt, quel affichage et quelle
+    # police les tests de l'interface ont été exécutés. « outils/tests/verifier.py » les recopie dans son résumé.
+    record_testsuite_property("qt", qVersion())
+    record_testsuite_property("affichage", application.platformName())
+    record_testsuite_property("police", QFontInfo(application.font()).family())
     return application
 
 
