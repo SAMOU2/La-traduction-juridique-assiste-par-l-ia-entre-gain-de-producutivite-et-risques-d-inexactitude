@@ -90,6 +90,19 @@ def test_les_nombres_de_la_traduction_officielle_doivent_etre_gardes():
     assert mesures.nombres_gardes("aucun nombre", "1") is None  # la phrase ne compte pas dans cette mesure
 
 
+def test_les_nombres_du_texte_doivent_se_retrouver_dans_la_traduction():
+    """(tous gardés, un nombre à l'envers). Au premier essai, une IA a écrit « 591 » pour « l'article 195 »."""
+    assert mesures.nombres_du_texte("l'article 195 ci-dessus", "المادة 195 أعلاه") == (True, False)
+    assert mesures.nombres_du_texte("l'article 195 ci-dessus", "المادة ٥٩١ أعلاه") == (False, True)
+    assert mesures.nombres_du_texte("l'article 195 ci-dessus", "المادة 196 أعلاه") == (False, False)
+    # Un nombre écrit seulement en lettres compte comme absent, pas comme écrit à l'envers.
+    assert mesures.nombres_du_texte("quarante-huit (48) heures", "ثمان وأربعين ساعة") == (False, False)
+    assert mesures.nombres_du_texte("les articles 14 et 41", "المادتان 41 و14") == (True, False)
+    assert mesures.nombres_du_texte("l'article 14", "المادة 41 والمادة 14") == (True, False)
+    assert mesures.nombres_du_texte("l'article 11", "المادة 11") == (True, False)  # se lit pareil dans les deux sens
+    assert mesures.nombres_du_texte("aucun nombre", "لا شيء") == (True, False)
+
+
 def test_les_defauts_de_forme_sont_releves_sans_juger_le_sens():
     reference = "العقد شريعة المتعاقدين."
     assert mesures.defauts_de_forme("العقد شريعة المتعاقدين.", reference, AR) == []
@@ -473,6 +486,60 @@ def test_la_feuille_de_lecture_montre_vingt_phrases_et_chaque_ia(tmp_path):
     assert "chez NVIDIA" not in feuille  # les réponses du service d'essai ne sont pas gardées
 
 
+class IaQuiRetourneLesNombres:
+    """Une fausse IA : elle recopie la phrase, et écrit à l'envers les nombres de la deuxième."""
+
+    def traduire(self, demandes):
+        return [moteurs.Reponse(demande.texte if rang != 1 else demande.texte.replace("195", "591"), 0.2)
+                for rang, demande in enumerate(demandes)]
+
+
+def test_l_essai_des_nombres_compare_la_traduction_au_texte_de_depart(tmp_path):
+    phrases = [essai.Phrase(1, "nombres", "Code", "art. 1", "Le délai est de trente (30) jours.", ""),
+               essai.Phrase(2, "nombres", "Code", "art. 2", "Sur le fondement de l'article 195 ci-dessus.", "")]
+    for cle in ("opus-mt", "nvidia-riva-translate"):
+        resultat = essai.essayer_les_nombres(cle, tmp_path, None, phrases,
+                                             fabrique=lambda moteur, modeles: IaQuiRetourneLesNombres())
+        assert [(ligne["nombres_gardes"], ligne["nombre_a_l_envers"]) for ligne in resultat["traductions"]] == [
+            (True, False), (False, True)]
+    # Le fichier porte un autre nom que celui des soixante phrases : il ne l'efface pas.
+    assert {fichier.name for fichier in tmp_path.iterdir()} == {"nombres-opus-mt.json",
+                                                                "nombres-nvidia-riva-translate.json"}
+    assert essai.lire_les_resultats(tmp_path) == []  # ces fichiers n'entrent pas dans les tableaux de ressemblance
+    assert "195" not in (tmp_path / "nombres-nvidia-riva-translate.json").read_text(encoding="utf-8")  # non gardé
+    tableau = essai.tableau_des_nombres(tmp_path, phrases)
+    assert "| Opus-MT | 1 sur 2 (50 %) | 1 sur 2 | 0 sur 2 |" in tableau
+    assert essai.tableau_des_nombres(tmp_path, phrases[:1]) == ""  # d'autres phrases : résultats ignorés
+    assert essai.tableau_des_nombres(tmp_path / "vide", phrases) == ""
+
+
+def test_les_phrases_a_nombres_sont_trente_et_se_refont_a_l_identique(tmp_path):
+    phrases = essai.charger_les_nombres()
+    assert [phrase.numero for phrase in phrases] == list(range(1, 31))
+    assert all(mesures.nombres(phrase.fr) and phrase.ar == "" for phrase in phrases)
+    officielles = {phrase.fr for phrase in essai.charger_le_corpus()}
+    assert not officielles & {phrase.fr for phrase in phrases}  # aucune des soixante phrases n'y est reprise
+    refait = tmp_path / "nombres.csv"
+    composer.ecrire_les_nombres(composer.phrases_a_nombres(deja_prises=frozenset(officielles)), refait)
+    assert refait.read_text(encoding="utf-8") == composer.NOMBRES.read_text(encoding="utf-8")
+    assert composer.convient_pour_les_nombres("Le remboursement doit intervenir, dans un délai de quinze (15) jours, "
+                                              "à compter de la réception.")
+    assert not composer.convient_pour_les_nombres("Est punie d'une amende de 500.000 DA à 2.000.000 DA, toute "
+                                                  "infraction aux dispositions de la présente loi.")  # séparateurs
+    assert not composer.convient_pour_les_nombres("La liberté du commerce, de l'investissement et d'entreprendre "
+                                                  "est garantie par la loi.")  # aucun nombre
+
+
+def test_la_demande_dit_quel_essai_faire(tmp_path):
+    demande = tmp_path / "demande.txt"
+    demande.write_text("passage : 4\nessai : nombres  # au lieu des soixante phrases\nopus-mt\n", encoding="utf-8")
+    assert essai.quel_essai(demande) == "nombres" and essai.lire_la_demande(demande) == (["opus-mt"], 0)
+    demande.write_text("passage : 4\nopus-mt\n", encoding="utf-8")
+    assert essai.quel_essai(demande) == "phrases"
+    assert 'if [ "$ESSAI" = "nombres" ]; then arguments="$arguments --nombres"; fi' in VERIFICATION.read_text(
+        encoding="utf-8")
+
+
 def test_les_catalogues_des_services_sont_notes(tmp_path):
     def envoi(adresse, corps, cle="", delai=60, entetes=None):
         assert adresse == "https://integrate.api.nvidia.com/v1/models" and corps is None
@@ -577,6 +644,7 @@ def test_les_articles_arabes_sont_decoupes_malgre_les_nombres_a_l_envers():
 def test_un_mot_coupe_en_fin_de_ligne_est_reuni():
     assert composer.alineas(["Le responsable du traite-", "ment choisit un sous-", "traitant."], "fr") == [
         "Le responsable du traitement choisit un sous-traitant."]
+    assert composer.alineas(["dans les vingt-", "quatre (24) heures."], "fr") == ["dans les vingt-quatre (24) heures."]
     assert composer.alineas(["à l’ occasion de l’examen ."], "fr") == ["à l’occasion de l’examen."]
 
 

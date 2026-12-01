@@ -45,6 +45,7 @@ jobs:
       matrice: ${{ steps.demande.outputs.matrice }}
       nombre: ${{ steps.demande.outputs.nombre }}
       limite: ${{ steps.demande.outputs.limite }}
+      essai: ${{ steps.demande.outputs.essai }}
     steps:
       - name: Récupérer le projet
         run: |
@@ -87,6 +88,7 @@ jobs:
       MOTEURS: ${{ matrix.moteurs }}
       MODELES: ${{ matrix.modeles }}
       LIMITE: ${{ needs.preparer.outputs.limite }}
+      ESSAI: ${{ needs.preparer.outputs.essai }}
     steps:
       - name: Récupérer le projet
         run: |
@@ -100,7 +102,7 @@ jobs:
           git checkout --quiet --detach FETCH_HEAD
           echo "PROJET=$projet" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/resultats" "$RUNNER_TEMP/modeles"
-          echo "JOURNAL=$RUNNER_TEMP/resultats/journal-$GROUPE.txt" >> "$GITHUB_ENV"
+          echo "JOURNAL=$RUNNER_TEMP/resultats/journal-${ESSAI:-phrases}-$GROUPE.txt" >> "$GITHUB_ENV"
 
       - name: Installer Python
         uses: actions/setup-python@v7
@@ -206,6 +208,8 @@ jobs:
           else
             arguments=""
             for moteur in $MOTEURS; do arguments="$arguments --moteur $moteur"; done
+            # « essai : nombres » dans demande.txt : les phrases à nombres, au lieu des soixante phrases.
+            if [ "$ESSAI" = "nombres" ]; then arguments="$arguments --nombres"; fi
             python outils/essai_ia/essai.py traduire $arguments --sortie "$RUNNER_TEMP/resultats" \
               --modeles "$RUNNER_TEMP/modeles" --limite "${LIMITE:-0}" | tee -a "$JOURNAL"
           fi

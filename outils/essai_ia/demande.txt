@@ -7,11 +7,21 @@
 #   - une IA par ligne, par son nom court (la liste est dans moteurs.py) ;
 #   - « catalogues » : note les modèles que proposent GitHub et NVIDIA aujourd'hui ;
 #   - « limite : 6 » : ne traduire que les six premières phrases, pour essayer une installation ;
+#   - « essai : nombres » : traduire les phrases à nombres (nombres.csv) au lieu des soixante phrases ;
 #   - « passage : 2 » : ne sert qu'à changer ce fichier, pour relancer le même essai.
 
-passage : 3
+passage : 4
+essai : nombres
 
 # Passage 2 (1er décembre 2026) : toutes les IA de la liste, sur les soixante phrases.
 # Passage 3 : Gemma 3 4B seulement, avec une consigne corrigée. Au passage 2, elle a répondu en arabe
 # quand on lui demandait du français : la consigne nommait l'arabe dans les deux sens.
+# Passage 4 : l'essai des nombres. Au passage 2, Opus-MT a écrit « 591 » pour « l'article 195 », et les
+# soixante phrases n'ont qu'un nombre : trente phrases à nombres disent si l'erreur est fréquente.
+opus-mt
+nllb-600m
+nllb-1300m
+translategemma-4b
 gemma3-4b
+riva-translate-local
+riva-translate-direct

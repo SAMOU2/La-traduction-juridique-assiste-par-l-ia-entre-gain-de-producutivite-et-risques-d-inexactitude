@@ -45,6 +45,9 @@ from traducteur.glossaire import Glossaire  # noqa: E402
 from traducteur.traduction import Traducteur  # noqa: E402
 
 CORPUS = ICI / "corpus.csv"
+NOMBRES = ICI / "nombres.csv"
+#: Début du nom des fichiers de résultats de l'essai des nombres : « nombres-opus-mt.json ».
+PREFIXE_DES_NOMBRES = "nombres-"
 DEMANDE = ICI / "demande.txt"
 RESULTATS = ICI / "resultats"
 GLOSSAIRE_FOURNI = RACINE / "donnees" / "glossaire_juridique.csv"
@@ -93,6 +96,14 @@ def charger_le_corpus(fichier: pathlib.Path = CORPUS) -> list[Phrase]:
     if any(not phrase.fr or not phrase.ar for phrase in phrases):
         raise ValueError("une phrase d'essai n'a pas ses deux langues")
     return phrases
+
+
+def charger_les_nombres(fichier: pathlib.Path = NOMBRES) -> list[Phrase]:
+    """Les phrases à nombres : en français seulement (la colonne arabe reste vide)."""
+    with fichier.open(encoding="utf-8-sig", newline="") as flux:
+        return [Phrase(int(ligne["numero"]), "nombres", ligne["texte"].strip(), ligne["article"].strip(),
+                       ligne["fr"].strip(), "") for ligne in csv.DictReader(flux, delimiter=";")
+                if (ligne.get("numero") or "").strip()]
 
 
 def empreinte(corpus: Sequence[Phrase]) -> str:
@@ -199,13 +210,74 @@ def traduire_avec(cle: str, sortie: pathlib.Path, modeles: pathlib.Path | None, 
     return resultat
 
 
+# ---------------------------------------------------------------------- l'essai des nombres
+def essayer_les_nombres(cle: str, sortie: pathlib.Path, modeles: pathlib.Path | None, phrases: Sequence[Phrase],
+                        fabrique=fabriquer) -> dict:
+    """Fait traduire les phrases à nombres du français vers l'arabe, et écrit ``nombres-<IA>.json``.
+
+    Une seule question : les nombres du texte sont-ils dans la traduction ? La réponse de l'IA est comparée au
+    texte de départ. Pour une IA dont les réponses ne sont pas gardées, seul le verdict de chaque phrase l'est.
+    """
+    moteur = catalogue_des_moteurs.moteur(cle)
+    resultat: dict = {"moteur": moteur.fiche(), "passage": circonstances(), "etat": FAIT,
+                      "corpus": {"empreinte": empreinte(phrases), "phrases": len(phrases)}, "traductions": []}
+    try:
+        traducteur = fabrique(moteur, modeles)
+        if hasattr(traducteur, "preparer"):
+            resultat["preparation"] = traducteur.preparer()
+        reponses = traducteur.traduire([Demande(phrase.numero, phrase.fr, FR, AR) for phrase in phrases])
+        for phrase, reponse in zip(phrases, reponses, strict=True):
+            gardes, a_l_envers = mesures.nombres_du_texte(phrase.fr, reponse.texte or "")
+            texte = reponse.texte if moteur.textes_publics else (NON_GARDE if reponse.texte else None)
+            resultat["traductions"].append({
+                "numero": phrase.numero, "texte": texte, "erreur": reponse.erreur, "nombres_gardes": gardes,
+                "nombre_a_l_envers": a_l_envers, "sans_reponse": reponse.texte is None,
+                "secondes": None if reponse.secondes is None else round(reponse.secondes, 3)})
+    except CleAbsente as absente:
+        resultat["etat"] = CLE_ABSENTE
+        resultat["detail"] = f"Le secret « {absente} » n'est pas enregistré dans le dépôt."
+    except Exception:
+        resultat["etat"] = "erreur"
+        resultat["detail"] = traceback.format_exc()[-3000:]
+    sortie.mkdir(parents=True, exist_ok=True)
+    (sortie / f"{PREFIXE_DES_NOMBRES}{moteur.cle}.json").write_text(
+        json.dumps(resultat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return resultat
+
+
+def tableau_des_nombres(dossier: pathlib.Path, phrases: Sequence[Phrase]) -> str:
+    """Le tableau de l'essai des nombres, en Markdown ; vide si aucune IA n'a fait cet essai."""
+    lignes = []
+    for fichier in sorted(dossier.glob(f"{PREFIXE_DES_NOMBRES}*.json")):
+        resultat = json.loads(fichier.read_text(encoding="utf-8"))
+        if resultat.get("etat") != FAIT or resultat.get("corpus", {}).get("empreinte") != empreinte(phrases):
+            continue
+        traductions = resultat["traductions"]
+        gardes = sum(1 for ligne in traductions if ligne["nombres_gardes"])
+        a_l_envers = sum(1 for ligne in traductions if ligne["nombre_a_l_envers"])
+        sans_reponse = sum(1 for ligne in traductions if ligne["sans_reponse"])
+        lignes.append((-gardes, a_l_envers, f"| {resultat['moteur']['nom']} | {part(gardes, len(traductions))} | "
+                                            f"{a_l_envers} sur {len(traductions)} | "
+                                            f"{sans_reponse} sur {len(traductions)} |"))
+    if not lignes:
+        return ""
+    return "\n".join([
+        "### Les nombres, du français vers l'arabe", "",
+        f"{len(phrases)} phrases françaises qui portent des nombres (`nombres.csv`). La traduction est comparée "
+        "au texte de départ : chaque nombre du texte doit s'y retrouver. Un nombre écrit seulement en lettres "
+        "compte comme absent.", "",
+        "| IA | Phrases dont tous les nombres sont gardés | Phrases avec un nombre à l'envers | Sans réponse |",
+        "| --- | --- | --- | --- |", *[ligne for _, _, ligne in sorted(lignes)], ""])
+
+
 # ---------------------------------------------------------------------- la demande, les machines
 def lire_la_demande(fichier: pathlib.Path = DEMANDE) -> tuple[list[str], int]:
     """Ce que demande.txt demande : les mots (des clés d'IA, ou « catalogues »), un par ligne, et la limite.
 
     - « # … » : commentaire ;
     - « passage : 3 » : ne sert qu'à changer le fichier, pour relancer l'essai ;
-    - « limite : 6 » : ne traduire que les six premières phrases (pour essayer l'installation d'une IA).
+    - « limite : 6 » : ne traduire que les six premières phrases (pour essayer l'installation d'une IA) ;
+    - « essai : nombres » : faire l'essai des nombres au lieu de l'essai ordinaire (voir ``quel_essai``).
     """
     mots: list[str] = []
     limite = 0
@@ -216,11 +288,20 @@ def lire_la_demande(fichier: pathlib.Path = DEMANDE) -> tuple[list[str], int]:
         nom, deux_points, valeur = (partie.strip() for partie in ligne.partition(":"))
         if deux_points and nom.lower() == "limite":
             limite = int(valeur)
-        elif deux_points and nom.lower() == "passage":
+        elif deux_points and nom.lower() in ("passage", "essai"):
             continue
         elif ligne not in mots:
             mots.append(ligne)
     return mots, limite
+
+
+def quel_essai(fichier: pathlib.Path = DEMANDE) -> str:
+    """« nombres » si demande.txt porte la ligne « essai : nombres », sinon « phrases » (l'essai ordinaire)."""
+    for ligne in fichier.read_text(encoding="utf-8").splitlines():
+        nom, deux_points, valeur = (partie.strip().lower() for partie in ligne.split("#", 1)[0].partition(":"))
+        if deux_points and nom == "essai":
+            return valeur
+    return "phrases"
 
 
 def matrice(mots: Sequence[str]) -> list[dict]:
@@ -280,7 +361,8 @@ def noter_les_catalogues(sortie: pathlib.Path, envoi=catalogue_des_moteurs.envoy
 def lire_les_resultats(dossier: pathlib.Path = RESULTATS) -> list[dict]:
     resultats = []
     for fichier in sorted(dossier.glob("*.json")):
-        if fichier.name in (NOM_DES_MESURES, "catalogues.json") or fichier.name.startswith("journal"):
+        if (fichier.name in (NOM_DES_MESURES, "catalogues.json")
+                or fichier.name.startswith(("journal", PREFIXE_DES_NOMBRES))):
             continue
         contenu = json.loads(fichier.read_text(encoding="utf-8"))
         if isinstance(contenu, dict) and "moteur" in contenu:
@@ -459,6 +541,7 @@ def main(arguments: list[str] | None = None) -> int:
     commande.add_argument("--sortie", type=pathlib.Path, default=RESULTATS)
     commande.add_argument("--modeles", type=pathlib.Path, default=None, help="dossier des modèles convertis")
     commande.add_argument("--limite", type=int, default=0, help="ne traduire que les N premières phrases")
+    commande.add_argument("--nombres", action="store_true", help="faire l'essai des nombres (nombres.csv)")
     commande = commandes.add_parser("catalogues", help="note les modèles que les services proposent")
     commande.add_argument("--sortie", type=pathlib.Path, default=RESULTATS)
     commande = commandes.add_parser("mesurer", help="calcule les mesures et écrit le tableau")
@@ -471,9 +554,11 @@ def main(arguments: list[str] | None = None) -> int:
         texte = json.dumps(machines, ensure_ascii=False)
         print(texte)
         print(f"limite : {limite or 'toutes les phrases'}")
+        essai = quel_essai(options.demande)
+        print(f"essai : {essai}")
         if os.environ.get("GITHUB_OUTPUT"):
             with pathlib.Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as sortie:
-                sortie.write(f"matrice={texte}\nnombre={len(machines)}\nlimite={limite}\n")
+                sortie.write(f"matrice={texte}\nnombre={len(machines)}\nlimite={limite}\nessai={essai}\n")
         return 0
 
     if options.commande == "catalogues":
@@ -481,6 +566,17 @@ def main(arguments: list[str] | None = None) -> int:
         for nom, constat in constats.items():
             if isinstance(constat, dict):
                 print(f"{nom} : {constat['etat']}, {constat.get('nombre', 0)} modèles")
+        return 0
+
+    if options.commande == "traduire" and options.nombres:
+        phrases = charger_les_nombres()
+        for cle in options.moteur:
+            print(f"IA « {cle} », essai des nombres :", flush=True)
+            resultat = essayer_les_nombres(cle, options.sortie, options.modeles, phrases)
+            gardes = sum(1 for ligne in resultat["traductions"] if ligne["nombres_gardes"])
+            print(f"  état : {resultat['etat']} ; nombres gardés dans {gardes} phrases sur {len(phrases)}", flush=True)
+            if resultat.get("detail"):
+                print("  " + resultat["detail"].replace("\n", "\n  "), flush=True)
         return 0
 
     corpus = charger_le_corpus()
@@ -521,6 +617,9 @@ def main(arguments: list[str] | None = None) -> int:
             raison = etat["detail"].strip().splitlines()[-1] if etat["detail"].strip() else ""
             tableaux.append(f"- {etat['nom']} : {etat['etat']}. {raison}".rstrip())
         tableaux.append("")
+    des_nombres = tableau_des_nombres(options.resultats, charger_les_nombres())
+    if des_nombres:
+        tableaux.append(des_nombres)
     (options.resultats / NOM_DES_TABLEAUX).write_text("\n".join(tableaux), encoding="utf-8")
     (options.resultats / NOM_DE_LA_LECTURE).write_text(feuille_de_lecture(corpus, resultats), encoding="utf-8")
     print("\n".join(tableaux))

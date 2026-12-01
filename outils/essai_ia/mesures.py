@@ -182,6 +182,19 @@ def nombres_gardes(reference: str, hypothese: str) -> bool | None:
     return all(trouves[nombre] >= fois for nombre, fois in attendus.items())
 
 
+def nombres_du_texte(source: str, hypothese: str) -> tuple[bool, bool]:
+    """Les nombres du texte de départ sont-ils dans la traduction ? Renvoie (tous gardés, un nombre à l'envers).
+
+    Chaque nombre du texte doit se retrouver dans la traduction, autant de fois. « À l'envers » : un nombre
+    manque, et ses chiffres se lisent dans l'ordre inverse (« 591 » pour « 195 »).
+    """
+    attendus, trouves = Counter(nombres(source)), Counter(nombres(hypothese))
+    manquants = [nombre for nombre, fois in attendus.items() if trouves[nombre] < fois]
+    a_l_envers = any(len(nombre) > 1 and nombre[::-1] != nombre and trouves[nombre[::-1]] > attendus[nombre[::-1]]
+                     for nombre in manquants)
+    return not manquants, a_l_envers
+
+
 def part_de_l_ecriture(texte: str, langue: str) -> float:
     """Part des lettres du texte qui sont de l'écriture de la langue : arabe ou latine."""
     lettres = [caractere for caractere in normaliser(texte) if caractere.isalpha()]

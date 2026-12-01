@@ -44,7 +44,11 @@ from collections import Counter
 ICI = pathlib.Path(__file__).resolve().parent
 TEXTES = ICI.parent / "textes_officiels" / "textes"
 CORPUS = ICI / "corpus.csv"
+NOMBRES = ICI / "nombres.csv"
 GRAINE = 20261201
+#: Phrases à nombres : combien en tout, et combien au plus par texte.
+PHRASES_A_NOMBRES = 30
+PAR_TEXTE = 6
 
 MARQUE_DE_PAGE = re.compile(r"^=== page (\d+) ===$")
 _DIACRITIQUES = re.compile("[\u064b-\u0652\u0670]")
@@ -78,7 +82,8 @@ TITRE_AR = re.compile(r"^(الباب|الفصل|القسم|الفرع|الكتا
 PREFIXES = frozenset((
     "sous", "non", "contre", "sus", "ci", "au", "vis", "est", "peut", "quasi", "demi", "mi", "semi", "ex", "vice",
     "avant", "après", "arrière", "celui", "celle", "ceux", "celles", "là", "dessus", "dessous", "dit", "dite",
-    "dits", "dites", "sur", "procès",
+    "dits", "dites", "sur", "procès", "chef", "vingt", "trente", "quarante", "cinquante", "soixante", "quatre",
+    "dix",
 ))
 #: Formules de fin de texte, les mêmes dans toutes les lois : elles n'apprennent rien sur une IA.
 FORMULE_FR = re.compile(r"ser(a|ont) publiée?s? au Journal officiel")
@@ -445,6 +450,50 @@ def composer(dossier: pathlib.Path = TEXTES) -> tuple[list[Passage], dict[str, d
     return passages, constats
 
 
+def phrases_a_nombres(dossier: pathlib.Path = TEXTES, deja_prises: frozenset[str] = frozenset()) -> list[Passage]:
+    """Des phrases françaises qui portent des nombres : numéros d'articles, durées, années.
+
+    Les soixante phrases d'essai n'en ont presque pas : les règles du tirage les écartent. Celles-ci servent à
+    une seule question : l'IA recopie-t-elle les nombres ? Seul le français est gardé ; la réponse de l'IA est
+    comparée au texte de départ, pas à une traduction officielle.
+    """
+    candidats: list[Passage] = []
+    for texte in TEXTES_RETENUS:
+        for numero, corps in articles(lire(texte, "fr", dossier), "fr", texte.cites):
+            for rang, alinea in enumerate(alineas(corps, "fr"), 1):
+                if convient_pour_les_nombres(alinea) and alinea not in deja_prises:
+                    candidats.append(Passage(texte, numero, rang, alinea, ""))
+    candidats.sort(key=rang_au_tirage)
+    tires: list[Passage] = []
+    par_texte: Counter = Counter()
+    for passage in candidats:
+        if len(tires) == PHRASES_A_NOMBRES:
+            break
+        if par_texte[passage.texte.cle] < PAR_TEXTE and passage.fr not in {tire.fr for tire in tires}:
+            par_texte[passage.texte.cle] += 1
+            tires.append(passage)
+    return sorted(tires, key=lambda passage: (TEXTES_RETENUS.index(passage.texte), _rang(passage.article),
+                                              passage.alinea))
+
+
+def convient_pour_les_nombres(fr: str) -> bool:
+    """Une phrase ordinaire avec au moins un nombre entier, sans montant à séparateurs (« 500.000 »)."""
+    if not (70 <= len(fr) <= 330) or not fr.endswith(".") or not fr[0].isupper() or _PRONOM.match(fr):
+        return False
+    if any(signe in fr for signe in "\"“”«»…") or ".." in fr or re.search(r"\d[.,]\d", fr):
+        return False
+    return bool(re.search(r"\d", fr)) and len(re.findall(r"[.!?](?=\s|$)", fr)) <= 2
+
+
+def ecrire_les_nombres(passages: list[Passage], fichier: pathlib.Path = NOMBRES) -> None:
+    with fichier.open("w", encoding="utf-8", newline="") as flux:
+        sortie = csv.writer(flux, delimiter=";", lineterminator="\n")
+        sortie.writerow(["numero", "texte", "article", "fr"])
+        for numero, passage in enumerate(passages, 1):
+            sortie.writerow([numero, f"{passage.texte.nom} ({passage.texte.reference})",
+                             f"art. {passage.article}, alinéa {passage.alinea}", passage.fr])
+
+
 def ecrire(passages: list[Passage], fichier: pathlib.Path = CORPUS) -> None:
     with fichier.open("w", encoding="utf-8", newline="") as flux:
         sortie = csv.writer(flux, delimiter=";", lineterminator="\n")
@@ -472,6 +521,9 @@ def main(arguments: list[str] | None = None) -> int:
         return 0
     ecrire(passages)
     print(f"{len(passages)} passages écrits dans {CORPUS.relative_to(ICI.parents[1])}")
+    a_nombres = phrases_a_nombres(deja_prises=frozenset(passage.fr for passage in passages))
+    ecrire_les_nombres(a_nombres)
+    print(f"{len(a_nombres)} phrases à nombres écrites dans {NOMBRES.relative_to(ICI.parents[1])}")
     return 0
 
 
