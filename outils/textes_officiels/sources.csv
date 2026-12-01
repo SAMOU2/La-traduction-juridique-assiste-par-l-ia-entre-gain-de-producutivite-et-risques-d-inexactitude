@@ -1,0 +1,17 @@
+cle;langue;titre;adresse;texte_entier
+code_civil;fr;Code civil;https://www.joradp.dz/TRV/FCivil.pdf;oui
+code_civil;ar;القانون المدني;https://www.joradp.dz/TRV/ACivil.pdf;oui
+code_famille;fr;Code de la famille;https://www.joradp.dz/TRV/FFam.pdf;oui
+code_famille;ar;قانون الأسرة;https://www.joradp.dz/TRV/AFam.pdf;oui
+code_penal;fr;Code pénal;https://www.joradp.dz/TRV/FPenal.pdf;non
+code_penal;ar;قانون العقوبات;https://www.joradp.dz/TRV/APenal.pdf;non
+code_commerce;fr;Code de commerce;https://www.joradp.dz/TRV/FCom.pdf;non
+code_commerce;ar;القانون التجاري;https://www.joradp.dz/TRV/ACom.pdf;non
+procedure_civile;fr;Code de procédure civile et administrative;https://www.joradp.dz/TRV/FPCivil.pdf;non
+procedure_civile;ar;قانون الإجراءات المدنية والإدارية;https://www.joradp.dz/TRV/APCivil.pdf;non
+procedure_penale;fr;Code de procédure pénale;https://www.joradp.dz/TRV/FPPenal.pdf;non
+procedure_penale;ar;قانون الإجراءات الجزائية;https://www.joradp.dz/TRV/APPenal.pdf;non
+constitution;fr;Constitution;https://www.joradp.dz/TRV/FConsti.pdf;non
+constitution;ar;الدستور;https://www.joradp.dz/TRV/AConsti.pdf;non
+nationalite;fr;Code de la nationalité;https://www.joradp.dz/TRV/FNat.pdf;non
+nationalite;ar;قانون الجنسية;https://www.joradp.dz/TRV/ANat.pdf;non
