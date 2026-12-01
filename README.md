@@ -460,6 +460,7 @@ Windows, avec la version 0.5.3 : elle montre l'ancienne fiche, à cinq colonnes.
 | Message au service informatique | Fait : l'application prépare le message, le logiciel de messagerie de l'ordinateur l'envoie. L'adresse du service est à saisir dans « Paramètres ». |
 | Liaison avec un service d'intelligence artificielle en ligne | Essayée dans la version 0.6, **retirée dans la version 0.7** : voir [L'essai d'un service d'IA (version 0.6)](#lessai-dun-service-dia-version-06). L'application ne se connecte à rien. |
 | Installeur pour Windows (fichier `.msi`) | Fait (version 0.5.3) : voir [Installation](#installation). Il est fabriqué et essayé automatiquement sur une machine Windows. **Personne ne l'a encore installé à la main** : voir les [limites connues](#limites-connues). |
+| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026) : les 808 tests réussissent sur les deux systèmes. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
 
 ### Installation
 
@@ -1783,6 +1784,8 @@ Depuis la version 0.16, le script s'arrête si le fichier CSV n'a pas la colonne
 ```
 main.py                      lance l'application
 requirements.txt             bibliothèques nécessaires
+requirements-dev.txt         bibliothèques nécessaires aux tests
+.gitattributes               fins de ligne des fichiers de texte : les mêmes sur tous les systèmes
 donnees/
   glossaire_juridique.csv    glossaire d'exemple (5 000 entrées)
 traducteur/
@@ -1826,8 +1829,11 @@ outils/
     publier.py               publication de l'installeur sur la page « Releases »
     requirements.txt         outils de fabrication, avec leurs versions
   maquette/                  script qui dessine la proposition d'interface
+  tests/
+    verifier.py              lance les tests sur les machines de GitHub et écrit le résultat en clair
 .github/workflows/
   installeur.yml             fabrication automatique de l'installeur sur une machine Windows de GitHub
+  tests.yml                  tests automatiques, à chaque envoi de code, sous Windows et sous Linux
 tests/                       tests automatiques
   donnees/                   petit glossaire de 40 entrées réservé aux tests
 docs/                        captures d'écran
@@ -1847,11 +1853,53 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-Les 774 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
+Les 808 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
 40 entrées (`tests/donnees/glossaire_essai.csv`), pour que leurs résultats ne dépendent pas du
 contenu du glossaire fourni. Les tests de `tests/test_glossaire_fourni.py` portent sur ce
 dernier : ils contiennent des nombres (5 000 entrées, 70 résultats pour « contrat ») à mettre
 à jour quand il est enrichi.
+
+**Depuis le 1er décembre 2026, GitHub lance ces tests à chaque envoi de code, sur deux
+machines** (fichier `.github/workflows/tests.yml`) :
+
+| Machine | Système | Python | Police des textes |
+| --- | --- | --- | --- |
+| Windows | Windows Server 2025, de la même famille que Windows 11 | 3.13 | Segoe UI |
+| Linux | Ubuntu 24.04 | 3.11 | DejaVu Sans |
+
+La machine Windows et son Python sont ceux qui fabriquent l'installeur. Sur les deux machines,
+Qt (PySide6 6.11.3) est celui de l'installeur. Une coche verte ou une croix rouge s'affiche à
+côté de chaque commit ; le détail est dans l'onglet « Actions » du dépôt, sous « Tests ». Le
+1er décembre 2026, les 808 tests ont réussi sur les deux machines (commit `59d7992`) : en
+2 min 43 s sous Windows, en 2 min 53 s sous Linux.
+
+Sur ces machines, le script `outils/tests/verifier.py` lance pytest, puis écrit le résultat en
+clair : combien de tests, lesquels ont échoué, sur quel système, avec quelle police. Il échoue
+aussi quand un test est ignoré (sur ces machines, tout doit s'exécuter), quand les tests ne
+vont pas au bout et quand ils durent plus de 25 minutes. Les 29 tests de
+`tests/test_outil_tests.py` portent sur ce script ; quatre d'entre eux le lancent pour de bon.
+
+Trois réglages de `tests/conftest.py` font que le résultat ne dépend ni du système, ni du test
+précédent. Les 5 tests de `tests/test_reglages_des_tests.py` les surveillent.
+
+- **Les polices.** Sous Windows, sans écran, Qt ne trouve aucune police : chaque lettre devient
+  un carré. Les tests lui indiquent le dossier des polices de Windows, et ils écrivent avec
+  Segoe UI en corps 9, la police que l'application installée reçoit de Windows. Mesuré sur la
+  machine de GitHub : le mot « contrat » y a la même largeur (38 points) et une ligne la même
+  hauteur (16 points) que sur l'écran de Windows. Rien d'autre n'a été comparé.
+- **Le lissage des caractères.** La machine Linux de GitHub lisse les caractères en couleurs :
+  les lettres sont bordées de points orange et bleus, que deux tests prenaient pour un signe
+  orange et pour un contour bleu. Les tests demandent un lissage en gris.
+- **Les fenêtres oubliées.** Après chaque test, les fenêtres qu'il a laissées à l'écran sont
+  retirées. Sans cela, un test qui échoue avant de fermer sa fenêtre fait échouer les
+  suivants : leur pointeur simulé désigne la fenêtre oubliée.
+
+**Ce que le premier passage sous Windows a montré.** 794 tests sur 803 ont réussi, 9 ont
+échoué. Un seul échec avait une cause propre : la police de Windows est plus étroite que celle
+de Linux, et un terme que le test de la roue croyait trop long pour le centre y tient en trois
+lignes. Les huit autres venaient de la fenêtre que ce test n'avait pas fermée. Sous Linux, sur
+la machine de GitHub, deux tests ont échoué à cause du lissage en couleurs. **Les onze échecs
+venaient des tests : le code de l'application n'a pas changé.**
 
 Ces tests demandent que chacune des 1 000 premières entrées du glossaire fourni ait une
 phrase d'exemple, et que chaque phrase ait une source ou la mention « à vérifier ». Pour les
@@ -1916,8 +1964,8 @@ réseau, que l'application ne charge pas et que l'installeur n'emporte pas.
 Trois tests de `tests/test_application.py` vérifient qu'à son ouverture, l'application efface
 les réglages laissés par la version 0.6 et garde les autres.
 
-Un test de `tests/test_documents.py` relit un fichier Word avec la bibliothèque `python-docx` :
-si elle n'est pas installée, il est ignoré.
+Un test de `tests/test_documents.py` relit un fichier Word avec la bibliothèque `python-docx`,
+installée avec `requirements-dev.txt` depuis le 1er décembre 2026. Sans elle, il est ignoré.
 
 ### Fabrication de l'installeur Windows
 
@@ -1992,14 +2040,23 @@ long. Cette fabrication n'a été faite que sur la machine de GitHub.
 
 ### Limites connues
 
-- **Systèmes essayés.** Les tests ont été exécutés sous Linux, sans écran, avec Python 3.11
-  (PySide6 6.7 et 6.11) et Python 3.15 (PySide6 6.12). Aucun test n'a été exécuté sous Windows ni
-  sous macOS. Depuis la version 0.5, ils n'ont été exécutés qu'avec Python 3.11 et PySide6 6.11.
-  Les captures de cette page ont été produites sans écran, sauf celle de l'application
-  installée. Sous Windows, l'application n'a été lancée que par le contrôle automatique de
-  l'installeur (Windows Server 2025, Python 3.13, PySide6 6.11). **L'application n'a pas été
-  regardée sur un écran réel pendant sa mise au point** : l'animation de l'écran de démarrage,
-  la barre latérale et les écrans de la version 0.10 sont à regarder sous Windows.
+- **Systèmes essayés.** Depuis le 1er décembre 2026, les tests s'exécutent à chaque envoi de
+  code sous Windows (Windows Server 2025, Python 3.13) et sous Linux (Ubuntu 24.04,
+  Python 3.11), avec PySide6 6.11 : voir [Tests](#tests). Avant cette date, ils n'avaient été
+  exécutés que sous Linux : avec Python 3.11 (PySide6 6.7 et 6.11) et Python 3.15
+  (PySide6 6.12), puis, depuis la version 0.5, avec Python 3.11 et PySide6 6.11 seulement.
+  - Aucun test n'a été exécuté sous Windows 10 ni sous macOS.
+  - Sous Windows aussi, les tests s'exécutent **sans écran**. Qt y dessine les caractères avec
+    son propre outil, et non avec celui de Windows : les textes ont la police de Windows, mais
+    leur dessin peut différer d'un point à l'autre. Les tests ne regardent pas l'aspect des
+    écrans.
+  - Les captures de cette page ont été produites sans écran, sauf celle de l'application
+    installée.
+  - Avec un écran, sous Windows, l'application n'a été lancée que par le contrôle automatique
+    de l'installeur (Windows Server 2025, Python 3.13, PySide6 6.11).
+  - **L'application n'a pas été regardée sur un écran réel pendant sa mise au point** :
+    l'animation de l'écran de démarrage, la barre latérale et les écrans de la version 0.10
+    sont à regarder sous Windows.
 - **Écrans de la version 0.10.** La fiche à deux colonnes, le menu « Plus de détails » et la
   liste des termes de l'écran « Texte » ont été vérifiés de deux façons : par les tests, qui
   mesurent la place des éléments, et sur des captures faites sous Linux, sans écran, à
@@ -2027,6 +2084,14 @@ long. Cette fabrication n'a été faite que sur la machine de GitHub.
     autre antivirus, ou une mise à jour de Defender, peut réagir autrement.
   - Il installe l'application pour le seul compte Windows qui le lance, et seulement sous
     Windows 64 bits.
+  - Sur la machine de fabrication, Git remplaçait les fins de ligne des fichiers de texte par
+    celles de Windows (réglage `core.autocrlf`, constaté le 1er décembre 2026). Les installeurs
+    fabriqués avant cette date contiennent donc, selon toute vraisemblance, le glossaire fourni
+    avec les fins de ligne de Windows ; ce n'a pas été vérifié dans un installeur. Aucun effet
+    n'est connu : sur une copie du projet aux fins de ligne de Windows, essayée sous Linux, un
+    seul des 774 tests échoue, celui qui contrôle les octets du fichier du glossaire. Depuis,
+    le fichier `.gitattributes` garde partout les fins de ligne du dépôt. La version d'essai
+    0.17.0 a été refabriquée ainsi le 1er décembre 2026 : ses vérifications ont réussi.
   - Dans l'application installée, le glossaire fourni est rangé dans
     `AppData\Local\Programs\Traducteur juridique\_internal\donnees`, un dossier que Windows
     ne montre pas d'habitude. Pour le compléter, il est plus simple de télécharger le fichier
@@ -2035,8 +2100,9 @@ long. Cette fabrication n'a été faite que sur la machine de GitHub.
 - **Réglages laissés par la version 0.6.** La version 0.7 les efface à sa première ouverture,
   clé d'accès comprise : voir
   [L'essai d'un service d'IA (version 0.6)](#lessai-dun-service-dia-version-06).
-  - Les tests le vérifient sous Linux, où les réglages sont dans un fichier.
-  - Sous Windows, ils sont dans le registre de l'utilisateur
+  - Les tests le vérifient avec des réglages rangés dans un fichier, sous Windows comme sous
+    Linux.
+  - Sous Windows, l'application range ses réglages dans le registre de l'utilisateur
     (`HKEY_CURRENT_USER\Software\TraducteurJuridique`). La fabrication de l'installeur y
     essaie l'effacement, avec le code de l'application lancé par Python, et ne publie
     l'installeur que si cet essai réussit : voir

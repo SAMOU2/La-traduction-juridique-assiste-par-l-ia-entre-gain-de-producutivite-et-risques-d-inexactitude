@@ -7,8 +7,10 @@ mis à jour à chaque étape : une case cochée, c'est une chose faite et vérif
 **Le but.** Une IA traduit le texte entier. Le glossaire contrôle les termes. L'application
 montre ce qu'il faut relire. La personne qui traduit décide.
 
-**Où on en est (1er décembre 2026).** Rien n'est commencé. La prochaine chose à faire est
-l'étape 1.
+**Où on en est (1er décembre 2026).** L'étape 1 est commencée. Une chose est faite : à chaque
+envoi de code, les tests s'exécutent sous Windows et sous Linux, et ils réussissent. Il reste
+vos essais de la version 0.17.0 sur un vrai ordinateur, la clé de NVIDIA à supprimer, votre
+décision sur la version 0.6.0, puis la fusion de la version 0.17 dans `main`.
 
 **Pour lancer une étape**, il suffit d'écrire à l'assistant : « étape 1 », « étape 2 »…
 
@@ -45,7 +47,7 @@ Quatre choses manquent pour de vrais utilisateurs :
 3. **Personne n'a regardé l'application sur un vrai écran**, à la connaissance de l'assistant,
    ni lancé l'installeur à la main. Si vous l'avez fait, dites-le : l'étape 1 sera plus courte.
 4. **Les tests ne s'exécutent que sous Linux.** Sous Windows, seul le contrôle automatique de
-   l'installeur s'exécute.
+   l'installeur s'exécute. *Corrigé le 1er décembre 2026 : voir l'étape 1.*
 
 ## Ce que contient la version 1.0
 
@@ -121,7 +123,10 @@ Vous :
 L'assistant :
 
 - [ ] Corriger ce que vos essais montrent.
-- [ ] Faire exécuter les tests sous Windows, automatiquement, à chaque envoi de code.
+- [x] Faire exécuter les tests sous Windows, automatiquement, à chaque envoi de code.
+      Fait le 1er décembre 2026 : les 808 tests réussissent sous Windows et sous Linux. Sous
+      Windows, 9 tests échouaient au premier passage ; la cause était dans les tests, pas dans
+      l'application. Détail dans le [README](README.md#tests).
 - [ ] Ouvrir la demande de fusion (PR) de la version 0.17 quand vous le demandez.
 
 Les dix essais :
@@ -341,7 +346,7 @@ Ensuite : demande de fusion, fusion dans `main`, publication de `v1.0.0`.
 1. **Une étape à la fois.** Chaque changement visible à l'écran se termine par un installeur
    d'essai, que vous essayez sur un vrai ordinateur avant la fusion.
 2. **`main` reste toujours installable.** Tout passe par une demande de fusion (PR), et les
-   tests doivent passer.
+   tests doivent passer : sur GitHub, une coche verte s'affiche alors à côté du commit.
 3. **Aucune clé** dans le dépôt, dans la conversation ou sur une capture d'écran.
 4. **Rien n'est dit « vérifié » sans preuve.** Ce qu'une IA a écrit ou traduit est marqué.
 5. **En cas de retard**, on retire une ligne de la liste « Si le temps le permet », jamais une

@@ -141,8 +141,8 @@ def application(record_testsuite_property):
     theme.appliquer(application)
     police = application.font()
     if sys.platform == "win32" and application.platformName() == "offscreen":
-        # Sans écran, Qt prend la première police du dossier de Windows (Arial). Les tests mesurent les textes avec
-        # la police que l'application installée reçoit de Windows : Segoe UI, en corps 9.
+        # Sans écran, Qt écrit avec Arial (constaté sur la machine Windows de GitHub). Les tests mesurent les
+        # textes avec la police que l'application installée reçoit de Windows : Segoe UI, en corps 9.
         police = QFont("Segoe UI", 9)
     # Certains systèmes lissent les caractères en couleurs (un tiers de point à la fois) : chaque lettre est alors
     # bordée de points orange et bleus, que les tests qui comptent les points d'une couleur prendraient pour un
