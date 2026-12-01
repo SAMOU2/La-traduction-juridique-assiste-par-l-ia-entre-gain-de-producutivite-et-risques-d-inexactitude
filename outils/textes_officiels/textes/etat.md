@@ -1,252 +1,152 @@
 # Textes officiels : ce que le téléchargement a donné
 
-Passage du 2026-12-01 19:52 (temps universel).
+Passage du 2026-12-01 19:58 (temps universel).
 
 | Texte | Langue | État | Pages | Sans texte | Lettres arabes | Formes de présentation | Lettres latines | Inconnus | Octets |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Page d'accueil du site du Journal officiel | fr | reçu, mais ce n'est pas un PDF (HTTP 200) |  |  |  |  |  |  | 998 |
-| Code civil | fr | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| القانون المدني | ar | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| Code de la famille | fr | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| قانون الأسرة | ar | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| Code pénal | fr | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| قانون العقوبات | ar | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| Code de commerce | fr | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| القانون التجاري | ar | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| Code de procédure civile et administrative | fr | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| قانون الإجراءات المدنية والإدارية | ar | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| Code de procédure pénale | fr | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| قانون الإجراءات الجزائية | ar | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| Constitution | fr | texte tiré (HTTP 200) | 46 | 0 | 720 | 0 | 87717 | 0 | 234925 |
-| الدستور | ar | texte tiré (HTTP 200) | 44 | 0 | 56776 | 3818 | 0 | 0 | 356228 |
-| Code de la nationalité | fr | non reçu (HTTP 404) |  |  |  |  |  |  |  |
-| قانون الجنسية | ar | non reçu (HTTP 404) |  |  |  |  |  |  |  |
+| Liste des journaux officiels de 2026 (page du site) | fr | reçu, mais ce n'est pas un PDF (HTTP 200) |  |  |  |  |  |  | 28970 |
+| Constitution (Journal officiel n° 82 du 30 décembre 2020) | fr | texte tiré (HTTP 200) | 46 | 0 | 720 | 0 | 87717 | 0 | 234925 |
+| الدستور (الجريدة الرسمية، العدد 82، 30 ديسمبر 2020) | ar | texte tiré (HTTP 200) | 44 | 0 | 56776 | 3818 | 0 | 0 | 356228 |
+| Journal officiel n° 44 du 26 juin 2005 (loi n° 05-10 modifiant le Code civil) | fr | texte tiré (HTTP 200) | 32 | 0 | 0 | 0 | 96110 | 0 | 117313 |
+| الجريدة الرسمية، العدد 44، 26 يونيو 2005 (القانون رقم 05-10 المعدل للقانون المدني) | ar | texte tiré (HTTP 200) | 39 | 0 | 0 | 0 | 44649 | 0 | 291280 |
+| Journal officiel n° 31 du 13 mai 2007 (loi n° 07-05 modifiant le Code civil) | fr | texte tiré (HTTP 200) | 19 | 0 | 0 | 0 | 63952 | 0 | 288541 |
+| الجريدة الرسمية، العدد 31، 13 مايو 2007 (القانون رقم 07-05 المعدل للقانون المدني) | ar | texte tiré (HTTP 200) | 23 | 0 | 30162 | 37084 | 2345 | 0 | 362438 |
+| Journal officiel n° 21 du 23 avril 2008 (loi n° 08-09, Code de procédure civile et administrative) | fr | texte tiré (HTTP 200) | 83 | 0 | 0 | 0 | 294529 | 0 | 493009 |
+| الجريدة الرسمية، العدد 21، 23 أبريل 2008 (القانون رقم 08-09، قانون الإجراءات المدنية والإدارية) | ar | texte tiré (HTTP 200) | 95 | 0 | 119144 | 160790 | 7774 | 0 | 935607 |
+| Journal officiel n° 15 du 27 février 2005 (ordonnance n° 05-02 modifiant le Code de la famille) | fr | texte tiré (HTTP 200) | 24 | 0 | 0 | 0 | 78814 | 0 | 97136 |
+| الجريدة الرسمية، العدد 15، 27 فبراير 2005 (الأمر رقم 05-02 المعدل لقانون الأسرة) | ar | texte tiré (HTTP 200) | 28 | 0 | 0 | 0 | 37961 | 0 | 250946 |
+| Journal officiel n° 34 du 10 juin 2018 (loi n° 18-07, données à caractère personnel) | fr | texte tiré (HTTP 200) | 28 | 0 | 225 | 12 | 91546 | 0 | 268897 |
+| الجريدة الرسمية، العدد 34، 10 يونيو 2018 (القانون رقم 18-07، المعطيات ذات الطابع الشخصي) | ar | texte tiré (HTTP 200) | 32 | 0 | 66856 | 4416 | 37 | 1 | 450786 |
 
-## Page d'accueil du site du Journal officiel (fr)
+## Liste des journaux officiels de 2026 (page du site) (fr)
 
-- Adresse : <https://www.joradp.dz/HFR/Index.htm>
-- État : reçu, mais ce n'est pas un PDF (HTTP 200), en 47.4 s
-- Empreinte SHA-256 du fichier reçu : `2948242fb3204dc1250c2abf894399a8a7dbb9ce13afaa721063ac32a95a08f2`
+- Adresse : <https://www.joradp.dz/JRN/ZF2026.htm>
+- État : reçu, mais ce n'est pas un PDF (HTTP 200), en 21.9 s
+- Empreinte SHA-256 du fichier reçu : `2c562c27c5c71afc77be522e969a1de6ce7228c5f18df2fd8769f7b71fbdd7f8`
 
-## Code civil (fr)
-
-- Adresse : <https://www.joradp.dz/TRV/FCivil.pdf>
-- État : non reçu (HTTP 404), en 2.9 s
-
-## القانون المدني (ar)
-
-- Adresse : <https://www.joradp.dz/TRV/ACivil.pdf>
-- État : non reçu (HTTP 404), en 47.6 s
-
-## Code de la famille (fr)
-
-- Adresse : <https://www.joradp.dz/TRV/FFam.pdf>
-- État : non reçu (HTTP 404), en 46.8 s
-
-## قانون الأسرة (ar)
-
-- Adresse : <https://www.joradp.dz/TRV/AFam.pdf>
-- État : non reçu (HTTP 404), en 47.0 s
-
-## Code pénal (fr)
-
-- Adresse : <https://www.joradp.dz/TRV/FPenal.pdf>
-- État : non reçu (HTTP 404), en 1.9 s
-
-## قانون العقوبات (ar)
-
-- Adresse : <https://www.joradp.dz/TRV/APenal.pdf>
-- État : non reçu (HTTP 404), en 5.3 s
-
-## Code de commerce (fr)
-
-- Adresse : <https://www.joradp.dz/TRV/FCom.pdf>
-- État : non reçu (HTTP 404), en 1.2 s
-
-## القانون التجاري (ar)
-
-- Adresse : <https://www.joradp.dz/TRV/ACom.pdf>
-- État : non reçu (HTTP 404), en 2.2 s
-
-## Code de procédure civile et administrative (fr)
-
-- Adresse : <https://www.joradp.dz/TRV/FPCivil.pdf>
-- État : non reçu (HTTP 404), en 46.2 s
-
-## قانون الإجراءات المدنية والإدارية (ar)
-
-- Adresse : <https://www.joradp.dz/TRV/APCivil.pdf>
-- État : non reçu (HTTP 404), en 46.1 s
-
-## Code de procédure pénale (fr)
-
-- Adresse : <https://www.joradp.dz/TRV/FPPenal.pdf>
-- État : non reçu (HTTP 404), en 47.9 s
-
-## قانون الإجراءات الجزائية (ar)
-
-- Adresse : <https://www.joradp.dz/TRV/APPenal.pdf>
-- État : non reçu (HTTP 404), en 2.6 s
-
-## Constitution (fr)
+## Constitution (Journal officiel n° 82 du 30 décembre 2020) (fr)
 
 - Adresse : <https://www.joradp.dz/TRV/FConsti.pdf>
-- État : texte tiré (HTTP 200), en 47.6 s
+- État : texte tiré (HTTP 200), en 24.0 s
 - Empreinte SHA-256 du fichier reçu : `5135a33b772e94612f52b61fe331d580ffb3b80bf5f7e71018ba7a4edc30c798`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20210102154107+01'00'
 - images : 1
 - Polices : HORRNL+Times-Bold (Type1, sans encodage) × 46 ; XHQCZK+Times-Roman (Type1, sans encodage) × 46 ; AZTKEO+Times-Italic (Type1, sans encodage) × 4 ; UBQMKM+DamascusSemiBold (Type1, sans encodage) × 2 ; TURZKR+GeezaSGG-Bold (Type1, sans encodage) × 2
 
-```text
-=== page 1 ===
-19
-JOURNAL OFFICIEL DE LA REPUBLIQUE ALGERIENNE N° 82
-15 Joumada El Oula 1442
-30 décembre 2020
-Art. 75. — Les libertés académiques et la liberté de recherche scientifique sont garanties. 
-L'Etat œuvre à la promotion et à la valorisation de la recherche scientifique au service du
-développement durable de la Nation.
-Art. 76. — Le droit à la culture est garanti.
-Toute personne a un droit égal d’accès à la culture. 
-L'Etat protège le patrimoine culturel national matériel et immatériel et œuvre à sa sauvegarde.
-Art. 77. — Tout citoyen a le droit de présenter à l’administration, individuellement ou
-collectivement, des pétitions aux fins d’exposer des questions d’intérêt général ou des atteintes à
-ses droits fondamentaux. 
-L’administration concernée doit informer les pétitionnaires, dans un délai raisonnable, des suites
-réservées à leurs demandes.
-CHAPITRE 2
-DES DEVOIRS
-Art. 78. — Nul n'est censé ignorer la loi. 
-Les lois et les règlements ne sont opposables qu’après leur publication par les voies officielles.
-Toute personne est tenue de respecter la Constitution et de se conformer aux lois de la
-République.
-Art. 79. — Tout citoyen a le devoir de protéger et de sauvegarder l'indépendance du pays, sa
-souveraineté et l'intégrité de son territoire national, l'unité de son peuple, ainsi que tous les attributs
-de l'Etat.
-La trahison, l'espionnage, le passage à l'ennemi, ainsi que toutes les infractions commises au
-préjudice de la sécurité de l'Etat, sont réprimés avec toute la rigueur de la loi.
-Art. 80. — Tout citoyen doit remplir loyalement ses obligations vis-à-vis de la collectivité
-nationale.
-L'engagement du citoyen envers la Patrie et l'obligation de contribuer à sa défense constituent
-des devoirs sacrés et permanents.
-L'Etat garantit le respect des symboles de la Révolution, la mémoire des chouhada et la dignité
-de leurs ayants droit et des moudjahidine.
-L’Etat œuvre à la promotion de l'écriture de l'histoire de la Nation et de son enseignement aux
-jeunes générations.
-Art. 81. — L'ensemble des libertés de chaque citoyen s'exerce dans le respect des droits reconnus
-à autrui par la Constitution, particulièrement dans le respect du droit à l'honneur, à la vie privée,
-à la protection de la famille et à celle de l'enfance et de la jeunesse.
-
-=== page 2 ===
-20
-JOURNAL OFFICIEL DE LA REPUBLIQUE ALGERIENNE N° 82
-15 Joumda El Oula 1442
-30 décembre 2020
-Art. 82. — Nul impôt ne peut être institué qu'en vertu de la loi.
-Les contribuables sont égaux devant l'impôt. La loi détermine les cas et les conditions
-d’exonération fiscale totale ou partielle.
-L’impôt est un devoir citoyen.
-Nul impôt, contribution, taxe ou droit d'aucune sorte, ne peut être institué avec effet rétroactif.
-Toute action visant à contourner l'égalité des contribuables devant l'impôt constitue une atteinte
-aux intérêts de la collectivité nationale.
-La loi sanctionne l'évasion et la fraude fiscales.
-Art. 83. — Tout citoyen a le devoir de protéger la propriété publique et les intérê
-```
-
-## الدستور (ar)
+## الدستور (الجريدة الرسمية، العدد 82، 30 ديسمبر 2020) (ar)
 
 - Adresse : <https://www.joradp.dz/TRV/AConsti.pdf>
-- État : texte tiré (HTTP 200), en 50.7 s
+- État : texte tiré (HTTP 200), en 28.2 s
 - Empreinte SHA-256 du fichier reçu : `6b4914ae40e3f5778e392f498e5423f08863c25ce3674ac812ea1c540a2c231f`
 - producteur : Acrobat Distiller 6.0.0 pour Macintosh
 - date : D:20210102154047+01'00'
 - images : 1
 - Polices : AQDEFB+GeezaSGG-Regular (Type1, sans encodage) × 44 ; EIRNBP+GeezaSGG-Bold (Type1, sans encodage) × 44 ; MDUSIO+Times-Bold (Type1, sans encodage) × 44 ; PRMRLD+KufiBoldSGGAlgerie (Type1, sans encodage) × 2 ; NXFKIJ+DamascusSemiBold (Type1, sans encodage) × 2
 
-```text
-=== page 1 ===
-18اﳉريدة الرسميّة للجمهوريّة اﳉزائريّة / العدد  2٨
-٥١ جمادى اﻷوﱃ عام 2٤٤١ هـ
-٠٣ ديسمبر سنة ٠2٠2م
-اﳌـــــادة 2
-7
-: تعمـــل الدولــة عــﲆ ضمــان إدمــاج الفئات اﶈرومــة ذات اﻻحتياجــات اﳋاصـــة ﰲ
-اﳊياة اﻻجتماعية.
-يحدد القانون شروط وكيفيات تطبيق هذا اﳊكم.
-اﳌـــــادة ٣7
-: تسهر الدولة عﲆ توفير الوسائل اﳌؤسساتية واﳌادية الكفيلة بتنمية قدرات
-الشباب، وﲢفيز طاقاتهم اﻹبداعية.
-تشجع الدولة الشباب عﲆ اﳌشاركة ﰲ اﳊياة السياسية.
-ﲢمي الدولة الشباب من اﻵفات اﻻجتماعية.
-يحدد القانون شروط تطبيق هذه اﳌادة.
-اﳌـــــادة ٤7
-: حرية اﻹبداع الفكري، ﲟا ﰲ ذلك أبعاده العلمية والفنية، مضمونة.
-ﻻ يمكن تقييد هذه اﳊرية إﻻّ عند اﳌساس بكرامة اﻷشخاص أو باﳌصالح العليا لﻸمة أو القيم
-والثوابت الوطنية.
-يحمي القانون اﳊقوق اﳌترتبة عﲆ اﻹبداع الفكري.
-ﰲ حالة نقل اﳊقوق الناجمة عن اﻹبداع الفكري، يمكن للدولة ﳑارسة حق الشفعة ﳊماية
-اﳌصلحة العامة.    
-اﳌـــــادة ٥7
-: اﳊريات اﻷكاديمية وحرية البحث العلمي مضمونة. 
-تعمل الدولة عﲆ ترقية البحث العلمي وتثمينه خدمة للتنمية اﳌستدامة لﻸمة.
-اﳌـــــادة 6
-7
-: اﳊق ﰲ الثقافة مضمون. 
-لكل شخص اﳊق ﰲ الثقافة بشكل متساوٍ مع اﻵخرين. 
-ﲢمي الدولة التراث الثقاﰲ الوطني اﳌادي وغير اﳌادي، وتعمل عﲆ اﳊفاظ عليه. 
-اﳌـــــادة 7
-7
-: لكل مواطن اﳊق ﰲ تقدﱘ ملتمسات إﱃ اﻹدارة، بشكل فردي أو جماعي، لطرح
-انشغاﻻت تتعلق باﳌصلحة العامة أو بتصرفات ماسة بحقوقه اﻷساسية.
-يتعيّن عﲆ اﻹدارة اﳌعنية الرد عﲆ اﳌلتمسات ﰲ أجل معقول.
-الفصــــــــــــل الثانـــــــــــي
-الواجبـــــــات
-اﳌـــــادة ٨7
-: ﻻ يعذر أحد بجهل القانون. 
-ﻻ يُحتج بالقوانﲔ والتنظيمات إﻻّ بعد نشرها بالطرق الرسمية.
-يجب عﲆ كلّ شخص أن يحترم الدّستور، وأن يمتثل لقوانﲔ اﳉمهوريّة.
-اﳌـــــادة ٩7
-: يـــجــب عــﲆ كـلّ مـواطــن أن يــحــمـي ويــصون اســتقﻼل البــﻼد وســيـادتهــا وسﻼمة
-ترابها الوطنيّ ووحدة شعبها وجميع رموز الدّولة. 
-يعاقــب القانــون بكلّ صرامـــة عﲆ اﳋيانة والتجـــــسّس والوﻻء للعـــدوّ، وعﲆ جميع اﳉرائم
-اﳌرتكَبة ضدّ أمن الدّولة.
+## Journal officiel n° 44 du 26 juin 2005 (loi n° 05-10 modifiant le Code civil) (fr)
 
-=== page 2 ===
-19اﳉريدة الرسميّة للجمهوريّة اﳉزائريّة / العدد  2٨
-٥١ جمادى اﻷوﱃ عام 2٤٤١ هـ
-٠٣ ديسمبر سنة ٠2٠2م
-اﳌـــــادة ٠٨ : عﲆ كلّ مواطن أن يؤدّي بإخﻼص واجباته ﲡاه اﳌجموعة الوطنيّة. 
-التزام اﳌواطن إزاء الوطن وإجباريّة اﳌشاركة ﰲ الدّفاع عنه، واجبان مقدّسان دائمان.
-تضمن الدّولة احترام رموز الثّورة، وأرواح الشّهداء، وكرامة ذويهم، واﳌجاهدين.
-تعمل الدولة عﲆ ترقية كتابة تاريخ  اﻷمة وتعليمه لﻸجيال الناشئة.  
-اﳌـــــادة ١٨ : يمارس كل شخص جميع اﳊرّيات ﰲ إطار احترام اﳊقوق اﳌعترَف بها للغير ﰲ
-الـدّستور، ﻻسـيّـما منها احـتـرام الـحـق ﰲ الـشّرف، واﳊياة اﳋاصّة، وحماية اﻷسرة والطفولة
-والشّباب. 
-اﳌـــــادة 2٨ : ﻻ تُحدَث أيّة ضريبة إﻻّ ﲟقتضى القانون.
-كل اﳌكلفﲔ بالضريبة متساوون أمام الضريبة، ويحدد القانون حاﻻت وشروط اﻹعفاء الكﲇ
-أو اﳉزئي منها.
-الضريبة من واجبات اﳌواطنة.
-ﻻ ﲢدث بأثر رجعي، أية ضريبة، أو جباية، أو رسم، أو أي حق كيفما كان نوعه.
-كل فعل يهدف إﱃ التحايل عﲆ مبدأ اﳌساواة بﲔ اﳌكلفﲔ بالضريبة، يعد مساسا ﲟصالح
-اﳌجموعة الوطنية.
-يعاقب القانون عﲆ التهرب والغش الضريبي.
-اﳌـــــادة ٣٨ : يــجــب عـــﲆ كـــل مــواطــن أن يــحــمـــي اﳌــلــكـيــة العــامــة ومــصالـــح اﳌجـموعـــة
-الوطنية، وأن يحترم ملكية الغير.
-البــــــــــاب الثالـــــــث
-تنظيم السلطات والفصل بينها 
-الفـصــــــــل اﻷول
-رئيس اﳉمهورية
-اﳌـــــا
-```
+- Adresse : <https://www.joradp.dz/FTP/jo-francais/2005/F2005044.pdf>
+- État : texte tiré (HTTP 200), en 8.0 s
+- Empreinte SHA-256 du fichier reçu : `af806c40263f27879e8a3442abbbefe3e8096a14191949b7ad7e999c24a7326a`
+- producteur : Acrobat Distiller 4.05 for Macintosh
+- date : D:19040119231358Z
+- images : 2
+- Polices : Times-Roman (Type1, MacRomanEncoding) × 32 ; Times-Bold (Type1, MacRomanEncoding) × 32 ; Symbol (Type1, sans encodage) × 32 ; Times-Italic (Type1, MacRomanEncoding) × 26 ; ZapfDingbats (Type1, sans encodage) × 3
 
-## Code de la nationalité (fr)
+## الجريدة الرسمية، العدد 44، 26 يونيو 2005 (القانون رقم 05-10 المعدل للقانون المدني) (ar)
 
-- Adresse : <https://www.joradp.dz/TRV/FNat.pdf>
-- État : non reçu (HTTP 404), en 1.6 s
+- Adresse : <https://www.joradp.dz/FTP/jo-arabe/2005/A2005044.pdf>
+- État : texte tiré (HTTP 200), en 3.2 s
+- Empreinte SHA-256 du fichier reçu : `3b1a27375d068b68bb4fb5938e3b6c86acde36a632bbe7a2a637af6e3c76d4b7`
+- producteur : Acrobat Distiller 4.05 for Macintosh
+- date : D:19040119231318Z
+- images : 2
+- Polices : Times-Bold (Type1, WinAnsiEncoding) × 39 ; NTIVNW+Geezah (Type1, sans encodage) × 39 ; Times-Roman (Type1, MacRomanEncoding) × 38 ; GOUQBG+KufiStandardGK (Type1, sans encodage) × 10 ; Times-Italic (Type1, WinAnsiEncoding) × 8 ; ZapfDingbats (Type1, sans encodage) × 5
 
-## قانون الجنسية (ar)
+## Journal officiel n° 31 du 13 mai 2007 (loi n° 07-05 modifiant le Code civil) (fr)
 
-- Adresse : <https://www.joradp.dz/TRV/ANat.pdf>
-- État : non reçu (HTTP 404), en 46.8 s
+- Adresse : <https://www.joradp.dz/FTP/jo-francais/2007/F2007031.pdf>
+- État : texte tiré (HTTP 200), en 3.1 s
+- Empreinte SHA-256 du fichier reçu : `37e6a7ab100bb8335752688d544476b8d55241ede8c0360c3d03d448ebb9189f`
+- producteur : Acrobat Distiller 6.0.0 pour Macintosh
+- createur : Ready,Set,Go! 6.0
+- date : D:20070527153732+01'00'
+- images : 2
+- Polices : NCZMMT+Times-Roman (TrueType, sans encodage) × 19 ; XMATHT+Times-Bold (TrueType, sans encodage) × 19 ; JUVLIA+Symbol (TrueType, sans encodage) × 19 ; WNMYIV+ZapfDingbatsITC (TrueType, sans encodage) × 2
+
+## الجريدة الرسمية، العدد 31، 13 مايو 2007 (القانون رقم 07-05 المعدل للقانون المدني) (ar)
+
+- Adresse : <https://www.joradp.dz/FTP/jo-arabe/2007/A2007031.pdf>
+- État : texte tiré (HTTP 200), en 3.3 s
+- Empreinte SHA-256 du fichier reçu : `4c0801865c086523c05c43ce7d533dad15df452a103a9411ca1bd3ec87f0b0cf`
+- producteur : Acrobat Distiller 6.0.0 pour Macintosh
+- createur : Ready,Set,Go! 6.0
+- date : D:20070527154930+01'00'
+- images : 2
+- Polices : UWZEOR+Times-Bold (TrueType, sans encodage) × 23 ; ZRGBQQ+Jeezah+1 (TrueType, sans encodage) × 23 ; QYCDGU+Jeezah (TrueType, sans encodage) × 23 ; EPUIWA+Times-Roman (TrueType, sans encodage) × 22 ; ERVKXP+Kufi (TrueType, sans encodage) × 4 ; NCHMCN+Kufi+1 (TrueType, sans encodage) × 3 ; UYIKKQ+ZapfDingbatsITC (TrueType, sans encodage) × 3
+
+## Journal officiel n° 21 du 23 avril 2008 (loi n° 08-09, Code de procédure civile et administrative) (fr)
+
+- Adresse : <https://www.joradp.dz/FTP/jo-francais/2008/F2008021.pdf>
+- État : texte tiré (HTTP 200), en 9.1 s
+- Empreinte SHA-256 du fichier reçu : `ab20f3ce14bcfb9c1164397c55b2231c1106b9f61ea801480bc9448065e2e1a1`
+- producteur : Acrobat Distiller 6.0.0 pour Macintosh
+- createur : Ready,Set,Go! 6.0
+- date : D:20080430142829+01'00'
+- images : 2
+- Polices : RDYCFO+Times-Roman (TrueType, sans encodage) × 83 ; AWZECT+Times-Bold (TrueType, sans encodage) × 83 ; WUYYMU+Symbol (TrueType, sans encodage) × 83
+
+## الجريدة الرسمية، العدد 21، 23 أبريل 2008 (القانون رقم 08-09، قانون الإجراءات المدنية والإدارية) (ar)
+
+- Adresse : <https://www.joradp.dz/FTP/jo-arabe/2008/A2008021.pdf>
+- État : texte tiré (HTTP 200), en 25.6 s
+- Empreinte SHA-256 du fichier reçu : `e4f8a83fab8db5520fefb36c65a47537e8f3b56b8588bb45116c47388abf5344`
+- producteur : Acrobat Distiller 6.0.0 pour Macintosh
+- createur : Ready,Set,Go! 6.0
+- date : D:20080430142911+01'00'
+- images : 2
+- Polices : ADFBPT+Times-Bold (TrueType, sans encodage) × 95 ; VMJKSW+Jeezah+1 (TrueType, sans encodage) × 95 ; VHPGAO+Jeezah (TrueType, sans encodage) × 95 ; WFPJFR+Times-Roman (TrueType, sans encodage) × 91 ; CNSKEG+Kufi+1 (TrueType, sans encodage) × 3 ; JDOAOO+Kufi (TrueType, sans encodage) × 2
+
+## Journal officiel n° 15 du 27 février 2005 (ordonnance n° 05-02 modifiant le Code de la famille) (fr)
+
+- Adresse : <https://www.joradp.dz/FTP/jo-francais/2005/F2005015.pdf>
+- État : texte tiré (HTTP 200), en 23.6 s
+- Empreinte SHA-256 du fichier reçu : `575eaa26ef6e926d038f99a2f6e788bc2467bce60501f6bfb96ecd3953ee316b`
+- producteur : Acrobat Distiller 4.05 for Macintosh
+- date : D:19040101022106Z
+- images : 2
+- Polices : Times-Roman (Type1, MacRomanEncoding) × 24 ; Times-Bold (Type1, MacRomanEncoding) × 24 ; Symbol (Type1, sans encodage) × 24 ; Times-Italic (Type1, MacRomanEncoding) × 16 ; ZapfDingbats (Type1, sans encodage) × 3 ; Times-BoldItalic (Type1, MacRomanEncoding) × 1
+
+## الجريدة الرسمية، العدد 15، 27 فبراير 2005 (الأمر رقم 05-02 المعدل لقانون الأسرة) (ar)
+
+- Adresse : <https://www.joradp.dz/FTP/jo-arabe/2005/A2005015.pdf>
+- État : texte tiré (HTTP 200), en 22.2 s
+- Empreinte SHA-256 du fichier reçu : `8cd7385ea8c9a560849841728d91d7344f804ba5ea9e8c35f9e7f365af15a399`
+- producteur : Acrobat Distiller 4.05 for Macintosh
+- date : D:19040101022043Z
+- images : 2
+- Polices : RHBGMM+Geezah (Type1, sans encodage) × 28 ; Times-Bold (Type1, WinAnsiEncoding) × 28 ; Times-Roman (Type1, MacRomanEncoding) × 28 ; FBQCWU+KufiStandardGK (Type1, sans encodage) × 10 ; Times-Italic (Type1, WinAnsiEncoding) × 8 ; UFUMRZ+TimesNewRomanPSMT (Type1, sans encodage) × 4 ; ZapfDingbats (Type1, sans encodage) × 4 ; IVBHPB+TimesNewRomanPS-BoldMT (Type1, sans encodage) × 3 ; ATUOGD+ALBAYANBold (Type1, sans encodage) × 1 ; Symbol (Type1, sans encodage) × 1
+
+## Journal officiel n° 34 du 10 juin 2018 (loi n° 18-07, données à caractère personnel) (fr)
+
+- Adresse : <https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf>
+- État : texte tiré (HTTP 200), en 3.8 s
+- Empreinte SHA-256 du fichier reçu : `f11f8132804f1eb2204442ac44c6baf2e242eeb0c42cd4645abb54cc8bd85f2e`
+- producteur : Acrobat Distiller 6.0.0 pour Macintosh
+- createur : QuarkXPress 11.2.0.5
+- date : D:20180703105725+01'00'
+- images : 2
+- Polices : MTTUKG+Times-Roman (Type1, sans encodage) × 28 ; WQGTGD+Times-Bold (Type1, sans encodage) × 28 ; HGQCWG+Times-Italic (Type1, sans encodage) × 13 ; SGEEUL+ZapfDingbatsITC (Type1, sans encodage) × 4 ; CCYGKB+GeezaSGG-Bold (Type1, sans encodage) × 3 ; XJXMQE+Times-BoldItalic (Type1, sans encodage) × 2 ; ECJYOI+GeezaSGG-Regular (Type1, sans encodage) × 2 ; BSPDVM+TimesNewRomanPS-ItalicMT (Type1, sans encodage) × 1 ; RGUHYS+TimesNewRomanPSMT (Type1, sans encodage) × 1 ; DVNHKK+TimesNewRomanPS-BoldMT (Type1, sans encodage) × 1
+
+## الجريدة الرسمية، العدد 34، 10 يونيو 2018 (القانون رقم 18-07، المعطيات ذات الطابع الشخصي) (ar)
+
+- Adresse : <https://www.joradp.dz/FTP/jo-arabe/2018/A2018034.pdf>
+- État : texte tiré (HTTP 200), en 2.5 s
+- Empreinte SHA-256 du fichier reçu : `b668e2b57028565367fadd9680ba806edf702dc8baff48d1711a464ebb0f6935`
+- producteur : Acrobat Distiller 6.0.0 pour Macintosh
+- createur : QuarkXPress 11.2.0.5
+- date : D:20180703103220+01'00'
+- images : 2
+- Polices : UKFGVU+GeezaSGG-Bold (Type1, sans encodage) × 32 ; ZUJFHR+GeezaSGG-Regular (Type1, sans encodage) × 32 ; TJZMGQ+Times-Bold (Type1, sans encodage) × 31 ; DOWLCN+GeezaSGG-Medium (Type1, sans encodage) × 9 ; NCICUV+KufiBoldSGGAlgerie (Type1, sans encodage) × 8 ; UFCACB+Times-Roman (Type1, sans encodage) × 5 ; AQVXBS+ZapfDingbatsITC (Type1, sans encodage) × 5 ; CAZJCZ+AXtGIHAneLight (Type1, sans encodage) × 1 ; ZTVNJB+TimesNewRomanPS-BoldMT (Type1, sans encodage) × 1 ; YIUUEE+TimesNewRomanPSMT (Type1, sans encodage) × 1
 
