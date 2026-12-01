@@ -14,6 +14,10 @@ télécharge le fichier PDF, note ce qu'il a reçu (taille, empreinte, nombre de
 des pages dans ``textes/<cle>.<langue>.txt``. Les fichiers PDF eux-mêmes ne sont pas gardés dans le dépôt : ils
 restent sur le site officiel, à l'adresse notée.
 
+Le site répond lentement et pas toujours : chaque fichier est demandé plusieurs fois, et trois fichiers au plus
+sont demandés en même temps. Une ligne peut aussi désigner une page du site (et non un PDF) : le script note
+alors les adresses que la page contient. C'est ainsi qu'on apprend où le site range ses fichiers.
+
 Le texte tiré d'un PDF n'est pas toujours celui qu'on lit à l'écran, surtout en arabe : lettres dans l'ordre de
 l'affichage, formes de présentation, polices sans table de correspondance. Le script le mesure et l'écrit dans
 ``textes/etat.md`` : rien n'est dit « lisible » sans avoir été regardé.
@@ -21,11 +25,13 @@ l'affichage, formes de présentation, polices sans table de correspondance. Le s
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import csv
 import dataclasses
 import hashlib
 import json
 import pathlib
+import re
 import ssl
 import sys
 import time
@@ -42,11 +48,16 @@ AGENT = "Mozilla/5.0 (compatible; traducteur-juridique-essai; +https://github.co
 MARQUE_DE_PAGE = "=== page {numero} ==="
 #: Pages recopiées dans le rapport quand le texte entier n'est pas demandé.
 PAGES_D_EXEMPLE = 3
-#: Temps laissé à une réponse du site, en secondes, et nombre d'essais par fichier.
-DELAI = 45
-ESSAIS = 2
+#: Temps laissé à une réponse du site, en secondes, et nombre d'essais par fichier. Le premier passage a montré
+#: qu'une demande sur deux reste sans réponse, et que la suivante est servie en deux secondes.
+DELAI = 20
+ESSAIS = 4
 #: Durée maximale du passage entier, en minutes : au-delà, les textes restants ne sont pas demandés.
 DUREE_MAXIMALE = 20
+#: Fichiers demandés en même temps : peu, pour ne pas charger le site.
+ENSEMBLE = 3
+#: Adresses relevées dans une page du site : fichiers PDF et autres pages.
+_ADRESSE = re.compile(r"""[\w./:%~-]+\.(?:pdf|htm|html|dll)\b[\w./?=&%-]*""", re.IGNORECASE)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -146,7 +157,12 @@ def traiter(source: Source, sortie: pathlib.Path) -> dict:
     constat["sha256"] = hashlib.sha256(contenu).hexdigest()
     if not contenu.startswith(b"%PDF"):
         constat["etat"] = "reçu, mais ce n'est pas un PDF"
-        constat["debut"] = contenu[:200].decode("utf-8", "replace")
+        page = contenu.decode("utf-8", "replace") if b"\x00" not in contenu[:200] else ""
+        constat["debut"] = page[:200]
+        # Les adresses écrites dans la page, sans doublon, dans l'ordre : fichiers PDF d'abord.
+        adresses = list(dict.fromkeys(_ADRESSE.findall(page)))
+        adresses.sort(key=lambda adresse: ".pdf" not in adresse.lower())
+        constat["adresses"] = adresses[:80]
         return constat
     try:
         pages, notes = lire_le_pdf(contenu)
@@ -192,6 +208,9 @@ def rapport(constats: list[dict]) -> str:
         if constat.get("polices"):
             polices = " ; ".join(f"{nom} × {nombre}" for nom, nombre in constat["polices"].items())
             lignes.append(f"- Polices : {polices}")
+        if constat.get("adresses"):
+            lignes += ["- Adresses écrites dans la page :", ""]
+            lignes += [f"  - `{adresse}`" for adresse in constat["adresses"]]
         if constat.get("exemple"):
             lignes += ["", "```text", constat["exemple"].replace("```", "'''"), "```"]
         lignes.append("")
@@ -210,22 +229,36 @@ def main(arguments: list[str] | None = None) -> int:
     options = lecteur.parse_args(arguments)
     options.sortie.mkdir(parents=True, exist_ok=True)
     debut = time.monotonic()
-    constats = []
-    for source in lire_les_sources(options.sources):
+    sources = lire_les_sources(options.sources)
+
+    def demander(source: Source) -> dict:
         if time.monotonic() - debut > options.duree * 60:
-            constat = {"cle": source.cle, "langue": source.langue, "titre": source.titre, "adresse": source.adresse,
-                       "etat": "non demandé", "reponse": f"le passage durait depuis plus de {options.duree} minutes"}
-        else:
-            depart = time.monotonic()
+            return {"cle": source.cle, "langue": source.langue, "titre": source.titre, "adresse": source.adresse,
+                    "etat": "non demandé", "reponse": f"le passage durait depuis plus de {options.duree} minutes"}
+        depart = time.monotonic()
+        try:
             constat = traiter(source, options.sortie)
-            constat["secondes"] = round(time.monotonic() - depart, 1)
-        constats.append(constat)
-        print(f"{source.nom} : {constat['etat']} ({constat.get('reponse', '')}), {constat.get('pages', 0)} pages, "
-              f"{constat.get('secondes', 0)} s", flush=True)
-        # Le rapport est récrit après chaque texte : si le passage est interrompu, ce qui est fait reste.
-        (options.sortie / "etat.json").write_text(json.dumps(constats, ensure_ascii=False, indent=2) + "\n",
-                                                  encoding="utf-8")
-        (options.sortie / "etat.md").write_text(rapport(constats) + "\n", encoding="utf-8")
+        except Exception as erreur:  # un texte qui échoue n'arrête pas les autres
+            constat = {"cle": source.cle, "langue": source.langue, "titre": source.titre, "adresse": source.adresse,
+                       "etat": "erreur du script", "reponse": f"{type(erreur).__name__} : {erreur}"}
+        constat["secondes"] = round(time.monotonic() - depart, 1)
+        return constat
+
+    faits: dict[str, dict] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=ENSEMBLE) as ensemble:
+        en_cours = {ensemble.submit(demander, source): source for source in sources}
+        for tache in concurrent.futures.as_completed(en_cours):
+            source, constat = en_cours[tache], tache.result()
+            faits[source.nom] = constat
+            print(f"{source.nom} : {constat['etat']} ({constat.get('reponse', '')}), {constat.get('pages', 0)} pages, "
+                  f"{constat.get('secondes', 0)} s", flush=True)
+            # Le rapport est récrit après chaque texte, dans l'ordre de la liste : si le passage est interrompu,
+            # ce qui est fait reste.
+            constats = [faits[source.nom] for source in sources if source.nom in faits]
+            (options.sortie / "etat.json").write_text(json.dumps(constats, ensure_ascii=False, indent=2) + "\n",
+                                                      encoding="utf-8")
+            (options.sortie / "etat.md").write_text(rapport(constats) + "\n", encoding="utf-8")
+    constats = [faits[source.nom] for source in sources]
     recus = sum(1 for constat in constats if constat["etat"] == "texte tiré")
     print(f"{recus} texte(s) tiré(s) sur {len(constats)}.")
     return 0 if recus else 1
