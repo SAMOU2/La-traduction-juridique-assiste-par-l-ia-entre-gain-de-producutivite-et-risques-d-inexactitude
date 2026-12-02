@@ -18,8 +18,15 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Clés d'accès : jamais dans le dépôt, qui est public. Une clé se range dans les « secrets » de GitHub
-# (voir docs/essai-des-ia.md). Ces fichiers, où l'on écrit d'habitude une clé, ne sont donc jamais envoyés.
+# Clés d'accès : jamais dans le dépôt, qui est public. Sur GitHub, une clé se range dans les « secrets » du dépôt.
+# Sur un ordinateur, elle s'écrit dans le fichier « .env » : il n'est donc jamais envoyé, pas plus que les autres
+# fichiers où l'on écrit d'habitude une clé (voir docs/essai-des-ia.md).
 .env
 .env.*
 *.enc
+# Le modèle du fichier « .env » est dans le dépôt, lui : il ne contient aucune clé.
+!.env.example
+
+# Résultats d'un essai des IA fait à la main sur un ordinateur (option « --sortie essai_local » : voir
+# docs/essai-des-ia.md). Ceux du dépôt sont écrits par les machines de GitHub, dans outils/essai_ia/resultats.
+essai_local/

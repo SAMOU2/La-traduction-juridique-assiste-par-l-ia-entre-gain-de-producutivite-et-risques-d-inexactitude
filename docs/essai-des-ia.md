@@ -335,12 +335,13 @@ téléchargé à la demande.
 2. **Dire qui fournit la clé**, si une IA en ligne est retenue. Proposition : chaque
    utilisateur crée la sienne.
 3. **Créer une clé d'essai NVIDIA et la ranger dans les « secrets » de GitHub.** Sans elle, les
-   IA en ligne ne sont pas essayées. La clé ne va pas dans un fichier : voir
-   [Pourquoi pas un fichier de clé](#pourquoi-pas-un-fichier-de-clé).
+   machines de GitHub n'essaient pas les IA en ligne. Sur votre ordinateur, la clé a une autre
+   place : le fichier `.env`. Les deux rangements sont décrits dans
+   [Où ranger la clé](#où-ranger-la-clé).
    1. Ouvrez <https://build.nvidia.com>, connectez-vous, puis créez une clé (« Get API Key »).
       Créez une clé neuve : celle de la version 0.6 est à supprimer.
-   2. Copiez la clé. **Ne l'écrivez ni dans la conversation, ni dans un fichier, ni sur une
-      capture d'écran.**
+   2. Copiez la clé. **Ne l'écrivez ni dans la conversation, ni dans un fichier du dépôt, ni
+      sur une capture d'écran.**
    3. Ouvrez la page des secrets du dépôt, connecté à votre compte GitHub :
       <https://github.com/SAMOU2/La-traduction-juridique-assiste-par-l-ia-entre-gain-de-producutivite-et-risques-d-inexactitude/settings/secrets/actions/new>.
       Le même endroit par les menus : « Settings », « Secrets and variables », « Actions »,
@@ -362,25 +363,75 @@ téléchargé à la demande.
    gardez-les. Le site officiel ne les propose plus, et l'édition de 2007 a sans doute la
    police ancienne qui ne se lit pas par un programme : il faudra le vérifier sur vos fichiers.
 
-## Pourquoi pas un fichier de clé
+## Où ranger la clé
 
-Une clé s'écrit souvent dans un fichier : `.env` (en clair) ou `.enc` (chiffré). Ici, ce n'est
-pas la bonne place.
+La clé a deux places, et aucune autre. Laquelle, cela dépend de la machine qui fait l'essai.
 
-- **Le dépôt est public.** Un fichier `.env` qui contient la clé serait lu par tout le monde.
-  N'importe qui pourrait alors se servir de la clé à votre nom.
-- **Un fichier chiffré ne s'ouvre qu'avec un mot de passe.** Les machines de GitHub qui font
-  l'essai devraient connaître ce mot de passe : il faudrait le ranger dans un « secret » de
-  GitHub. Cela ferait deux gestes au lieu d'un, pour la même protection.
-- **Le « secret » de GitHub est déjà ce coffre.** GitHub chiffre la clé. Personne ne peut la
-  relire ensuite : ni vous, ni l'assistant, ni un visiteur du dépôt. On peut seulement la
-  remplacer ou la supprimer. Seules les machines de l'essai la reçoivent, et GitHub la masque
-  dans leurs journaux.
-- **Deux garde-fous dans le dépôt.** Un fichier `.env` ou `.enc` posé dans le dossier du
-  projet n'est pas envoyé par l'assistant (fichier `.gitignore`). Et un test échoue si une clé
-  est écrite dans un fichier : si cela arrive, la clé est déjà publique, il faut la supprimer
-  tout de suite chez NVIDIA. Ces garde-fous n'arrêtent pas un fichier déposé à la main sur le
-  site de GitHub : n'y déposez jamais de clé.
+| Qui fait l'essai | Où va la clé | Qui peut la lire |
+|---|---|---|
+| Les machines de GitHub | Les « secrets » du dépôt | Personne : seules les machines de l'essai la reçoivent |
+| Votre ordinateur | Le fichier `.env`, dans le dossier du projet | Qui ouvre ce fichier, sur votre ordinateur |
+
+Le programme d'essai cherche la clé dans cet ordre : d'abord celle que GitHub lui donne, sinon
+celle du fichier `.env`. L'application installée, elle, ne lit aucune clé pour le moment.
+
+### Sur GitHub : les « secrets » du dépôt
+
+Les cinq gestes sont écrits plus haut, dans
+[Ce qu'il vous reste à faire](#ce-quil-vous-reste-à-faire). GitHub chiffre la clé. Personne ne
+peut la relire ensuite : ni vous, ni l'assistant, ni un visiteur du dépôt. On peut seulement la
+remplacer ou la supprimer. GitHub la masque dans les journaux de ses machines.
+
+C'est ce rangement qui sert à l'essai complet : l'assistant ne peut lancer l'essai que sur les
+machines de GitHub.
+
+### Sur votre ordinateur : le fichier `.env`
+
+Le dépôt contient un modèle : le fichier [`.env.example`](../.env.example). Il ne contient
+aucune clé. La clé va dans une copie de ce modèle, nommée `.env`, qui reste sur votre
+ordinateur.
+
+1. Ouvrez le dossier du projet sur votre ordinateur, par exemple dans VS Code.
+2. Copiez le fichier `.env.example` et nommez la copie `.env`, sans rien après. Dans un
+   terminal, sous Windows : `copy .env.example .env`.
+3. Ouvrez `.env`. Collez la clé juste après `NVIDIA_API_KEY=`, sans espace ni guillemets, puis
+   enregistrez.
+4. Vérifiez que la clé est lue :
+
+   ```
+   python outils/essai_ia/essai.py cle
+   ```
+
+   Le programme répond « Clé « NVIDIA_API_KEY » : lue dans le fichier .env », avec le nombre de
+   caractères de la clé. Il n'affiche jamais la clé. Si elle est introuvable, il dit ce qui
+   manque : le fichier, ou la ligne.
+
+Cette commande demande Python et les bibliothèques du projet : voir
+[Avec Python, à partir du code](../README.md#avec-python-à-partir-du-code).
+
+Le fichier `.env` n'est jamais envoyé sur GitHub par git : le fichier `.gitignore` l'écarte.
+Les tests ne le lisent pas.
+
+### Trois erreurs à éviter
+
+- **Écrire la clé dans `.env.example`.** Ce fichier-là est public : tout le monde le lit sur
+  GitHub.
+- **Déposer le fichier `.env` sur le site de GitHub** (boutons « Add file », « Upload files »).
+  Le fichier `.gitignore` n'arrête pas un dépôt fait à la main.
+- **Écrire la clé dans la conversation, dans un autre fichier ou sur une capture d'écran.**
+
+Si cela arrive, la clé est publique : supprimez-la tout de suite sur <https://build.nvidia.com>,
+puis créez-en une autre. Dans les deux premiers cas, un test échoue sur GitHub et nomme le
+fichier. Il prévient après coup : il n'empêche rien.
+
+### Pourquoi pas un fichier chiffré (`.enc`)
+
+- **Un fichier chiffré ne s'ouvre qu'avec un mot de passe.** Les machines de GitHub devraient
+  connaître ce mot de passe : il faudrait le ranger dans un « secret » de GitHub. Cela ferait
+  deux gestes au lieu d'un, pour la même protection.
+- **Le « secret » de GitHub est déjà ce coffre** : GitHub chiffre la clé.
+- **Sur votre ordinateur, le fichier `.env` est en clair.** Il est protégé comme vos autres
+  fichiers : par votre session Windows. Pour une clé d'essai gratuite, c'est l'usage courant.
 
 Pour l'application, plus tard (étape 4 du plan), c'est autre chose : si une IA en ligne est
 retenue, la clé de chaque utilisateur restera sur son ordinateur, chiffrée par Windows. Elle ne
@@ -402,6 +453,19 @@ les utilisateurs ne serait pas protégée : le code est public, on y lirait comm
 - La ligne « essai : nombres » de `demande.txt` fait traduire les trente phrases à nombres au
   lieu des soixante phrases. Ses résultats vont dans des fichiers à part
   (`nombres-<nom>.json`).
+- Sur un ordinateur, une IA en ligne s'essaie avec la clé du fichier `.env` : voir
+  [Où ranger la clé](#où-ranger-la-clé). Par exemple, sur les deux premières phrases :
+
+  ```
+  python outils/essai_ia/essai.py traduire --moteur nvidia-riva-translate --limite 2 --sortie essai_local
+  ```
+
+  Le programme dit où il a lu la clé, puis combien de traductions il a reçues : « 4 traductions
+  sur 4 » si le service a répondu aux deux phrases, dans les deux sens. Sinon, il donne la
+  raison du premier refus. Les réponses du service d'essai de NVIDIA ne sont pas gardées :
+  seulement leurs mesures, dans le dossier `essai_local`, que git n'envoie pas. **Cette
+  commande n'a pas encore été essayée avec une vraie clé** : le service de NVIDIA n'a jamais
+  été interrogé par ce programme.
 
 ## Sources
 

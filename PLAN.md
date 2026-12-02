@@ -182,6 +182,9 @@ Vous :
       ou sur une capture d'écran.**
       Les cinq gestes sont écrits dans [docs/essai-des-ia.md](docs/essai-des-ia.md). Une seule
       clé suffit : celle du service d'essai de NVIDIA, sous le nom `NVIDIA_API_KEY`.
+      Sur votre ordinateur, la clé a une autre place : le fichier `.env` du projet (modèle :
+      `.env.example`), que git n'envoie jamais sur GitHub. Il sert à essayer une IA en ligne
+      depuis votre ordinateur ; les machines de GitHub, elles, ne lisent que les « secrets ».
 - [ ] Lire, ou faire lire par un futur utilisateur, 20 phrases traduites par chaque IA. Le sens
       est-il gardé ? Les termes sont-ils justes ? Rien n'est-il oublié ?
       La feuille est prête : `outils/essai_ia/resultats/lecture.md`.

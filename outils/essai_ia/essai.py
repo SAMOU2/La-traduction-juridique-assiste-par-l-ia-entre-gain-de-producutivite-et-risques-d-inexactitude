@@ -3,14 +3,17 @@
 
 Ce programme ne fait pas partie de l'application. Il s'exécute sur des machines de GitHub (fichier
 ``.github/workflows/essai-des-ia.yml``) : elles ont internet, de la place pour les modèles, et les clés des
-services, rangées dans les « secrets » du dépôt.
+services, rangées dans les « secrets » du dépôt. Il s'exécute aussi sur un ordinateur : la clé d'un service
+en ligne y est lue dans le fichier ``.env`` du projet (modèle : ``.env.example``), qui n'est jamais envoyé au
+dépôt.
 
-Quatre commandes :
+Cinq commandes :
 
     python outils/essai_ia/essai.py matrice              les machines à lancer, d'après demande.txt
     python outils/essai_ia/essai.py traduire --moteur X  fait traduire les phrases par l'IA « X »
     python outils/essai_ia/essai.py catalogues           note les modèles que propose le service de NVIDIA
     python outils/essai_ia/essai.py mesurer              calcule les mesures et écrit le tableau
+    python outils/essai_ia/essai.py cle                  dit si la clé d'un service en ligne est trouvée, et où
 
 - Les phrases d'essai sont dans ``corpus.csv`` : des phrases de textes officiels, en français et en arabe.
 - Les IA sont décrites dans ``moteurs.py``, les mesures dans ``mesures.py``.
@@ -202,7 +205,7 @@ def traduire_avec(cle: str, sortie: pathlib.Path, modeles: pathlib.Path | None, 
                 ligne["texte"] = NON_GARDE if ligne["texte"] else None
     except CleAbsente as absente:
         resultat["etat"] = CLE_ABSENTE
-        resultat["detail"] = f"Le secret « {absente} » n'est pas enregistré dans le dépôt."
+        resultat["detail"] = catalogue_des_moteurs.ou_ranger_la_cle(str(absente))
     except Exception:
         resultat["etat"] = "erreur"
         resultat["detail"] = traceback.format_exc()[-3000:]
@@ -235,7 +238,7 @@ def essayer_les_nombres(cle: str, sortie: pathlib.Path, modeles: pathlib.Path | 
                 "secondes": None if reponse.secondes is None else round(reponse.secondes, 3)})
     except CleAbsente as absente:
         resultat["etat"] = CLE_ABSENTE
-        resultat["detail"] = f"Le secret « {absente} » n'est pas enregistré dans le dépôt."
+        resultat["detail"] = catalogue_des_moteurs.ou_ranger_la_cle(str(absente))
     except Exception:
         resultat["etat"] = "erreur"
         resultat["detail"] = traceback.format_exc()[-3000:]
@@ -332,7 +335,7 @@ def noter_les_catalogues(sortie: pathlib.Path, envoi=catalogue_des_moteurs.envoy
     constats: dict = {"date": circonstances()["date"]}
     demandes = {
         "nvidia": (catalogue_des_moteurs.ADRESSE_NVIDIA + "/models",
-                   os.environ.get(catalogue_des_moteurs.CLE_NVIDIA, ""), {}),
+                   catalogue_des_moteurs.trouver_la_cle(catalogue_des_moteurs.CLE_NVIDIA)[0], {}),
     }
     for nom, (adresse, cle, entetes) in demandes.items():
         try:
@@ -342,7 +345,9 @@ def noter_les_catalogues(sortie: pathlib.Path, envoi=catalogue_des_moteurs.envoy
             continue
         elements = contenu.get("data", contenu) if isinstance(contenu, dict) else contenu
         if code != 200 or not isinstance(elements, list):
-            constats[nom] = {"etat": f"code {code}", "avec_cle": bool(cle), "reponse": str(contenu)[:300]}
+            # Ce constat est gardé dans le dépôt : si le service a recopié la clé dans sa réponse, elle est masquée.
+            reponse = str(contenu).replace(cle, catalogue_des_moteurs.CLE_MASQUEE) if cle else str(contenu)
+            constats[nom] = {"etat": f"code {code}", "avec_cle": bool(cle), "reponse": reponse[:300]}
             continue
         modeles = []
         for element in elements:
@@ -355,6 +360,44 @@ def noter_les_catalogues(sortie: pathlib.Path, envoi=catalogue_des_moteurs.envoy
     (sortie / "catalogues.json").write_text(json.dumps(constats, ensure_ascii=False, indent=1) + "\n",
                                             encoding="utf-8")
     return constats
+
+
+# ---------------------------------------------------------------------- la clé d'un service en ligne
+def cles_demandees() -> list[str]:
+    """Les noms des clés que demandent les IA de la liste, sans doublon, dans l'ordre de la liste."""
+    return list(dict.fromkeys(moteur.variable_de_la_cle for moteur in catalogue_des_moteurs.MOTEURS
+                              if moteur.variable_de_la_cle))
+
+
+def etat_des_cles() -> tuple[list[str], bool]:
+    """Pour chaque clé demandée : est-elle trouvée, et où ? Renvoie les lignes à afficher, et vrai si aucune ne
+    manque. La clé elle-même n'est jamais affichée : seulement sa longueur, pour repérer une clé coupée."""
+    lignes, completes = [], True
+    for variable in cles_demandees():
+        cle, endroit = catalogue_des_moteurs.trouver_la_cle(variable)
+        if cle:
+            lignes.append(f"Clé « {variable} » : lue dans {endroit} ({len(cle)} caractères). "
+                          "Elle n'est pas affichée.")
+        else:
+            lignes.append(catalogue_des_moteurs.ou_ranger_la_cle(variable))
+            completes = False
+    return lignes, completes
+
+
+def annoncer_la_cle(cle_du_moteur: str) -> None:
+    """Avant l'essai d'une IA en ligne, dit où sa clé a été lue. Une clé introuvable est dite par l'essai."""
+    variable = catalogue_des_moteurs.moteur(cle_du_moteur).variable_de_la_cle
+    endroit = catalogue_des_moteurs.trouver_la_cle(variable)[1] if variable else ""
+    if endroit:
+        print(f"  clé « {variable} » : lue dans {endroit}", flush=True)
+
+
+def dire_les_refus(lignes: Sequence[dict]) -> None:
+    """Après un essai, dit combien de phrases sont restées sans réponse, et la première raison : une clé refusée
+    ou un service qui ne répond pas se voit ainsi tout de suite, sans ouvrir le fichier de résultats."""
+    raisons = [ligne["erreur"] for ligne in lignes if ligne.get("erreur")]
+    if raisons:
+        print(f"  sans réponse : {len(raisons)} ; première raison : {raisons[0]}", flush=True)
 
 
 # ---------------------------------------------------------------------- mesurer
@@ -546,7 +589,13 @@ def main(arguments: list[str] | None = None) -> int:
     commande.add_argument("--sortie", type=pathlib.Path, default=RESULTATS)
     commande = commandes.add_parser("mesurer", help="calcule les mesures et écrit le tableau")
     commande.add_argument("--resultats", type=pathlib.Path, default=RESULTATS)
+    commandes.add_parser("cle", help="dit si la clé d'un service en ligne est trouvée, et où (sans l'afficher)")
     options = lecteur.parse_args(arguments)
+
+    if options.commande == "cle":
+        lignes, completes = etat_des_cles()
+        print("\n".join(lignes))
+        return 0 if completes else 1
 
     if options.commande == "matrice":
         mots, limite = lire_la_demande(options.demande)
@@ -572,9 +621,11 @@ def main(arguments: list[str] | None = None) -> int:
         phrases = charger_les_nombres()
         for cle in options.moteur:
             print(f"IA « {cle} », essai des nombres :", flush=True)
+            annoncer_la_cle(cle)
             resultat = essayer_les_nombres(cle, options.sortie, options.modeles, phrases)
             gardes = sum(1 for ligne in resultat["traductions"] if ligne["nombres_gardes"])
             print(f"  état : {resultat['etat']} ; nombres gardés dans {gardes} phrases sur {len(phrases)}", flush=True)
+            dire_les_refus(resultat["traductions"])
             if resultat.get("detail"):
                 print("  " + resultat["detail"].replace("\n", "\n  "), flush=True)
         return 0
@@ -584,9 +635,11 @@ def main(arguments: list[str] | None = None) -> int:
     if options.commande == "traduire":
         for cle in options.moteur:
             print(f"IA « {cle} » :", flush=True)
+            annoncer_la_cle(cle)
             resultat = traduire_avec(cle, options.sortie, options.modeles, corpus, termes, options.limite)
             recues = sum(1 for ligne in resultat["traductions"] if ligne["texte"])
             print(f"  état : {resultat['etat']} ; {recues} traductions sur {len(resultat['traductions'])}", flush=True)
+            dire_les_refus(resultat["traductions"])
             if resultat.get("detail"):
                 print("  " + resultat["detail"].replace("\n", "\n  "), flush=True)
         return 0
