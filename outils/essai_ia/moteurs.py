@@ -13,8 +13,10 @@ façon, à l'adresse de l'ordinateur lui-même. Les petits modèles de traductio
 la bibliothèque CTranslate2 : classe ``TraducteurLocal``. La dernière ligne du tableau est l'application
 d'aujourd'hui, sans IA : classe ``GlossaireSeul``.
 
-**Aucune clé n'est écrite ici.** Une clé est lue dans une variable d'environnement, que GitHub remplit à partir
-des « secrets » du dépôt. Elle n'est jamais affichée ni écrite dans un résultat.
+**Aucune clé n'est écrite ici.** Sur les machines de GitHub, une clé est lue dans une variable d'environnement,
+que GitHub remplit à partir des « secrets » du dépôt. Sur un ordinateur, elle est lue dans le fichier ``.env``,
+à la racine du projet : ce fichier n'est jamais envoyé au dépôt (voir ``.gitignore``), son modèle est
+``.env.example``. Une clé n'est jamais affichée ni écrite dans un résultat.
 
 Ce fichier ne fait pas partie de l'application : l'application installée ne se connecte à rien.
 """
@@ -99,7 +101,7 @@ class Moteur:
     #: « consigne », « riva-pivot », « riva-direct », « translategemma », « opus », « nllb » ou « application »
     style: str = "consigne"
     adresse: str = ""  #: adresse du service (sans « /chat/completions »)
-    variable_de_la_cle: str = ""  #: variable d'environnement qui porte la clé ; vide : aucune clé
+    variable_de_la_cle: str = ""  #: nom sous lequel la clé est rangée (voir ``trouver_la_cle``) ; vide : aucune clé
     lot: int = 1  #: phrases envoyées par question
     pause: float = 0.0  #: secondes d'attente entre deux questions (limites du service)
     delai: int = 120  #: secondes laissées à une réponse
@@ -134,11 +136,84 @@ class Reponse:
 
 
 class CleAbsente(Exception):
-    """La clé du service n'est pas dans les secrets du dépôt : l'IA ne peut pas être essayée."""
+    """La clé du service n'est ni dans les secrets du dépôt, ni dans le fichier de clés de l'ordinateur : l'IA ne
+    peut pas être essayée."""
 
 
 class Refus(Exception):
     """Le service a répondu par une erreur qu'un nouvel essai ne changerait pas."""
+
+
+# ---------------------------------------------------------------------- la clé d'un service
+#: Sur un ordinateur, les clés s'écrivent dans ce fichier, une par ligne : « NVIDIA_API_KEY=… ». Il n'est jamais
+#: envoyé au dépôt, qui est public (fichier .gitignore). Sur les machines de GitHub, il n'existe pas.
+FICHIER_DE_CLES = pathlib.Path(__file__).resolve().parents[2] / ".env"
+#: Le modèle de ce fichier. Lui est dans le dépôt : il ne contient aucune clé.
+MODELE_DU_FICHIER_DE_CLES = FICHIER_DE_CLES.with_name(".env.example")
+#: Les deux endroits où une clé peut être lue.
+DANS_L_ENVIRONNEMENT = "la variable d'environnement"
+DANS_LE_FICHIER = "le fichier .env"
+#: Ce qui remplace la clé dans un message d'erreur où un service l'aurait recopiée.
+CLE_MASQUEE = "(clé masquée)"
+
+
+def lire_le_fichier_de_cles(fichier: pathlib.Path | None = None) -> dict[str, str]:
+    """Les lignes « NOM=valeur » du fichier de clés. Un fichier absent ou illisible donne un dictionnaire vide.
+
+    Le fichier est écrit à la main, souvent avec le Bloc-notes de Windows. Sont donc acceptés : la marque que le
+    Bloc-notes pose au début du fichier, ses deux codages, les fins de ligne de Windows, les espaces autour du
+    nom et de la valeur, les guillemets autour de la valeur. Une ligne qui commence par « # » est un commentaire.
+    Une ligne dont la valeur est vide ne compte pas : c'est celle du modèle, pas encore remplie.
+    """
+    fichier = FICHIER_DE_CLES if fichier is None else fichier
+    try:
+        brut = fichier.read_bytes()
+    except OSError:
+        return {}
+    codage = "utf-16" if brut[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
+    cles: dict[str, str] = {}
+    for ligne in brut.decode(codage, errors="replace").splitlines():
+        nom, signe, valeur = ligne.strip().partition("=")
+        nom, valeur = nom.strip(), valeur.strip()
+        if not signe or not nom or nom.startswith("#"):
+            continue
+        # Entre guillemets : ce qu'ils entourent. Sinon : la valeur, sans le commentaire de fin de ligne.
+        fin = valeur.find(valeur[0], 1) if valeur[:1] in ('"', "'") else -1
+        valeur = valeur[1:fin].strip() if fin > 0 else re.split(r"\s+#", valeur, maxsplit=1)[0]
+        if valeur:
+            cles[nom] = valeur
+    return cles
+
+
+def trouver_la_cle(variable: str) -> tuple[str, str]:
+    """La clé d'un service et l'endroit où elle a été lue. Sans clé : deux textes vides.
+
+    La variable d'environnement passe d'abord : c'est par elle que GitHub donne la clé rangée dans les « secrets »
+    du dépôt. Sinon, la clé est lue dans le fichier de clés de l'ordinateur.
+    """
+    cle = os.environ.get(variable, "").strip()
+    if cle:
+        return cle, DANS_L_ENVIRONNEMENT
+    cle = lire_le_fichier_de_cles().get(variable, "")
+    return (cle, DANS_LE_FICHIER) if cle else ("", "")
+
+
+def ou_ranger_la_cle(variable: str) -> str:
+    """Ce qu'il faut dire quand une clé est introuvable : où elle se range, et ce qui manque sur cet ordinateur.
+
+    Le message nomme des fichiers, jamais une clé.
+    """
+    message = (f"La clé « {variable} » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du "
+               f"dépôt. Sur un ordinateur, elle s'écrit dans le fichier « {FICHIER_DE_CLES.name} », à la racine du "
+               f"projet : son modèle est « {MODELE_DU_FICHIER_DE_CLES.name} ».")
+    mal_nomme = FICHIER_DE_CLES.with_name(FICHIER_DE_CLES.name + ".txt")
+    if FICHIER_DE_CLES.is_file():
+        message += (f" Le fichier « {FICHIER_DE_CLES.name} » existe, mais la ligne « {variable}= » y est vide ou "
+                    "absente.")
+    elif mal_nomme.is_file():
+        message += (f" Un fichier « {mal_nomme.name} » existe : son nom doit être « {FICHIER_DE_CLES.name} », sans "
+                    "rien après.")
+    return message
 
 
 # ---------------------------------------------------------------------- questions par internet
@@ -168,9 +243,14 @@ def envoyer(adresse: str, corps: dict | None, cle: str = "", delai: int = 120,
         return code, texte, recus
 
 
-def _extrait(contenu: object, longueur: int = 300) -> str:
-    """Le début d'une réponse d'erreur, sur une ligne. Les réponses des services ne contiennent pas la clé."""
+def _extrait(contenu: object, longueur: int = 300, cle: str = "") -> str:
+    """Le début d'une réponse d'erreur, sur une ligne.
+
+    Ce texte est gardé dans les résultats, qui sont publics. Si le service y a recopié la clé, elle est masquée.
+    """
     texte = contenu if isinstance(contenu, str) else json.dumps(contenu, ensure_ascii=False)
+    if cle:
+        texte = texte.replace(cle, CLE_MASQUEE)
     return " ".join(texte.split())[:longueur]
 
 
@@ -222,7 +302,7 @@ class Conversation:
                  attendre: Callable[[float], None] = time.sleep) -> None:
         self.moteur = moteur
         if cle is None:
-            cle = os.environ.get(moteur.variable_de_la_cle, "") if moteur.variable_de_la_cle else ""
+            cle = trouver_la_cle(moteur.variable_de_la_cle)[0] if moteur.variable_de_la_cle else ""
         if moteur.variable_de_la_cle and not cle:
             raise CleAbsente(moteur.variable_de_la_cle)
         self._cle = cle
@@ -325,9 +405,9 @@ class Conversation:
                     texte = None
                 if isinstance(texte, str) and nettoyer(texte):
                     return nettoyer(texte), duree, essai
-                raison = f"réponse sans texte : {_extrait(contenu)}"
+                raison = f"réponse sans texte : {_extrait(contenu, cle=self._cle)}"
                 continue
-            raison = f"code {code} : {_extrait(contenu)}"
+            raison = f"code {code} : {_extrait(contenu, cle=self._cle)}"
             if code == 400 and self._adapter(contenu):
                 continue
             if code not in self.A_REESSAYER:

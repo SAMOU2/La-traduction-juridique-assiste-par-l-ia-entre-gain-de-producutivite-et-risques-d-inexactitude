@@ -2,10 +2,11 @@
 
 Ces scripts ne font pas partie de l'application : ils servent à choisir l'IA (étape 2 du plan). GitHub les
 lance sur ses machines. Les tests, eux, n'ont besoin ni d'internet, ni d'une clé, ni d'une IA : un faux
-service répond à la place des vrais.
+service répond à la place des vrais. Ils ne lisent jamais le fichier de clés de l'ordinateur (« .env »).
 """
 
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -24,6 +25,17 @@ import moteurs  # noqa: E402
 from moteurs import AR, FR, Conversation, Demande, Moteur  # noqa: E402
 
 VERIFICATION = RACINE / ".github" / "workflows" / "essai-des-ia.yml"
+#: Le fichier de clés que le programme lit sur un ordinateur, noté avant que les tests ne le remplacent.
+FICHIER_DE_CLES = moteurs.FICHIER_DE_CLES
+
+
+@pytest.fixture(autouse=True)
+def sans_fichier_de_cles(monkeypatch, tmp_path):
+    """Aucun test ne lit le fichier de clés de l'ordinateur : il peut contenir une vraie clé.
+
+    Le fichier désigné ici n'existe pas. Un test qui porte sur le fichier de clés écrit le sien.
+    """
+    monkeypatch.setattr(moteurs, "FICHIER_DE_CLES", tmp_path / "sans-cle" / ".env")
 
 
 # ====================================================================== mesures
@@ -295,6 +307,150 @@ def test_sans_cle_une_ia_qui_en_demande_une_n_est_pas_essayee(monkeypatch):
     assert "valeur-secrete" not in repr(reponse)  # … et ne revient dans aucun résultat
 
 
+# ====================================================================== la clé d'un service en ligne
+def fausse_cle() -> str:
+    """La forme d'une clé de NVIDIA, sans en être une. Elle est fabriquée ici : aucun fichier ne la contient."""
+    return "nvapi-" + "Ab3_" * 16
+
+
+def test_sur_un_ordinateur_la_cle_est_lue_dans_le_fichier_env(monkeypatch, tmp_path):
+    fichier = tmp_path / ".env"
+    monkeypatch.setattr(moteurs, "FICHIER_DE_CLES", fichier)
+    monkeypatch.delenv("CLE_D_ESSAI", raising=False)
+    assert moteurs.trouver_la_cle("CLE_D_ESSAI") == ("", "")  # ni variable, ni fichier
+    fichier.write_text("# Ma clé d'essai\nCLE_D_ESSAI=valeur-du-fichier\n", encoding="utf-8")
+    assert moteurs.trouver_la_cle("CLE_D_ESSAI") == ("valeur-du-fichier", moteurs.DANS_LE_FICHIER)
+    service = FauxService(texte_recu("القانون"))
+    conversation = Conversation(une_ia(variable_de_la_cle="CLE_D_ESSAI"), envoi=service.envoyer,
+                                attendre=service.attentes.append)
+    conversation.traduire([Demande(1, "La loi.", FR, AR)])
+    assert service.demandes[0][2] == "valeur-du-fichier"  # la clé du fichier part avec la question
+    # La variable d'environnement passe avant le fichier : c'est par elle que GitHub donne la clé des « secrets ».
+    # Un espace ou une fin de ligne collés avec la clé sont retirés.
+    monkeypatch.setenv("CLE_D_ESSAI", " valeur-de-github \n")
+    assert moteurs.trouver_la_cle("CLE_D_ESSAI") == ("valeur-de-github", moteurs.DANS_L_ENVIRONNEMENT)
+    # Une variable vide (sur GitHub : le secret n'existe pas) laisse la place au fichier.
+    monkeypatch.setenv("CLE_D_ESSAI", "")
+    assert moteurs.trouver_la_cle("CLE_D_ESSAI") == ("valeur-du-fichier", moteurs.DANS_LE_FICHIER)
+
+
+def test_la_liste_des_modeles_est_demandee_avec_la_cle_du_fichier(monkeypatch, tmp_path):
+    fichier = tmp_path / ".env"
+    fichier.write_text(f"{moteurs.CLE_NVIDIA}=valeur-du-fichier\n", encoding="utf-8")
+    monkeypatch.setattr(moteurs, "FICHIER_DE_CLES", fichier)
+    monkeypatch.delenv(moteurs.CLE_NVIDIA, raising=False)
+    recues = []
+
+    def envoi(adresse, corps, cle="", delai=60, entetes=None):
+        recues.append(cle)
+        return 200, {"data": []}, {}
+
+    constats = essai.noter_les_catalogues(tmp_path / "resultats", envoi=envoi)
+    assert recues == ["valeur-du-fichier"] and constats["nvidia"]["avec_cle"] is True
+    assert "valeur-du-fichier" not in (tmp_path / "resultats" / "catalogues.json").read_text(encoding="utf-8")
+
+
+def test_une_cle_que_le_service_recopie_dans_son_refus_est_masquee(monkeypatch, tmp_path, capsys):
+    """Les raisons des refus sont gardées dans les résultats, et les résultats sont publics."""
+    refus = (401, {"detail": "Invalid API key: valeur-secrete. " + "Voir la documentation. " * 20})
+    service = FauxService(refus)
+    reponse, = service.conversation(une_ia(), cle="valeur-secrete").traduire([Demande(1, "La loi.", FR, AR)])
+    assert reponse.texte is None and reponse.erreur.startswith("code 401")
+    assert "valeur-secrete" not in reponse.erreur and moteurs.CLE_MASQUEE in reponse.erreur
+    # La liste des modèles : même chose pour le constat écrit dans le dépôt.
+    monkeypatch.setenv(moteurs.CLE_NVIDIA, "valeur-secrete")
+    essai.noter_les_catalogues(tmp_path, envoi=lambda *arguments: (*refus, {}))
+    ecrit = (tmp_path / "catalogues.json").read_text(encoding="utf-8")
+    assert "valeur-secrete" not in ecrit and moteurs.CLE_MASQUEE in ecrit
+    # À l'écran, après un essai : combien de phrases sans réponse, et la première raison.
+    essai.dire_les_refus([{"erreur": ""}, {"erreur": reponse.erreur}, {"erreur": "code 500"}])
+    assert capsys.readouterr().out.startswith('  sans réponse : 2 ; première raison : code 401 : {"detail"')
+    essai.dire_les_refus([{"erreur": ""}])
+    assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize(("contenu", "attendu"), [
+    (b"CLE=abc\n", {"CLE": "abc"}),
+    # Le Bloc-notes de Windows : sa marque de début de fichier, ses fins de ligne, ses deux autres codages.
+    (b"\xef\xbb\xbfCLE=abc\r\nAUTRE=def\r\n", {"CLE": "abc", "AUTRE": "def"}),
+    ("CLE=abc\r\n".encode("utf-16"), {"CLE": "abc"}),
+    ("# clé d'accès\nCLE=abc\n".encode("cp1252"), {"CLE": "abc"}),
+    # Des espaces, des guillemets, un commentaire en fin de ligne.
+    (b"  CLE = abc  \n", {"CLE": "abc"}),
+    (b'CLE="abc"\n', {"CLE": "abc"}),
+    (b"CLE='abc'   # ma cle\n", {"CLE": "abc"}),
+    (b"CLE=abc # ma cle\n", {"CLE": "abc"}),
+    (b"CLE=a=b\n", {"CLE": "a=b"}),
+    # Une ligne en commentaire, une ligne pas encore remplie, une ligne qui n'est pas « NOM=valeur ».
+    (b"#CLE=abc\nCLE=\nAUTRE=   \n", {}),
+    (b"abc\n\n= abc\n", {}),
+])
+def test_le_fichier_de_cles_se_lit_comme_on_l_ecrit_a_la_main(tmp_path, contenu, attendu):
+    fichier = tmp_path / ".env"
+    fichier.write_bytes(contenu)
+    assert moteurs.lire_le_fichier_de_cles(fichier) == attendu
+
+
+def test_un_fichier_de_cles_absent_ou_illisible_ne_donne_aucune_cle(tmp_path):
+    assert moteurs.lire_le_fichier_de_cles(tmp_path / ".env") == {}
+    (tmp_path / ".env").mkdir()  # un dossier à la place du fichier
+    assert moteurs.lire_le_fichier_de_cles(tmp_path / ".env") == {}
+    assert moteurs.lire_le_fichier_de_cles() == {}  # le fichier que les tests désignent n'existe pas
+
+
+def test_une_cle_introuvable_dit_ou_la_ranger(monkeypatch, tmp_path):
+    fichier = tmp_path / ".env"
+    monkeypatch.setattr(moteurs, "FICHIER_DE_CLES", fichier)
+    message = moteurs.ou_ranger_la_cle("CLE_D_ESSAI")
+    assert "La clé « CLE_D_ESSAI » est introuvable" in message and "« secrets »" in message
+    assert "le fichier « .env »" in message and "« .env.example »" in message and "existe" not in message
+    # Le Bloc-notes ajoute parfois « .txt » au nom du fichier.
+    (tmp_path / ".env.txt").write_text("CLE_D_ESSAI=abc\n", encoding="utf-8")
+    message = moteurs.ou_ranger_la_cle("CLE_D_ESSAI")
+    assert "Un fichier « .env.txt » existe : son nom doit être « .env »" in message and "abc" not in message
+    # Le fichier est là, mais sa ligne n'est pas remplie.
+    fichier.write_text("CLE_D_ESSAI=\n", encoding="utf-8")
+    message = moteurs.ou_ranger_la_cle("CLE_D_ESSAI")
+    assert "la ligne « CLE_D_ESSAI= » y est vide ou absente" in message and ".env.txt" not in message
+
+
+def test_la_commande_cle_dit_ou_la_cle_est_lue_sans_l_afficher(monkeypatch, tmp_path, capsys):
+    fichier = tmp_path / ".env"
+    monkeypatch.setattr(moteurs, "FICHIER_DE_CLES", fichier)
+    monkeypatch.delenv(moteurs.CLE_NVIDIA, raising=False)
+    assert essai.main(["cle"]) == 1
+    assert f"La clé « {moteurs.CLE_NVIDIA} » est introuvable" in capsys.readouterr().out
+    fichier.write_text(f"{moteurs.CLE_NVIDIA}={fausse_cle()}\n", encoding="utf-8")
+    assert essai.main(["cle"]) == 0
+    sortie = capsys.readouterr().out
+    assert sortie.startswith(f"Clé « {moteurs.CLE_NVIDIA} » : lue dans le fichier .env (70 caractères).")
+    assert "nvapi" not in sortie and "Ab3_" not in sortie
+    # Avant l'essai d'une IA en ligne, la même chose est dite en une ligne ; rien pour une IA sans clé.
+    essai.annoncer_la_cle("nvidia-riva-translate")
+    essai.annoncer_la_cle("opus-mt")
+    assert capsys.readouterr().out == f"  clé « {moteurs.CLE_NVIDIA} » : lue dans le fichier .env\n"
+    monkeypatch.setenv(moteurs.CLE_NVIDIA, fausse_cle())
+    essai.annoncer_la_cle("nvidia-riva-translate")
+    assert capsys.readouterr().out == f"  clé « {moteurs.CLE_NVIDIA} » : lue dans la variable d'environnement\n"
+
+
+def test_le_modele_du_fichier_de_cles_ne_contient_aucune_cle():
+    """Le modèle (« .env.example ») est dans le dépôt, donc public. Le vrai fichier (« .env ») n'y est jamais."""
+    modele = moteurs.MODELE_DU_FICHIER_DE_CLES
+    assert modele == RACINE / ".env.example" and FICHIER_DE_CLES == RACINE / ".env"
+    assert moteurs.lire_le_fichier_de_cles(modele) == {}  # aucune ligne n'est remplie
+    # Tout y est commentaire, sauf une ligne à remplir pour chaque clé que les IA de la liste demandent.
+    lignes = modele.read_text(encoding="utf-8").splitlines()
+    assert [ligne for ligne in lignes if ligne and not ligne.startswith("#")] == [
+        f"{variable}=" for variable in essai.cles_demandees()]
+    assert essai.cles_demandees() == [moteurs.CLE_NVIDIA]
+    # Le fichier de clés n'est jamais envoyé au dépôt ; son modèle, lui, l'est.
+    regles = [ligne.strip() for ligne in (RACINE / ".gitignore").read_text(encoding="utf-8").splitlines()
+              if ligne.strip() and not ligne.startswith("#")]
+    assert {".env", ".env.*", "*.enc"} <= set(regles)
+    assert regles.index("!.env.example") > regles.index(".env.*")
+
+
 def test_la_reponse_est_debarrassee_de_ce_qui_n_est_pas_la_traduction():
     assert moteurs.nettoyer("<think>Je réfléchis.</think>\nالعقد.") == "العقد."
     assert moteurs.nettoyer("```\nالعقد.\n```") == "العقد."
@@ -349,35 +505,71 @@ HORS_DEPOT = {".git", "build", "dist", ".venv", "venv", "env", "node_modules", "
 PAS_DU_TEXTE = {".png", ".ico", ".doc", ".docx", ".msi", ".pdf", ".pyc", ".jpg", ".jpeg", ".gif", ".zip"}
 
 
+def est_un_fichier_de_cles(fichier) -> bool:
+    """Le fichier de clés d'un ordinateur (« .env », « .env.local »…), mais pas son modèle."""
+    return (fichier.name == ".env" or fichier.name.startswith(".env.")) and fichier.name != ".env.example"
+
+
+def fichiers_fautifs(racine, sur_github: bool) -> list[str]:
+    """Les fichiers de texte du dossier où une clé d'accès est écrite.
+
+    Sur un ordinateur, le fichier de clés n'est pas lu : la clé y est à sa place, et il n'est jamais envoyé au
+    dépôt. Sur une machine de GitHub, le dossier ne contient que le dépôt : un fichier de clés n'a rien à y
+    faire. Il est fautif, même vide : quelqu'un l'a envoyé au dépôt.
+    """
+    fautifs = []
+    for fichier in racine.rglob("*"):
+        if (not fichier.is_file() or fichier.suffix.lower() in PAS_DU_TEXTE
+                or HORS_DEPOT.intersection(fichier.relative_to(racine).parts)):
+            continue
+        if est_un_fichier_de_cles(fichier):
+            if sur_github:
+                fautifs.append(fichier.relative_to(racine).as_posix())
+        elif CLE_D_ACCES.search(fichier.read_text(encoding="utf-8", errors="ignore")):
+            fautifs.append(fichier.relative_to(racine).as_posix())
+    return sorted(fautifs)
+
+
 def test_aucune_cle_d_acces_n_est_ecrite_dans_le_depot():
     """Le dépôt est public : une clé écrite dans un fichier, quel qu'il soit, serait lue par tout le monde.
 
     Si ce test échoue, la clé est déjà publique : supprimez-la tout de suite chez le fournisseur (pour NVIDIA,
-    sur build.nvidia.com), puis retirez-la du fichier. Une clé se range dans les « secrets » du dépôt GitHub.
+    sur build.nvidia.com), puis retirez-la du fichier. Sur GitHub, une clé se range dans les « secrets » du
+    dépôt ; sur un ordinateur, dans le fichier « .env », qui n'est jamais envoyé.
     """
     for fichier in [*DOSSIER.glob("*.py"), DOSSIER / "demande.txt", VERIFICATION]:
         texte = fichier.read_text(encoding="utf-8")
         assert "nvapi-" not in texte and "Bearer ey" not in texte and "ghp_" not in texte, fichier.name
     # Tous les fichiers de texte du dépôt. Le message nomme le fichier, jamais la clé.
-    fautifs = []
-    for fichier in RACINE.rglob("*"):
-        if (fichier.is_file() and fichier.suffix.lower() not in PAS_DU_TEXTE
-                and not HORS_DEPOT.intersection(fichier.relative_to(RACINE).parts)
-                and CLE_D_ACCES.search(fichier.read_text(encoding="utf-8", errors="ignore"))):
-            fautifs.append(fichier.relative_to(RACINE).as_posix())
-    assert fautifs == [], f"une clé d'accès est écrite dans : {', '.join(fautifs)}"
-    # La clé de NVIDIA ne vient que des secrets du dépôt.
+    fautifs = fichiers_fautifs(RACINE, sur_github=os.environ.get("GITHUB_ACTIONS") == "true")
+    assert fautifs == [], (
+        f"une clé d'accès, ou un fichier de clés, est dans le dépôt : {', '.join(fautifs)}. Si une vraie clé y est "
+        "écrite, elle est publique : supprimez-la tout de suite chez le fournisseur (pour NVIDIA, sur "
+        "build.nvidia.com), puis retirez-la du fichier.")
+    # Sur les machines de GitHub, la clé de NVIDIA ne vient que des secrets du dépôt.
     assert "NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}" in VERIFICATION.read_text(encoding="utf-8")
-    # Les fichiers où l'on écrit d'habitude une clé ne sont jamais envoyés au dépôt.
-    ecartes = (RACINE / ".gitignore").read_text(encoding="utf-8").split()
-    assert {".env", ".env.*", "*.enc"} <= set(ecartes)
 
 
 def test_une_cle_ecrite_dans_un_fichier_serait_reconnue():
     """Le test précédent ne vaut que si son motif reconnaît une clé : essai sur une fausse clé, fabriquée ici."""
-    fausse = "nvapi-" + "Ab3_" * 16  # la forme d'une clé de NVIDIA, sans en être une
+    fausse = fausse_cle()
     assert CLE_D_ACCES.search(f"NVIDIA_API_KEY={fausse}") and CLE_D_ACCES.search(f'cle = "{fausse}"')
     assert not CLE_D_ACCES.search("la clé commence par « nvapi- »") and not CLE_D_ACCES.search("un risk-management")
+
+
+def test_le_fichier_de_cles_n_est_fautif_que_s_il_est_dans_le_depot(tmp_path):
+    (tmp_path / ".env").write_text(f"NVIDIA_API_KEY={fausse_cle()}\n", encoding="utf-8")
+    (tmp_path / ".env.example").write_text("NVIDIA_API_KEY=\n", encoding="utf-8")
+    (tmp_path / "sous").mkdir()
+    (tmp_path / "sous" / ".env.local").write_text("", encoding="utf-8")
+    (tmp_path / "sous" / "notes.txt").write_text(f"ma clé : {fausse_cle()}\n", encoding="utf-8")
+    # Sur un ordinateur : dans « .env », la clé est à sa place. Ailleurs, elle est signalée.
+    assert fichiers_fautifs(tmp_path, sur_github=False) == ["sous/notes.txt"]
+    # Sur une machine de GitHub : tout ce qui est là vient du dépôt, le fichier de clés aussi, même vide.
+    assert fichiers_fautifs(tmp_path, sur_github=True) == [".env", "sous/.env.local", "sous/notes.txt"]
+    # Une clé écrite dans le modèle est signalée partout : le modèle est public.
+    (tmp_path / ".env.example").write_text(f"NVIDIA_API_KEY={fausse_cle()}\n", encoding="utf-8")
+    assert fichiers_fautifs(tmp_path, sur_github=False) == [".env.example", "sous/notes.txt"]
 
 
 # ====================================================================== l'essai

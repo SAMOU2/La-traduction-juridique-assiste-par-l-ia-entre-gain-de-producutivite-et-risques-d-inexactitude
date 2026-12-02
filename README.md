@@ -460,7 +460,7 @@ Windows, avec la version 0.5.3 : elle montre l'ancienne fiche, à cinq colonnes.
 | Message au service informatique | Fait : l'application prépare le message, le logiciel de messagerie de l'ordinateur l'envoie. L'adresse du service est à saisir dans « Paramètres ». |
 | Liaison avec un service d'intelligence artificielle en ligne | Essayée dans la version 0.6, **retirée dans la version 0.7** : voir [L'essai d'un service d'IA (version 0.6)](#lessai-dun-service-dia-version-06). L'application ne se connecte à rien. |
 | Installeur pour Windows (fichier `.msi`) | Fait (version 0.5.3) : voir [Installation](#installation). Il est fabriqué et essayé automatiquement sur une machine Windows. **Personne ne l'a encore installé à la main** : voir les [limites connues](#limites-connues). |
-| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026) : les 867 tests réussissent sur les deux systèmes. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
+| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026). Les 886 tests réussissent sur les deux systèmes. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
 | Choix de l'IA de traduction (étape 2 du [plan](PLAN.md)) | **Commencé, pas fini.** Les IA installées sur l'ordinateur ont été essayées sur soixante phrases de textes officiels ; les IA en ligne attendent une clé d'essai ; personne n'a encore lu les traductions. Rien ne change dans l'application : voir [docs/essai-des-ia.md](docs/essai-des-ia.md). |
 
 ### Installation
@@ -1787,6 +1787,7 @@ main.py                      lance l'application
 requirements.txt             bibliothèques nécessaires
 requirements-dev.txt         bibliothèques nécessaires aux tests
 .gitattributes               fins de ligne des fichiers de texte : les mêmes sur tous les systèmes
+.env.example                 modèle du fichier « .env » : la clé d'un service d'IA, pour l'essai des IA sur un ordinateur
 donnees/
   glossaire_juridique.csv    glossaire d'exemple (5 000 entrées)
 traducteur/
@@ -1875,7 +1876,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-Les 867 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
+Les 886 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
 40 entrées (`tests/donnees/glossaire_essai.csv`), pour que leurs résultats ne dépendent pas du
 contenu du glossaire fourni. Les tests de `tests/test_glossaire_fourni.py` portent sur ce
 dernier : ils contiennent des nombres (5 000 entrées, 70 résultats pour « contrat ») à mettre
@@ -1907,12 +1908,16 @@ aussi quand un test est ignoré (sur ces machines, tout doit s'exécuter), quand
 vont pas au bout et quand ils durent plus de 25 minutes. Les 29 tests de
 `tests/test_outil_tests.py` portent sur ce script ; quatre d'entre eux le lancent pour de bon.
 
-Les 59 tests de `tests/test_essai_ia.py` portent sur l'essai des IA : les mesures, la façon
+Les 78 tests de `tests/test_essai_ia.py` portent sur l'essai des IA : les mesures, la façon
 d'interroger chaque IA, les phrases d'essai. Ils n'ont besoin ni d'internet, ni d'une clé, ni
 d'une IA : un faux service répond à la place des vrais. L'un d'eux refait le fichier des
 phrases d'essai à partir des textes officiels et vérifie qu'il est identique à celui du dépôt.
 Un autre lit tous les fichiers du dépôt et échoue si une clé d'accès y est écrite : le dépôt
-est public, une clé se range dans les « secrets » de GitHub.
+est public. Sur GitHub, une clé se range dans les « secrets » du dépôt. Sur un ordinateur, elle
+s'écrit dans le fichier `.env`, que git n'envoie jamais et que les tests ne lisent pas : voir
+[Où ranger la clé](docs/essai-des-ia.md#où-ranger-la-clé). Dix-neuf tests portent sur cette
+clé : la lecture du fichier `.env`, son modèle (`.env.example`), ce que le programme dit quand
+la clé manque, et le masquage de la clé si un service la recopie dans un message d'erreur.
 
 Trois réglages de `tests/conftest.py` font que le résultat ne dépend ni du système, ni du test
 précédent. Les 5 tests de `tests/test_reglages_des_tests.py` les surveillent.
