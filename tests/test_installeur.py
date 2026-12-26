@@ -205,11 +205,24 @@ def test_les_fichiers_de_qt_inutiles_sont_ecartes(chemin):
     "PySide6\\translations\\qtbase_fr.qm",  # les menus « Copier », « Coller »… en français
     "PySide6/Qt/translations/qtbase_fr.qm",
     "libcrypto-3.dll", "libssl-3.dll",  # celles de Python, à ne pas confondre avec celles de Qt
+    # Ce dont Python a besoin pour joindre un service d'IA et pour ranger la clé dans le coffre de Windows.
+    "_ssl.pyd", "_socket.pyd", "select.pyd", "_ctypes.pyd", "libffi-8.dll",
     "donnees\\glossaire_juridique.csv", "regex\\_regex.cp313-win_amd64.pyd",
     "tls.dll", "generic\\module.pyd",  # un nom qui ressemble ne suffit pas : il faut le dossier « plugins »
 ])
 def test_les_fichiers_dont_l_application_a_besoin_sont_gardes(chemin):
     assert not superflu.est_superflu(chemin)
+
+
+def test_le_resume_dit_ce_que_le_controle_a_constate_de_l_ia():
+    rapport = {"ia": {"traduction": {"phrases": 2, "etat": "Traduction par l’IA · à relire"},
+                      "coffre": {"nom": "le coffre de Windows", "garde_la_cle_apres_la_fermeture": True},
+                      "chiffrement": {"bibliotheque": "OpenSSL 3.0.15 3 Sep 2024", "certificats": 60}}}
+    assert construire.resume_de_l_ia(rapport) == (
+        "2 phrases traduites, état « Traduction par l’IA · à relire » ; clé rangée dans le coffre de Windows, "
+        "gardée après la fermeture ; OpenSSL 3.0.15 3 Sep 2024")
+    # Un rapport sans la partie « ia » (une étape qui a échoué) se résume sans erreur.
+    assert construire.resume_de_l_ia({}) == "le rapport ne dit rien de l'IA"
 
 
 def test_le_tri_separe_les_entrees_gardees_des_entrees_ecartees():

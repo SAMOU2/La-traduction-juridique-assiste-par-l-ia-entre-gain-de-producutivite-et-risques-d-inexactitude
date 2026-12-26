@@ -53,6 +53,7 @@ TERME = "terme"  # terme du glossaire, traduit
 ATTESTE = "atteste"  # passage d'une phrase reprise d'un exemple du glossaire
 SOURCE = "source"  # mot absent du glossaire : il reste dans la langue source
 NEUTRE = "neutre"  # espaces, ponctuation, nombres
+IA = "ia"  # passage écrit par une IA (voir le sous-paquet ``ia``) : ce module n'en produit pas
 
 #: Règles appliquées pendant la traduction : identifiant -> (famille, libellé).
 REGLES: dict[str, tuple[str, str]] = {
@@ -152,7 +153,7 @@ def cle_phrase(texte: str) -> str:
 
 @dataclass(frozen=True)
 class Morceau:
-    """Un morceau du texte traduit, avec sa nature (``TERME``, ``ATTESTE``, ``SOURCE`` ou ``NEUTRE``)."""
+    """Un morceau du texte traduit, avec sa nature (``TERME``, ``ATTESTE``, ``SOURCE``, ``NEUTRE`` ou ``IA``)."""
 
     texte: str
     nature: str
@@ -242,6 +243,9 @@ class Traduction:
     mots_absents: list[str] = field(default_factory=list)
     #: Nombre d'applications de chaque règle (voir ``REGLES``).
     regles: Counter = field(default_factory=Counter)
+    #: Quand le texte a été traduit par une IA : le bilan de cette traduction (``ia.traduction.BilanIA``).
+    #: ``None`` pour une traduction faite avec le glossaire seul, la seule que ce module produit.
+    ia: object | None = None
 
     @property
     def texte(self) -> str:

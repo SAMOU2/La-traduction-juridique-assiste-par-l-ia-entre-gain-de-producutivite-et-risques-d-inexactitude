@@ -302,6 +302,17 @@ def verifier_les_bibliotheques(resume: Resume) -> None:
 
 
 # ---------------------------------------------------------------------- étape 3 : contrôle du programme
+def resume_de_l_ia(rapport: dict) -> str:
+    """Ce que le contrôle a constaté de l'IA, en une ligne. Aucune vraie IA n'est appelée pendant le contrôle."""
+    ia = rapport.get("ia") or {}
+    if not ia:
+        return "le rapport ne dit rien de l'IA"
+    traduction, coffre = ia.get("traduction") or {}, ia.get("coffre") or {}
+    garde = "gardée après la fermeture" if coffre.get("garde_la_cle_apres_la_fermeture") else "non gardée"
+    return (f"{traduction.get('phrases', 0)} phrases traduites, état « {traduction.get('etat', '')} » ; clé rangée "
+            f"dans {coffre.get('nom', '?')}, {garde} ; {(ia.get('chiffrement') or {}).get('bibliotheque', '?')}")
+
+
 def controler(programme: pathlib.Path, nom: str, resume: Resume, quoi: str) -> dict:
     """Lance le programme avec ``--controle`` et renvoie son rapport ; échoue si le contrôle n'a pas réussi."""
     dossier = TRAVAIL / "controles" / nom
@@ -335,6 +346,11 @@ def controler(programme: pathlib.Path, nom: str, resume: Resume, quoi: str) -> d
     if not rapport["application"]["installee"] or rapport["application"]["version"] != __version__:
         raise Echec(etape, f"{quoi} : le rapport ne vient pas du programme fabriqué.",
                     json.dumps(rapport["application"], ensure_ascii=False))
+    # Installée sous Windows, l'application range la clé du service d'IA dans le coffre de Windows.
+    coffre = (rapport.get("ia") or {}).get("coffre") or {}
+    if not coffre.get("garde_la_cle_apres_la_fermeture"):
+        raise Echec(etape, f"{quoi} : la clé du service d'IA ne serait pas rangée dans le coffre de Windows.",
+                    json.dumps(rapport.get("ia"), ensure_ascii=False))
     attendu = (programme.parent / GLOSSAIRE).resolve()
     if pathlib.Path(rapport["glossaire"]["fichier"]).resolve() != attendu:
         raise Echec(etape, f"{quoi} : le glossaire chargé n'est pas celui du dossier de l'application.",
@@ -346,7 +362,9 @@ def controler(programme: pathlib.Path, nom: str, resume: Resume, quoi: str) -> d
             f"{quoi} : le programme s'ouvre et se contrôle lui-même en {duree} s — écran de démarrage, "
             f"{rapport['glossaire']['entrees']} entrées du glossaire fourni, recherche d'un terme, menu « Plus de "
             f"détails », traduction du texte d'exemple, fiche d'un terme ouverte depuis le texte, terme allumé "
-            f"sous le pointeur, document Word écrit et relu, cinq écrans affichés, menus de Qt en français "
+            f"sous le pointeur, document Word écrit et relu, IA éteinte au départ puis essayée avec un service "
+            f"de comédie ouvert dans le programme ({resume_de_l_ia(rapport)}), cinq écrans affichés, menus de Qt "
+            f"en français "
             f"({systeme['nom']}, Python {systeme['python']}, Qt {systeme['qt']}, écran {systeme['ecran']}, "
             f"police {systeme['police']})")
     else:

@@ -200,7 +200,8 @@ def test_aucun_bouton_n_est_plus_etroit_que_son_texte(fenetre, application, tail
 # ------------------------------------------------------------------ paramètres
 def test_les_parametres_presentent_le_glossaire_charge(fenetre):
     parametres = fenetre.page_parametres
-    assert [carte.titre.text() for carte in parametres.cartes] == ["Glossaire", "Affichage", "Service informatique"]
+    assert [carte.titre.text() for carte in parametres.cartes] == [
+        "Glossaire", "Intelligence artificielle", "Affichage", "Service informatique"]
     # Le glossaire fourni est désigné par ce qu'il est : le nom de son fichier n'est pas affiché.
     assert parametres.nom_du_glossaire.texte_complet() == "Glossaire juridique"
     assert parametres.dossier_du_glossaire.texte_complet() == "Fourni avec l’application"
@@ -219,14 +220,25 @@ def test_les_parametres_presentent_le_glossaire_charge(fenetre):
 
 
 def test_les_parametres_ne_montrent_que_les_reglages(fenetre, application):
-    """Version 0.16 : ni sous-titre, ni phrase d'explication. Chaque carte montre ce qui se règle, rien d'autre."""
+    """Version 0.16 : ni sous-titre, ni phrase d'explication. Chaque carte montre ce qui se règle, rien d'autre.
+
+    Version 0.19 : la partie « Intelligence artificielle » dit en plus deux choses, toujours : si l'IA est
+    allumée ou éteinte, et où part le texte.
+    """
     fenetre.definir_mode(MODE_PARAMETRES)
     application.processEvents()
     parametres = fenetre.page_parametres
     assert textes(parametres) == [
         "Glossaire", "Glossaire juridique", "Fourni avec l’application", "40 entrées",
+        "Intelligence artificielle", "Utiliser l’IA", "Éteinte : l’application ne se connecte à rien.",
+        "Adresse du service", "Modèle", "Clé d’accès",
+        "Cette adresse est celle de cet ordinateur : le texte ne le quitte pas. Une IA installée sur l’ordinateur "
+        "n’a pas besoin de clé.",
         "Affichage", "Animations", "Écran de démarrage",
         "Service informatique"]
+    assert parametres.ia.reglage.toolTip() == (
+        "<qt>Facultatif. Une IA peut traduire le texte entier ; le glossaire lui donne les termes à employer. "
+        "Ce qu’écrit une IA est toujours à relire.</qt>")
     # Ce que les phrases retirées expliquaient est dans les infobulles, et lu par un lecteur d'écran.
     assert parametres.reglage_animations.toolTip() == f"<qt>{parametres.INFO_ANIMATIONS}</qt>"
     assert parametres.reglage_demarrage.toolTip() == f"<qt>{parametres.INFO_DEMARRAGE}</qt>"
@@ -274,6 +286,15 @@ def test_un_lecteur_d_ecran_recoit_le_texte_des_infobulles_sans_balise(fenetre, 
             "d’aide.",
             "Relire le fichier après l’avoir modifié (F5)",
             "Reprendre le glossaire livré avec l’application",
+            "Facultatif. Une IA peut traduire le texte entier ; le glossaire lui donne les termes à employer. "
+            "Ce qu’écrit une IA est toujours à relire.",
+            "Adresse du service d’IA. Celle du logiciel Ollama, installé sur cet ordinateur, est déjà saisie : "
+            "http://localhost:11434/v1",
+            "Nom du modèle, tel que le service l’écrit. Exemple : gemma3:4b",
+            "La clé créée sur le site d’un service en ligne. Une IA installée sur cet ordinateur n’en a pas besoin.",
+            "Afficher ou masquer la clé à l’écran",
+            "Demander au service la liste de ses modèles, puis un mot au modèle",
+            "Retirer la clé du coffre",
             parametres.INFO_ANIMATIONS, parametres.INFO_DEMARRAGE, parametres.INFO_ADRESSE},
         MODE_AIDE: {aide.INFO_MESSAGE},
     }
@@ -281,7 +302,7 @@ def test_un_lecteur_d_ecran_recoit_le_texte_des_infobulles_sans_balise(fenetre, 
 
 def test_regler_les_animations(fenetre, reglages, application, avertissements):
     parametres = fenetre.page_parametres
-    assert [carte.titre.text() for carte in parametres.cartes][1] == "Affichage"
+    assert [carte.titre.text() for carte in parametres.cartes][2] == "Affichage"
     assert parametres.reglage_animations.titre.text() == "Animations"
     # Le réglage n'affiche que son nom ; ce qu'il fait est dit dans l'infobulle.
     assert textes(parametres.reglage_animations) == ["Animations"]
@@ -386,7 +407,9 @@ def test_le_centre_d_aide(fenetre, application):
     # Les questions fréquentes, avec leur réponse.
     assert [question.text() for question in aide.questions] == [question for question, _ in pages.QUESTIONS] == [
         "Comment chercher un terme ?", "Comment traduire un texte ?",
-        "Pourquoi des mots restent-ils dans la langue d’origine ?", "Que signifie la mention « À vérifier » ?",
+        "Pourquoi des mots restent-ils dans la langue d’origine ?",
+        "Comment traduire avec une IA ?",  # version 0.19
+        "Que signifie la mention « À vérifier » ?",
         "Que signifie la mention « Attesté » ?",  # version 0.18
         "Comment compléter le glossaire ?", "Comment utiliser un autre glossaire ?"]
     contenu = textes(aide.carte_questions)
@@ -515,10 +538,13 @@ def test_la_description_de_la_plateforme(fenetre, application):
     assert not any(__version__ in texte or "ersion" in texte for texte in contenu)
     # Elle ne décrit plus l'ancienne fiche en cinq champs, ni les cartes de l'écran « Texte ».
     assert not any("cinq champs" in texte or "enchaînement" in texte for texte in contenu)
-    # « À savoir » : quatre points. Les deux derniers disent ce que valent les deux mentions de la fiche ; depuis la
-    # version 0.18, un équivalent « attesté » n'est pas présenté comme vérifié.
+    # « À savoir » : cinq points. Le troisième et le quatrième disent ce que valent les deux mentions de la fiche ;
+    # depuis la version 0.18, un équivalent « attesté » n'est pas présenté comme vérifié. Le cinquième, depuis la
+    # version 0.19 : l'IA est facultative, éteinte au départ, et ce qu'elle écrit est à relire.
     a_savoir = textes(description.carte_a_savoir)[1:]
-    assert len(a_savoir) == 4
+    assert len(a_savoir) == 5
+    assert a_savoir[4] == ("Une IA peut traduire le texte entier si vous l’allumez dans « Paramètres ». Elle est "
+                           "facultative, et éteinte au départ. Ce qu’elle écrit est toujours à relire.")
     assert "marqués « À vérifier »" in a_savoir[2] and a_savoir[2].endswith("l’application ne les vérifie pas.")
     assert a_savoir[3].startswith("Un équivalent marqué « Attesté » se lit, avec le terme, dans un texte officiel")
     assert "personne ne l’a relu" in a_savoir[3] and "vérifié" not in a_savoir[3]

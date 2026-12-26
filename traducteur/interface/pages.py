@@ -97,8 +97,22 @@ QUESTIONS = (
       "La traduction s’affiche à droite du texte. Dessous, la liste des termes juridiques du texte : cliquez "
       "sur un terme pour ouvrir sa fiche, puis sur « Retour au texte » pour revenir.")),
     ("Pourquoi des mots restent-ils dans la langue d’origine ?",
-     ("L’application traduit avec le glossaire, et avec lui seul. Un mot absent du glossaire reste dans sa "
-      "langue, écrit en gris : il est à traduire à la main.",)),
+     ("Sans l’IA, l’application traduit avec le glossaire, et avec lui seul. Un mot absent du glossaire reste "
+      "dans sa langue, écrit en gris : il est à traduire à la main.",
+      "Avec l’IA, c’est une phrase entière qui peut rester dans sa langue, en gris : l’IA ne l’a pas traduite, "
+      "ou la traduction a été arrêtée. Laissez le pointeur sur l’état de la traduction pour lire la raison.")),
+    ("Comment traduire avec une IA ?",
+     ("L’IA est facultative, et éteinte au départ : l’application ne se connecte alors à rien. Pour l’allumer, "
+      "ouvrez « Paramètres », partie « Intelligence artificielle ».",
+      "L’adresse proposée est celle d’une IA installée sur cet ordinateur avec le logiciel Ollama : le texte ne "
+      "quitte pas l’ordinateur. Pour un service en ligne, saisissez son adresse, le nom du modèle et votre clé "
+      "d’accès. « Tester la connexion » dit si le service répond.",
+      "Sur l’écran « Texte », choisissez « IA » sous le texte, puis cliquez sur « Traduire ». Avant le premier "
+      "envoi, un message dit où part le texte : vous pouvez refuser. Chaque phrase est envoyée avec les "
+      "équivalents du glossaire à employer, sauf ceux qui portent la mention « À vérifier ». « Arrêter » garde "
+      "les phrases déjà traduites.",
+      "Une IA peut se tromper sur un mot, un nombre ou une négation, sans le signaler : relisez toujours ce "
+      "qu’elle écrit. Pour traduire sans rien envoyer, choisissez « Glossaire » sous le texte.")),
     ("Que signifie la mention « À vérifier » ?",
      ("Le glossaire ne cite pas de source pour cet équivalent, ces synonymes, cette définition ou cette phrase "
       "d’exemple : le texte n’est pas repris d’un texte officiel. Contrôlez-le dans un texte de loi ou un "
@@ -331,7 +345,7 @@ class PageInformation(QWidget):
 
 # ====================================================================== paramètres
 class PageParametres(PageInformation):
-    """Réglages : le glossaire utilisé, l'affichage, l'adresse du service informatique."""
+    """Réglages : le glossaire utilisé, l'intelligence artificielle, l'affichage, l'adresse du service informatique."""
 
     TITRE = "Paramètres"
     #: Ce que disent les infobulles : à quoi sert chaque réglage.
@@ -350,7 +364,8 @@ class PageParametres(PageInformation):
     #: L'adresse du service informatique a été enregistrée.
     adresse_changee = Signal(str)
 
-    def __init__(self, reglages: QSettings, parent: QWidget | None = None) -> None:
+    def __init__(self, reglages: QSettings, parent: QWidget | None = None, *, liaison=None) -> None:
+        """``liaison`` : les réglages de l'IA (``ia.Liaison``), partagés avec l'écran « Texte »."""
         super().__init__(parent)
         self.reglages = reglages
 
@@ -385,6 +400,14 @@ class PageParametres(PageInformation):
         self.bouton_recharger.clicked.connect(self.glossaire_a_recharger)
         self.bouton_fourni.clicked.connect(self.glossaire_fourni_demande)
         carte.ajouter_ligne([self.bouton_choisir, self.bouton_recharger, self.bouton_fourni])
+
+        # ---------------------------------------------------------- intelligence artificielle
+        from .ia import Liaison, PartieIA  # import tardif : le module « ia » se sert des cartes définies ici
+
+        self.liaison = liaison if liaison is not None else Liaison(reglages, parent=self)
+        self.carte_ia = self.ajouter_carte("Intelligence artificielle")
+        self.ia = PartieIA(self.carte_ia, self.liaison, self)
+        self.ia.message.connect(self.message)
 
         # ---------------------------------------------------------- affichage
         carte = self.carte_affichage = self.ajouter_carte("Affichage")
@@ -524,9 +547,9 @@ class PageDescription(PageInformation):
                                   "un terme ouvre sa fiche."), 12)
 
         carte = self.carte_traduction = self.ajouter_carte("Comment un texte est traduit")
-        carte.ajouter_texte("La traduction utilise le glossaire, et lui seul : ni dictionnaire général, ni service "
-                            "en ligne. Sur l’écran « Texte », un clic sur l’état de la traduction affiche le "
-                            "résultat de chacune des cinq étapes.")
+        carte.ajouter_texte("Au départ, la traduction utilise le glossaire, et lui seul : ni dictionnaire général, "
+                            "ni service en ligne. Sur l’écran « Texte », un clic sur l’état de la traduction "
+                            "affiche le résultat de chacune des cinq étapes.")
         self.traitement = [carte.ajouter(LigneNumerotee(rang, titre, texte, carre=True), 12 if rang == 1 else 8)
                            for rang, (titre, texte) in enumerate(TRAITEMENT, start=1)]
 
@@ -539,7 +562,9 @@ class PageDescription(PageInformation):
                 "Les équivalents, les synonymes, les définitions et les phrases d’exemple marqués « À vérifier » "
                 "ne citent pas de source. Ils viennent du glossaire : l’application ne les vérifie pas.",
                 "Un équivalent marqué « Attesté » se lit, avec le terme, dans un texte officiel publié en français "
-                "et en arabe. Un programme l’y a trouvé, personne ne l’a relu : lisez l’article cité.")):
+                "et en arabe. Un programme l’y a trouvé, personne ne l’a relu : lisez l’article cité.",
+                "Une IA peut traduire le texte entier si vous l’allumez dans « Paramètres ». Elle est facultative, "
+                "et éteinte au départ. Ce qu’elle écrit est toujours à relire.")):
             carte.ajouter(self._puce(texte), 12 if rang == 0 else 8)
 
         self.terminer()

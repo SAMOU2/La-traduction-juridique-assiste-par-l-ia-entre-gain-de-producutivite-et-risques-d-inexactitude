@@ -12,13 +12,71 @@ Le dépôt contient l'application (Python et PySide6) et les dessins qui l'ont p
 [proposition d'interface](#la-proposition-dinterface) et la
 [première maquette](#maquette-de-lapplication-de-bureau).
 
-**La suite :** le [plan de la version 1.0](PLAN.md). Une IA traduira le texte entier, le
-glossaire contrôlera les termes, et l'application montrera ce qu'il faut relire.
+**La suite :** le [plan de la version 1.0](PLAN.md). Une IA traduit le texte entier (c'est
+commencé avec la version 0.19), le glossaire contrôlera les termes, et l'application montrera
+ce qu'il faut relire.
 
-## L'application (version 0.18)
+## L'application (version 0.19)
 
-La version 0.18 **dit quels équivalents se lisent dans un texte officiel**. Un programme a
-cherché les 5 000 termes du glossaire dans la Constitution et dans treize lois, publiées en
+La version 0.19 **fait traduire le texte entier par une IA**, pour qui l'allume. L'IA est
+facultative et **éteinte à l'installation** : l'application ne se connecte alors à rien, comme
+avant. C'est le début de l'étape 4 du [plan](PLAN.md).
+
+- **Deux façons de traduire.** Dans « Paramètres », la partie « Intelligence artificielle » a
+  un interrupteur : « Utiliser l'IA ». Quand il est allumé, l'écran « Texte » montre deux
+  boutons sous le texte : « Glossaire » et « IA ». « Glossaire » traduit comme avant, sans rien
+  envoyer. « IA » envoie le texte à l'IA, phrase par phrase.
+- **Quelle IA.** L'adresse proposée est celle d'une IA installée sur l'ordinateur avec le
+  logiciel [Ollama](https://ollama.com) : le texte ne quitte pas l'ordinateur, et il ne faut
+  pas de clé. Le modèle proposé est `gemma3:4b` (Gemma 3 4B, 3,3 Go à télécharger) : c'est la
+  proposition provisoire de l'étape 2. Un service en ligne s'emploie aussi, avec son adresse,
+  le nom de son modèle et une clé d'accès. **Le choix de l'IA reste le vôtre** : l'étape 2
+  n'est pas finie.
+- **Rien ne part sans vous.** Avant le premier envoi à un service, un message dit où part le
+  texte : « Envoyer le texte » ou « Annuler ». Ensuite, rien n'est envoyé sans un clic sur
+  « Traduire » ou sur « Tester la connexion ».
+- **Ce qui est envoyé.** Chaque phrase part seule, avec les équivalents du glossaire à
+  employer : ceux qui sont « attestés », et eux seuls. L'écran compte les phrases traduites ;
+  le bouton « Arrêter » garde celles qui le sont déjà.
+- **Toujours « à relire ».** L'étiquette de résultat dit « Traduction par l'IA · à relire »,
+  jamais « Traduction terminée ». Une phrase que l'IA n'a pas traduite reste dans sa langue, en
+  gris, et elle est comptée.
+- **Une réponse mal faite est redemandée.** Quand elle reçoit les termes du glossaire, une
+  petite IA laisse parfois un mot dans la langue du texte, ou ajoute des guillemets. La phrase
+  est alors demandée une seconde fois, sans les termes. Si la seconde réponse a encore un de
+  ces défauts, la première est gardée, et le défaut est compté. L'étiquette donne les deux
+  nombres. **Ce contrôle regarde l'écriture, pas le sens.**
+- **La clé d'accès** d'un service en ligne est rangée dans le coffre de Windows, sous le nom
+  `TraducteurJuridique/ia`. Elle n'est pas écrite dans les réglages de l'application, comme
+  elle l'était dans la version 0.6. L'application n'écrit les textes dans aucun journal.
+- **Chaque panne a son message** : service introuvable, clé refusée, service trop lent, trop de
+  demandes, crédit épuisé. Ce qui est déjà traduit est gardé, et la traduction par le glossaire
+  reste possible.
+- **Le reste.** Le centre d'aide a une huitième question : « Comment traduire avec une IA ? ».
+  À chaque ouverture, l'application efface encore les réglages laissés par la version 0.6 :
+  ceux de la version 0.19 sont rangés sous un autre nom.
+- **Ce qui a été essayé.** Le 26 décembre 2026, les 1 280 tests réussissent sous Linux et les
+  1 283 sous Windows ; aucun n'appelle une vraie IA. Sous Windows, le programme installé a
+  traduit deux phrases avec un service de comédie, et il a rangé une clé de comédie dans le
+  vrai coffre. Sur une machine Linux de GitHub, le code de l'application a fait traduire le
+  texte d'exemple par `gemma3:4b` : cinq phrases sur cinq dans chaque sens, dont une à la
+  seconde demande.
+- **Ce qui n'a pas été fait. Personne n'a vu ces écrans sur un vrai écran**, et cette page n'en
+  montre aucune capture. **Aucune vraie IA n'a été essayée sous Windows, ni en ligne. Personne
+  n'a relu ce que l'IA a traduit.** Dans la phrase redemandée, « العقد » (« le contrat ») est
+  devenu « L'engagement » : sans les termes, l'IA ne les emploie plus. Les contrôles de
+  l'étape 5 ne sont pas faits : un terme attesté qui manque, un nombre changé ne sont pas
+  signalés.
+- **Ce qu'il vous reste à faire.** Installer cette version sur un ordinateur Windows, allumer
+  l'IA, traduire une page dans chaque sens, couper internet pendant une traduction, saisir une
+  mauvaise clé. Et choisir l'IA : c'est l'étape 2.
+
+Le détail est dans [Traduire avec une IA (version 0.19)](#traduire-avec-une-ia-version-019) :
+comment installer une IA sur l'ordinateur, ce qui est envoyé, où la clé est rangée, ce qui a
+été essayé et ce qui ne l'a pas été.
+
+La version 0.18 avait **dit quels équivalents se lisent dans un texte officiel**. Un programme
+a cherché les 5 000 termes du glossaire dans la Constitution et dans treize lois, publiées en
 arabe et en français au Journal officiel. **946 équivalents portent la mention « Attesté »**,
 avec le texte et l'article. Les 4 054 autres gardent la mention « À vérifier ». C'est l'étape 3
 du [plan](PLAN.md).
@@ -412,6 +470,9 @@ ajoutée à l'écran « Paramètres » :
 
 Le détail est dans
 [L'essai d'un service d'IA (version 0.6)](#lessai-dun-service-dia-version-06).
+Depuis la version 0.19, une partie « Intelligence artificielle » existe de nouveau, faite
+autrement, et l'application se connecte au service choisi quand l'IA est allumée : voir
+[Traduire avec une IA](#traduire-avec-une-ia-version-019).
 
 La version 0.5 a rempli la **contextualisation** des 1 000 entrées que le glossaire fourni
 comptait alors :
@@ -485,8 +546,10 @@ l'autre. La capture qui ouvre cette page est de la version 0.18, comme celles de
 « Terme » (« contrat ») et du centre d'aide. Celle de l'écran « Texte » avec un terme allumé
 est de la version 0.17. Celle de l'écran « Texte » sans terme allumé est de la version 0.10, et
 celle du terme « testament » de la version 0.16 : refaites avec la version 0.18, elles sont
-identiques. Celle de l'écran « Paramètres » est de la version 0.16 : cet écran n'a pas changé
-depuis. Les autres captures de l'écran « Terme » montrent la version qui les a apportées :
+identiques. Celle de l'écran « Paramètres » est de la version 0.16 : elle ne montre pas la
+partie « Intelligence artificielle » de la version 0.19, ni celle du centre d'aide sa huitième
+question. Aucune capture ne montre la traduction par une IA. Les autres captures de l'écran
+« Terme » montrent la version qui les a apportées :
 celle du terme « protégé » avec sa phrase est de la version 0.11, celle du terme « chèque
 barré » de la version 0.12, celles des termes « protégé » et « diversité biologique » avec
 leur définition de la version 0.13, celle du terme « diversité biologique » avec sa phrase de
@@ -507,7 +570,7 @@ version 0.5.3 : elle montre l'ancienne fiche, à cinq colonnes.*
 | --- | --- |
 | Lecture du glossaire CSV, chargé à l'ouverture de l'application | Fait |
 | Écran « Terme » : barre de recherche, fiche à deux colonnes (le terme et son équivalent), menu « Plus de détails » pour la définition, la contextualisation, les ressources, les expressions, les termes associés et les synonymes | Fait, dans les deux sens (français → arabe et arabe → français). Présentation refaite dans la version 0.10. |
-| Écran « Texte » : zones de texte, segmentation en phrases, découpage en mots, recherche de chaque mot dans le CSV, règles lexicales, grammaticales et sémantiques, reconstruction du paragraphe | Fait, dans les deux sens. La traduction se limite au contenu du glossaire : voir [Comment le texte est traduit](#comment-le-texte-est-traduit). Depuis la version 0.10 : le texte et sa traduction côte à côte, la liste des termes dessous, et un clic sur un terme ouvre sa fiche. |
+| Écran « Texte » : zones de texte, segmentation en phrases, découpage en mots, recherche de chaque mot dans le CSV, règles lexicales, grammaticales et sémantiques, reconstruction du paragraphe | Fait, dans les deux sens. Cette traduction, celle du choix « Glossaire », se limite au contenu du glossaire : voir [Comment le texte est traduit](#comment-le-texte-est-traduit). Depuis la version 0.10 : le texte et sa traduction côte à côte, la liste des termes dessous, et un clic sur un terme ouvre sa fiche. |
 | Import de fichiers `.txt`, `.docx`, `.doc` | Fait |
 | Export de la traduction en `.docx` ou `.txt` | Fait. L'export au format `.doc` n'est pas proposé ; Word ouvre les fichiers `.docx`. |
 | Écran de démarrage, barre latérale, écrans « Paramètres », « Description de la plateforme » et « Centre d'aide » | Fait (version 0.4). « Paramètres » et le centre d'aide affichent moins de texte depuis la version 0.16. Sous Windows, personne ne les a encore regardés : voir les [limites connues](#limites-connues). |
@@ -522,10 +585,11 @@ version 0.5.3 : elle montre l'ancienne fiche, à cinq colonnes.*
 | Un noyau de termes attestés : la mention « Attesté », avec le texte officiel et l'article (étape 3 du [plan](PLAN.md)) | **Commencé (version 0.18) : 946 équivalents sur 5 000 sont attestés** dans la Constitution et dans treize lois. Un programme a rapproché les deux versions des textes : **personne n'a relu le résultat**, et « attesté » ne veut pas dire « vérifié ». Le droit civil, le droit de la famille et le droit commercial sont peu couverts. Il reste à relire 30 termes tirés au sort, à décider quoi faire des 154 termes contredits, et à fixer l'objectif de la version 1.0 : voir [docs/glossaire-atteste.md](docs/glossaire-atteste.md). |
 | Écran « Texte » : le terme que le pointeur désigne s'allume dans le texte, dans la traduction et dans la liste des termes | **Fait (version 0.17).** Vérifié par des tests, avec un pointeur simulé, et sur des captures faites sans écran : **personne ne l'a essayé avec une vraie souris**. Voir les [limites connues](#limites-connues). |
 | Message au service informatique | Fait : l'application prépare le message, le logiciel de messagerie de l'ordinateur l'envoie. L'adresse du service est à saisir dans « Paramètres ». |
-| Liaison avec un service d'intelligence artificielle en ligne | Essayée dans la version 0.6, **retirée dans la version 0.7** : voir [L'essai d'un service d'IA (version 0.6)](#lessai-dun-service-dia-version-06). L'application ne se connecte à rien. |
+| Liaison avec un service d'intelligence artificielle en ligne | Essayée dans la version 0.6, **retirée dans la version 0.7** : voir [L'essai d'un service d'IA (version 0.6)](#lessai-dun-service-dia-version-06). Refaite autrement dans la version 0.19 : voir la ligne suivante. Tant que l'IA est éteinte, l'application ne se connecte à rien. |
+| Traduction du texte entier par une IA, installée sur l'ordinateur ou en ligne (étape 4 du [plan](PLAN.md)) | **Commencé (version 0.19).** L'IA est facultative et éteinte à l'installation. Chaque phrase part avec les équivalents attestés du glossaire, et la traduction est toujours « à relire ». Vérifié par les tests, par le contrôle de l'installeur sous Windows (avec un service de comédie) et par un essai avec une vraie IA, `gemma3:4b`, sur une machine Linux de GitHub. **Personne ne l'a essayé sur un vrai ordinateur** ; aucune vraie IA n'a été essayée sous Windows ni en ligne ; personne n'a relu les traductions. Voir [Traduire avec une IA](#traduire-avec-une-ia-version-019). |
 | Installeur pour Windows (fichier `.msi`) | Fait (version 0.5.3) : voir [Installation](#installation). Il est fabriqué et essayé automatiquement sur une machine Windows. **Personne ne l'a encore installé à la main** : voir les [limites connues](#limites-connues). |
-| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026). Les 929 tests réussissent sur les deux systèmes. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
-| Choix de l'IA de traduction (étape 2 du [plan](PLAN.md)) | **Commencé, pas fini.** Les IA installées sur l'ordinateur ont été essayées sur soixante phrases de textes officiels ; les IA en ligne attendent une clé d'essai ; personne n'a encore lu les traductions. Rien ne change dans l'application : voir [docs/essai-des-ia.md](docs/essai-des-ia.md). |
+| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026). Le 26 décembre 2026, les 1 280 tests réussissent sous Linux et les 1 283 sous Windows, où trois tests de plus essaient le coffre du système. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
+| Choix de l'IA de traduction (étape 2 du [plan](PLAN.md)) | **Commencé, pas fini.** Les IA installées sur l'ordinateur ont été essayées sur soixante phrases de textes officiels ; les IA en ligne attendent une clé d'essai ; personne n'a encore lu les traductions. **Le choix n'est pas fait.** Depuis la version 0.19, l'application propose au départ le modèle de la proposition provisoire, Gemma 3 4B ; il se change dans « Paramètres ». Voir [docs/essai-des-ia.md](docs/essai-des-ia.md). |
 
 ### Installation
 
@@ -539,7 +603,7 @@ Il y a deux façons d'installer l'application :
 1. Ouvrir la page
    [Releases](https://github.com/SAMOU2/La-traduction-juridique-assiste-par-l-ia-entre-gain-de-producutivite-et-risques-d-inexactitude/releases)
    du dépôt. Sous la version la plus récente, dans « Assets », télécharger le fichier dont le
-   nom finit par `.msi`, par exemple `Traducteur-juridique-0.18.0.msi`.
+   nom finit par `.msi`, par exemple `Traducteur-juridique-0.19.0.msi`.
 2. Double-cliquer sur le fichier téléchargé.
 3. Cliquer sur **Suivant**, puis sur **Installer**, puis sur **Terminer**. L'application s'ouvre.
 
@@ -843,6 +907,11 @@ termes juridiques du texte.
    petite fenêtre.
 10. **Copier** place la traduction dans le presse-papiers. **Exporter** l'enregistre dans un
     fichier `.docx` ou `.txt`. **Effacer** vide les deux zones.
+11. **Traduire avec une IA** (version 0.19). Quand l'IA est allumée dans « Paramètres », deux
+    boutons s'affichent sous le texte : « Glossaire » et « IA ». Avec « Glossaire », tout se
+    passe comme ci-dessus, et rien n'est envoyé. Avec « IA », le bouton **Traduire** envoie le
+    texte au service réglé, phrase par phrase ; pendant la traduction, il devient **Arrêter**.
+    Voir [Traduire avec une IA](#traduire-avec-une-ia-version-019).
 
 Chaque écran garde son propre sens de traduction.
 
@@ -867,6 +936,13 @@ Ce qui explique un réglage s'affiche dans son **infobulle**, quand le pointeur 
 - *Service informatique* : l'adresse électronique du service informatique. **Elle est vide à
   l'installation.** Il faut la saisir une fois, puis cliquer sur **Enregistrer**. L'infobulle
   du champ dit à quoi sert l'adresse : le centre d'aide l'utilise pour préparer un message.
+- *Intelligence artificielle* (version 0.19) : l'interrupteur « Utiliser l'IA », **éteint à
+  l'installation**, puis l'adresse du service, le modèle et la clé d'accès. Sous
+  l'interrupteur, une ligne dit ce qu'il en est : « Éteinte : l'application ne se connecte à
+  rien. » Sous les champs, une note dit si l'adresse est celle de l'ordinateur ou celle d'un
+  service en ligne, et où la clé est rangée. **Tester la connexion** dit si le service répond,
+  puis si le modèle répond. **Effacer la clé** la retire du coffre. Voir
+  [Traduire avec une IA](#traduire-avec-une-ia-version-019).
 
 **Description de la plateforme** — ce que fait l'application, la fiche d'un terme (ses deux
 colonnes et les six informations du menu « Plus de détails »), les deux écrans de travail, la
@@ -883,13 +959,18 @@ façon dont un texte est traduit, et ce qu'il faut savoir avant de se fier à un
 - Si aucun logiciel de messagerie ne répond, l'adresse est copiée dans le presse-papiers, pour
   écrire depuis une autre messagerie. **Copier l'adresse** la copie directement.
 - Tant que l'adresse n'est pas saisie, la carte le dit, et le bouton renvoie à « Paramètres ».
-- Sept questions fréquentes, puis la liste des raccourcis du clavier. L'une d'elles est
-  arrivée avec la version 0.18 : « Que signifie la mention « Attesté » ? ».
+- Huit questions fréquentes, puis la liste des raccourcis du clavier. Deux sont récentes :
+  « Que signifie la mention « Attesté » ? » (version 0.18) et « Comment traduire avec une
+  IA ? » (version 0.19).
 
 ### Comment le texte est traduit
 
-La traduction utilise **le glossaire CSV et lui seul** : ni dictionnaire général, ni service en
-ligne, ni modèle d'intelligence artificielle. Elle suit cinq étapes :
+Cette partie décrit la traduction par le glossaire : celle de l'application tant que l'IA est
+éteinte, et celle du choix « Glossaire » quand elle est allumée. La traduction par une IA est
+décrite plus bas : [Traduire avec une IA](#traduire-avec-une-ia-version-019).
+
+La traduction par le glossaire utilise **le glossaire CSV et lui seul** : ni dictionnaire
+général, ni service en ligne, ni modèle d'intelligence artificielle. Elle suit cinq étapes :
 
 1. **Segmentation** : le texte est découpé en phrases.
 2. **Découpage** : chaque phrase est découpée en mots.
@@ -943,9 +1024,145 @@ Ce que cela donne :
 
 Le résultat est une aide à la traduction. Il doit être complété et vérifié par le traducteur.
 
+### Traduire avec une IA (version 0.19)
+
+L'IA est facultative. Éteinte, comme à l'installation, elle ne change rien : l'application ne
+se connecte à rien, et elle traduit avec le glossaire seul. Allumée, elle traduit la phrase
+entière, verbes et mots courants compris : ce que le glossaire seul ne fait pas. **Ce qu'écrit
+une IA est toujours à relire** : elle peut se tromper sur un mot, un nombre ou une négation,
+sans le signaler.
+
+**Avec une IA installée sur l'ordinateur.** Le texte ne quitte pas l'ordinateur. Il ne faut pas
+de clé, et la traduction se fait sans internet.
+
+1. Installer le logiciel Ollama : <https://ollama.com>.
+2. Télécharger le modèle. Dans une fenêtre de commandes : `ollama pull gemma3:4b`. Il pèse
+   3,3 Go. À l'essai de l'étape 2, il demandait environ 8 Go de mémoire.
+3. Dans l'application, ouvrir « Paramètres », partie « Intelligence artificielle », et allumer
+   « Utiliser l'IA ». L'adresse (`http://localhost:11434/v1`) et le modèle (`gemma3:4b`) sont
+   déjà saisis. Le champ de la clé reste vide.
+4. Cliquer sur **Tester la connexion**. L'écran répond en deux lignes : le service répond-il,
+   puis le modèle répond-il.
+5. Sur l'écran « Texte », choisir « IA » sous le texte, puis cliquer sur **Traduire**.
+
+Personne n'a fait ces cinq gestes sous Windows : ils sont écrits d'après l'essai fait sous
+Linux, sur une machine de GitHub. Un autre modèle se choisit en écrivant son nom dans
+« Modèle » ; seul `gemma3:4b` a été essayé avec l'application.
+
+**Avec un service en ligne.** Le texte à traduire est envoyé à ce service : il quitte
+l'ordinateur, peut-être vers un autre pays, et le service peut l'enregistrer. N'envoyez ni
+texte confidentiel ni données personnelles sans en avoir le droit.
+
+- Dans « Paramètres », saisir l'adresse du service, le nom du modèle tel que le service
+  l'écrit, et la clé d'accès créée sur son site. L'adresse commence par « https:// » : avec
+  « http:// », la clé partirait sans chiffrement, et l'application refuse.
+- Le service doit comprendre les demandes au format dit « compatible OpenAI » : l'application
+  demande la liste des modèles à l'adresse `/models`, et les traductions à l'adresse
+  `/chat/completions`.
+- La clé n'est envoyée qu'au service pour lequel elle a été saisie, et seulement par une
+  connexion chiffrée. Si l'adresse change, l'écran le dit : il faut saisir la clé du nouveau
+  service.
+- **Aucun service en ligne n'a été essayé avec cette version** : la clé d'essai n'est pas dans
+  les « secrets » du dépôt. Voir [docs/essai-des-ia.md](docs/essai-des-ia.md).
+
+**Ce que fait l'application.**
+
+- **Elle demande l'accord.** Avant le premier envoi à un service, un message, « Avant d'envoyer
+  votre texte », dit où part le texte. « Envoyer le texte » accepte ; « Annuler » n'envoie
+  rien. L'accord vaut pour ce service : il n'est pas redemandé. Pour ne plus rien envoyer, il
+  suffit d'éteindre l'IA dans « Paramètres ».
+- **Elle envoie une phrase à la fois.** Le glossaire découpe le texte en phrases et y relève
+  les termes, comme avant. Chaque phrase part seule, avec une consigne et la liste des
+  équivalents à employer : ceux des termes de la phrase qui ne portent pas la mention « À
+  vérifier ». Dans le glossaire fourni, ce sont les 946 équivalents attestés. La consigne est
+  celle qui a été mesurée à l'étape 2 ; elle est écrite en anglais.
+- **Elle montre l'avancement.** L'étiquette compte les phrases : « L'IA traduit · 1 / 5
+  phrases ». Le bouton « Traduire » devient « Arrêter ». Arrêtée, la traduction garde ses
+  phrases traduites ; les autres restent dans leur langue, en gris. Tant que l'application
+  reste ouverte, un nouveau clic sur « Traduire » n'envoie pas de nouveau les phrases déjà
+  traduites.
+- **Elle refuse ou redemande certaines réponses :**
+  - une réponse écrite dans la langue du texte est refusée : la phrase est demandée une seconde
+    fois, sans les termes ;
+  - une réponse qui garde un mot écrit dans la langue du texte, ou qui ajoute des guillemets
+    que le texte n'a pas, est mal faite : la phrase est demandée une seconde fois, sans les
+    termes. La seconde réponse est prise si elle n'a pas ces défauts. Sinon la première est
+    gardée, et le défaut est compté : une traduction n'est jamais retirée pour un défaut ;
+  - une réponse coupée est refusée : il manquerait la fin de la phrase, sans que rien ne le
+    montre ;
+  - une phrase que l'IA n'a pas traduite reste dans la langue du texte, en gris, et elle est
+    comptée ;
+  - après trois phrases non traduites de suite, ou après une panne du service, la traduction
+    s'arrête. Ce qui est traduit est gardé.
+- **Elle dit ce qu'elle a fait.** L'étiquette de résultat dit « Traduction par l'IA · à
+  relire », ou « IA · 1 phrase sur 2 · à relire » quand des phrases ne sont pas traduites. Au
+  survol, elle nomme le modèle, dit où il se trouve, et compte : « 1 phrase a été redemandée
+  sans les termes : la première réponse était mal faite. », « 1 phrase garde un défaut
+  visible : un mot non traduit, ou des guillemets ajoutés. ». La petite fenêtre des étapes le
+  dit aussi, à l'étape 5.
+- **Elle repère les termes.** Dans la traduction, les équivalents du glossaire que l'IA a
+  écrits sont repérés comme dans une traduction par le glossaire : un clic ouvre leur fiche. La
+  traduction se copie et s'exporte de la même façon.
+- **Elle nomme chaque panne.** Par exemple : « Le service est introuvable. Vérifiez la
+  connexion à Internet, puis l'adresse du service dans « Paramètres ». », « Le service a refusé
+  la clé d'accès. Vérifiez la clé dans « Paramètres ». », « Le service reçoit trop de demandes.
+  Attendez une minute, puis réessayez. ». Le message rappelle comment traduire sans l'IA :
+  choisir « Glossaire » sous le texte.
+
+**La clé d'accès.**
+
+- Sous Windows, elle est rangée dans le coffre du système (le gestionnaire d'informations
+  d'identification), sous le nom `TraducteurJuridique/ia`. Elle n'est écrite ni dans les
+  réglages de l'application ni dans un fichier. L'écran la masque ; le bouton « Afficher » la
+  montre.
+- Pour la supprimer : bouton **Effacer la clé**, dans « Paramètres ». Elle se supprime aussi
+  dans Windows : ouvrir le gestionnaire d'informations d'identification (chercher
+  « identification » dans le menu Démarrer), puis « Informations d'identification Windows » ;
+  la clé est la ligne `TraducteurJuridique/ia`. Ces noms d'écrans de Windows sont écrits de
+  mémoire : personne ne les a vérifiés.
+- L'installeur ne touche pas au coffre : désinstaller l'application n'efface donc pas la clé.
+  Il faut l'effacer avant, dans « Paramètres ».
+- Effacée de l'ordinateur, la clé reste valable chez le service : pour qu'elle ne serve plus à
+  personne, il faut aussi la supprimer sur son site.
+- Hors de Windows, ou si le coffre ne s'ouvre pas, la clé n'est gardée que jusqu'à la fermeture
+  de l'application : l'écran le dit.
+
+**Ce qui a été essayé.**
+
+- **Les tests** : 339 tests sous Linux et 342 sous Windows, dans six fichiers (voir
+  [Tests](#tests)). Aucun n'appelle une vraie IA : un faux service répond à sa place.
+- **Le contrôle de l'installeur**, sous Windows. Le programme installé vérifie que l'IA est
+  éteinte au départ. Puis il l'allume, traduit deux phrases avec un service de comédie ouvert
+  dans le programme lui-même, range une clé de comédie dans le vrai coffre de Windows, la relit
+  et l'efface.
+- **Une vraie IA**, le 26 décembre 2026, sous Linux, sur une machine de GitHub. Le script
+  `outils/essai_ia/application.py` a fait traduire le texte d'exemple de l'écran « Texte » par
+  `gemma3:4b`, avec le code de l'application, mais sans ses écrans :
+
+  | Sens | Phrases traduites | Durée | Termes donnés | Termes repris | À la seconde demande |
+  | --- | --- | --- | --- | --- | --- |
+  | Français → arabe | 5 sur 5 | 37,2 s | 13 | 12 | 0 |
+  | Arabe → français | 5 sur 5 | 53,2 s | 13 | 7 | 1 |
+
+  Au premier passage, avant la règle de la seconde demande, la quatrième phrase arabe était
+  revenue mal faite : « L'« عقد » ne se limite pas à l'imposer au « contractant »… ». Avec la
+  règle, elle revient sans mot arabe ni guillemets : « L'engagement ne se limite pas à lier les
+  parties aux stipulations qui y sont contenues… ». Mais « العقد », « le contrat », y est rendu
+  par « L'engagement » : le contrôle ne regarde pas le sens.
+- **Les réponses de l'étape 2, relues par un programme.** Le 1er décembre 2026, Gemma 3 4B
+  avait traduit soixante phrases dans chaque sens, avec et sans les termes. Avec les termes, 20
+  réponses sur 120 sont mal faites : 4 sont écrites dans la mauvaise langue, 8 gardent un mot
+  non traduit, 8 ont des guillemets ajoutés. La seconde demande en remplace 18 ; 2 gardent
+  leurs guillemets. Un test refait ce compte.
+
+**Ce qui n'a pas été fait** est dans les [limites connues](#limites-connues) : personne n'a vu
+ces écrans sur un vrai écran, aucune vraie IA n'a été essayée sous Windows ni en ligne, et
+personne n'a relu les traductions.
+
 ### L'essai d'un service d'IA (version 0.6)
 
-*Retiré dans la version 0.7.*
+*Retiré dans la version 0.7. Une partie « Intelligence artificielle » est revenue avec la
+version 0.19, faite autrement : voir la partie précédente.*
 
 La version 0.6 avait ajouté, en bas de l'écran « Paramètres », une partie « Intelligence
 artificielle » : un interrupteur, l'adresse d'un service d'IA en ligne (celle de
@@ -974,6 +1191,12 @@ retire donc cette partie :
   l'interrupteur, l'adresse, le modèle et **la clé d'accès**, que la version 0.6 enregistrait
   sans chiffrement. Les autres réglages sont gardés. La clé reste valable chez le service qui
   l'a créée : pour qu'elle ne serve plus à personne, il faut aussi la supprimer sur son site.
+
+Ce que la version 0.19 fait autrement : l'adresse proposée est celle d'une IA installée sur
+l'ordinateur, et non celle d'un service en ligne ; la clé est rangée dans le coffre de Windows,
+et non dans les réglages ; et l'IA traduit, alors que celle de la version 0.6 ne traduisait
+rien. L'application efface toujours, à chaque ouverture, les réglages laissés par la
+version 0.6.
 
 Le code de cet essai n'est pas perdu : il reste dans l'historique du dépôt
 ([le dépôt tel qu'il était à la version 0.6](https://github.com/SAMOU2/La-traduction-juridique-assiste-par-l-ia-entre-gain-de-producutivite-et-risques-d-inexactitude/tree/b599f3ac598e93e12a1c14a6b1239abc6888a53a)).
@@ -1959,6 +2182,12 @@ traducteur/
   documents.py               import et export des fichiers .txt, .docx et .doc
   application.py             démarrage de l'application
   controle.py                contrôle de l'installation : l'application s'essaie elle-même (option --controle)
+  ia/                        traduction d'un texte par une IA (version 0.19)
+    service.py               demandes à un service d'IA, et message de chaque panne
+    essai.py                 essai de connexion : le service répond-il, puis le modèle ?
+    lecture.py               lecture de la réponse de l'IA : la traduction seule
+    coffre.py                rangement de la clé d'accès dans le coffre de Windows
+    traduction.py            traduction phrase par phrase, avec les termes du glossaire à employer
   interface/
     demarrage.py             écran de démarrage animé
     fenetre.py               fenêtre : barre latérale, menus, barre d'outils, chargement du glossaire
@@ -1969,6 +2198,7 @@ traducteur/
     texte.py                 écran « Texte » : zones de texte, terme allumé, petite fenêtre des étapes
     termes.py                écran « Texte » : liste des termes détectés
     pages.py                 écrans « Paramètres », « Description de la plateforme », « Centre d'aide »
+    ia.py                    réglages de l'IA, partie « Intelligence artificielle », message d'accord
     animation.py             allumage progressif des cercles et des étapes
     boites.py                fenêtres de message (glossaire chargé, erreurs)
     composants.py            éléments communs : étiquettes, puces, panneaux, dispositions
@@ -2006,6 +2236,7 @@ outils/
     moteurs.py               les IA à comparer, et la façon d'interroger chacune
     mesures.py               ce qu'on mesure sur chaque traduction
     essai.py                 fait traduire les phrases par chaque IA, puis mesure
+    application.py           fait traduire un texte par une vraie IA, avec le code de l'application
     demande.txt              les IA à essayer : l'essai démarre quand ce fichier change
     resultats/               réponses de chaque IA, tableaux de mesures, feuille de lecture
 .github/workflows/
@@ -2013,6 +2244,7 @@ outils/
   tests.yml                  tests automatiques, à chaque envoi de code, sous Windows et sous Linux
   textes-officiels.yml       téléchargement des textes officiels
   essai-des-ia.yml           essai des IA de traduction
+  essai-de-l-application.yml essai de l'IA avec le code de l'application, sur une machine Linux de GitHub
 tests/                       tests automatiques
   donnees/                   petit glossaire de 40 entrées réservé aux tests
 docs/                        captures d'écran
@@ -2028,11 +2260,15 @@ Les modules placés directement dans `traducteur/` n'utilisent pas l'interface g
 supplémentaire.
 
 Les dossiers `outils/textes_officiels/` et `outils/essai_ia/` ne font pas partie de
-l'application : l'installeur ne les contient pas, et l'application installée ne se connecte
-toujours à rien. Ils servent à choisir l'IA de la version 1.0 : voir le [plan](PLAN.md),
-étape 2. Depuis la version 0.18, les textes officiels servent aussi à dire quels équivalents
-du glossaire sont attestés (étape 3) : l'application n'en lit que le résultat, dans le
-glossaire.
+l'application : l'installeur ne les contient pas. Ils servent à choisir l'IA de la
+version 1.0 : voir le [plan](PLAN.md), étape 2. Depuis la version 0.18, les textes officiels
+servent aussi à dire quels équivalents du glossaire sont attestés (étape 3) : l'application
+n'en lit que le résultat, dans le glossaire.
+
+Depuis la version 0.19, le dossier `traducteur/ia/` fait partie de l'application. Il parle au
+service d'IA avec les seuls outils de Python : le module de réseau de Qt n'est toujours ni
+chargé ni emporté par l'installeur. Il n'utilise pas l'interface graphique. Tant que l'IA est
+éteinte, l'application installée ne se connecte à rien.
 
 ### Tests
 
@@ -2041,11 +2277,12 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-Les 929 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
-40 entrées (`tests/donnees/glossaire_essai.csv`), pour que leurs résultats ne dépendent pas du
-contenu du glossaire fourni. Les tests de `tests/test_glossaire_fourni.py` portent sur ce
-dernier : ils contiennent des nombres (5 000 entrées, 70 résultats pour « contrat ») à mettre
-à jour quand il est enrichi.
+Les 1 280 tests s'exécutent sans ouvrir de fenêtre ; sous Windows, ils sont 1 283, avec trois
+tests du coffre du système. La plupart utilisent un petit glossaire de 40 entrées
+(`tests/donnees/glossaire_essai.csv`), pour que leurs résultats ne dépendent pas du contenu du
+glossaire fourni. Les tests de `tests/test_glossaire_fourni.py` portent sur ce dernier : ils
+contiennent des nombres (5 000 entrées, 70 résultats pour « contrat ») à mettre à jour quand il
+est enrichi.
 
 **Depuis le 1er décembre 2026, GitHub lance ces tests à chaque envoi de code, sur deux
 machines** (fichier `.github/workflows/tests.yml`) :
@@ -2062,6 +2299,14 @@ côté de chaque commit ; le détail est dans l'onglet « Actions » du dépôt,
 en 2 min 43 s sous Windows, en 2 min 53 s sous Linux. Le même jour, avec les premiers tests de
 l'essai des IA, 860 tests ont réussi (commit `a825a25`) : en 5 min 07 s sous Windows, en
 3 min 29 s sous Linux.
+
+Le 26 décembre 2026, avec les tests de la traduction par une IA (version 0.19), 1 283 tests ont
+réussi sous Windows en 4 min 33 s, et 1 280 sous Linux en 4 min 04 s (commit `aed74c8`). Au
+commit précédent, cinq tests avaient échoué sous Windows, et aucun sous Linux. Quatre lançaient
+le contrôle de l'installation avec un coffre gardé en mémoire, que ce contrôle refuse sous
+Windows : ils essaient maintenant le vrai coffre, comme le programme installé. Le cinquième
+éteignait l'IA avant que l'essai de connexion soit parti : il attend maintenant la première
+demande.
 
 Le même jour, un test a échoué une fois sous Windows sans que le code ait changé : il supposait
 que la fenêtre se construit en moins de 0,3 seconde, et la machine était occupée. Ce test et un
@@ -2186,6 +2431,23 @@ cherche des termes, traduit des textes et visite chaque écran : l'application n
 aucune connexion. Le second vérifie que ce garde-fou voit bien une connexion. Le garde-fou ne
 voit que les connexions demandées par Python ; celles de Qt passeraient par son module de
 réseau, que l'application ne charge pas et que l'installeur n'emporte pas.
+Depuis la version 0.19, trois autres tests de ce fichier allument l'IA. Avec le choix
+« Glossaire », traduire n'envoie rien. Avec le choix « IA », refuser le message d'accord
+n'envoie rien. Et le garde-fou voit bien la connexion de l'IA quand elle est acceptée.
+
+Les tests de la traduction par une IA (version 0.19) sont dans six fichiers :
+`tests/test_ia_service.py` (159 tests : les demandes au service, et le message de chaque
+panne), `tests/test_ia_essai.py` (45 : l'essai de connexion), `tests/test_ia_traduction.py`
+(70 : la traduction phrase par phrase, les réponses refusées ou redemandées),
+`tests/test_ia_coffre.py` (9 sous Linux, 12 sous Windows : le rangement de la clé),
+`tests/test_interface_ia.py` (49 : les écrans) et `tests/test_essai_de_l_application.py` (7 :
+le script de l'essai avec une vraie IA). **Aucun n'appelle une vraie IA.** Un faux service,
+ouvert par le test sur l'ordinateur lui-même, répond à sa place, et un garde-fou interdit toute
+connexion vers une autre machine. Pendant les tests, la clé de l'utilisateur n'est ni lue ni
+modifiée : une clé gardée en mémoire la remplace. Sous Windows, trois tests rangent une clé de
+comédie dans le vrai coffre, sous un nom réservé aux tests, puis l'effacent. Un test relit les
+120 réponses de Gemma 3 4B mesurées à l'étape 2, et compte ce que la seconde demande en aurait
+fait : voir [Traduire avec une IA](#traduire-avec-une-ia-version-019).
 
 Trois tests de `tests/test_application.py` vérifient qu'à son ouverture, l'application efface
 les réglages laissés par la version 0.6 et garde les autres.
@@ -2201,7 +2463,7 @@ toute seule quand l'application ou l'installeur change :
 
 - sur la branche `main`, l'installeur est publié sur la page
   [Releases](https://github.com/SAMOU2/La-traduction-juridique-assiste-par-l-ia-entre-gain-de-producutivite-et-risques-d-inexactitude/releases)
-  comme version `v0.18.0`, puis `v0.18.1`… ;
+  comme version `v0.19.0`, puis `v0.19.1`… ;
 - sur une branche de travail (`arena/…`), il est publié comme **version d'essai**, remplacée à
   chaque fabrication. Elle sert à essayer un travail avant de le fusionner dans `main` ; elle
   est retirée quand ce travail est fusionné.
@@ -2232,6 +2494,15 @@ dans `dossier/rapport.json`, avec une image de sa fenêtre et une image de l'éc
 puis elle se ferme. Si une étape échoue, la fabrication s'arrête. Ce contrôle ne regarde pas
 l'aspect des écrans, et il ne déplace pas la souris : l'écran reçoit le message que Qt lui
 enverrait. Il fonctionne aussi sans l'installeur : `python main.py --controle=dossier`.
+
+Depuis la version 0.19, le contrôle essaie aussi l'IA, sans rien envoyer hors de la machine. Il
+vérifie qu'elle est éteinte au départ. Puis il l'allume, avec pour service un service de
+comédie ouvert dans le programme lui-même, traduit deux phrases et lit l'étiquette « Traduction
+par l'IA · à relire ». Il range une clé de comédie dans le coffre de Windows, sous un nom
+réservé au contrôle (`TraducteurJuridique/controle`), la relit et l'efface : la clé de
+l'utilisateur n'est ni lue ni modifiée. Il vérifie enfin que les connexions chiffrées
+trouveraient les certificats du système. Sous Windows, si le coffre ne s'ouvre pas, la
+fabrication s'arrête.
 
 **L'essai de l'installeur (étape 7).** Il se fait sans afficher les écrans de l'installeur :
 
@@ -2417,13 +2688,48 @@ long. Cette fabrication n'a été faite que sur la machine de GitHub.
   texte à traduire reçoit sa traduction du glossaire : une erreur dans la phrase arabe passe
   alors dans la traduction. L'application le signale à l'étape 5 et au survol de l'étiquette
   de résultat : elle dit que la phrase est reprise d'un exemple « à vérifier ».
-- **Les versions 0.14 à 0.18 n'ont été regardées sur aucun écran.** Les captures du début de
+- **La traduction par une IA (version 0.19).** Voir
+  [Traduire avec une IA](#traduire-avec-une-ia-version-019).
+  - **Personne n'a vu ses écrans sur un vrai écran** : la partie « Intelligence artificielle »
+    de « Paramètres », le choix « Glossaire » ou « IA », le message d'accord, l'avancement. Les
+    tests mesurent la place des éléments ; ils ne regardent pas l'aspect. L'assistant a regardé
+    des captures faites sans écran, sous Linux, avec une autre police que celle de Windows :
+    elles ne sont pas dans cette page.
+  - **Aucune vraie IA n'a été essayée sous Windows.** Le seul essai avec une vraie IA s'est
+    fait sous Linux, sur une machine de GitHub, sans les écrans, avec un seul modèle
+    (`gemma3:4b`) et cinq phrases dans chaque sens. Personne n'a installé Ollama sous Windows
+    pour cet essai.
+  - **Aucun service en ligne n'a été essayé** avec cette version : ni l'envoi de la clé, ni les
+    messages de panne d'un vrai service. Les tests les jouent avec un faux service.
+  - **Personne n'a relu les traductions de l'IA.** À l'essai de l'étape 2, la ressemblance des
+    IA avec la traduction officielle allait de 50 à 65 sur 100 : une traduction par l'IA est un
+    premier jet.
+  - **Le contrôle des réponses ne regarde que l'écriture** : un mot resté dans la langue du
+    texte, des guillemets ajoutés. Il ne voit ni un contresens, ni un nombre changé, ni une
+    négation oubliée, ni un terme attesté absent. Une phrase qui garde un défaut n'est pas
+    marquée dans le texte : seul le nombre de ces phrases s'affiche. Marquer les phrases à
+    relire est l'étape 5 du [plan](PLAN.md).
+  - **Une phrase redemandée sans les termes ne les emploie plus forcément.** Dans l'essai,
+    « العقد » y est devenu « L'engagement », et non « Le contrat ».
+  - Vers l'arabe, un mot en capitales que le texte contient déjà (un sigle) n'est pas compté
+    comme un mot non traduit.
+  - **Le fichier exporté ne dit pas que la traduction vient d'une IA.** C'est prévu à
+    l'étape 5.
+  - **La durée n'a pas été mesurée sur un texte long.** Sur la machine d'essai, une phrase a
+    demandé de 4 à 12 secondes, et 27 secondes quand elle a été demandée deux fois.
+    L'application attend la réponse à une phrase jusqu'à 120 secondes.
+  - **La clé.** Son rangement dans le coffre de Windows est vérifié sur la machine de GitHub
+    (Windows Server 2025), pas sous Windows 10. Les noms des écrans de Windows où elle se
+    supprime sont écrits de mémoire.
+  - **Le choix de l'IA n'est pas fait** (étape 2 du plan) : le modèle proposé au départ est
+    provisoire.
+- **Les versions 0.14 à 0.19 n'ont été regardées sur aucun écran.** Les captures du début de
   cette page ont été faites sans écran, sous Linux. Personne n'a regardé les nouvelles phrases,
   les nouveaux synonymes ni les nouvelles mentions dans l'application sous Windows, ni les
   écrans « Paramètres » et « Centre d'aide » de la version 0.16, ni le terme allumé de la
-  version 0.17, ni la mention « Attesté » de la version 0.18. La place de la mention au-dessus
-  des synonymes a été mesurée par les tests et regardée sur des captures, en français et en
-  arabe.
+  version 0.17, ni la mention « Attesté » de la version 0.18, ni les écrans de l'IA de la
+  version 0.19. La place de la mention au-dessus des synonymes a été mesurée par les tests et
+  regardée sur des captures, en français et en arabe.
 - **La mention « Attesté » n'est pas une vérification (version 0.18).** Un programme a mis en
   face les deux versions de quatorze textes officiels, et il a trouvé le terme et son
   équivalent dans le même passage.

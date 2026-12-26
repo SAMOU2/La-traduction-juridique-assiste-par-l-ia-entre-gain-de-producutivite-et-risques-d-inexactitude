@@ -47,6 +47,7 @@ from .composants import (
     message_en_francais,
     repeindre,
 )
+from .ia import Liaison
 from .navigation import (
     ECRANS,
     MODE_AIDE,
@@ -194,7 +195,9 @@ class BarreEtat(QFrame):
 class FenetrePrincipale(QMainWindow):
     """La fenêtre de l'application."""
 
-    def __init__(self, chemin_glossaire: str | Path | None = None, reglages: QSettings | None = None) -> None:
+    def __init__(self, chemin_glossaire: str | Path | None = None, reglages: QSettings | None = None,
+                 coffre=None) -> None:
+        """``coffre`` : l'endroit où la clé du service d'IA est rangée ; celui de l'ordinateur, s'il n'est pas donné."""
         super().__init__()
         self.reglages = reglages if reglages is not None else QSettings()
         self.glossaire: Glossaire | None = None
@@ -212,8 +215,10 @@ class FenetrePrincipale(QMainWindow):
         self.setMinimumSize(900, 600)
 
         self.page = PageRecherche()
-        self.page_texte = PageTexte()
-        self.page_parametres = PageParametres(self.reglages)
+        #: Les réglages de l'IA, partagés par « Paramètres » (où elle s'allume) et « Texte » (où elle traduit).
+        self.liaison = Liaison(self.reglages, coffre, parent=self)
+        self.page_texte = PageTexte(liaison=self.liaison)
+        self.page_parametres = PageParametres(self.reglages, liaison=self.liaison)
         self.page_description = PageDescription()
         self.page_aide = PageAide(self.reglages)
         self.pages: dict[str, QWidget] = {
@@ -466,6 +471,12 @@ class FenetrePrincipale(QMainWindow):
             self._installer(None)
         # Le message est affiché une fois la fenêtre ouverte, après l'écran de démarrage : voir ``showEvent``.
         self._erreurs_au_demarrage = erreurs
+
+    def closeEvent(self, evenement) -> None:  # noqa: N802 (nom imposé par Qt)
+        # L'application se ferme : plus rien n'est envoyé à l'IA, et un essai de connexion en cours est abandonné.
+        self.page_texte.abandonner()
+        self.page_parametres.ia.abandonner()
+        super().closeEvent(evenement)
 
     def showEvent(self, evenement) -> None:  # noqa: N802 (nom imposé par Qt)
         super().showEvent(evenement)

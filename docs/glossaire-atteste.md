@@ -263,9 +263,8 @@ et la mention « À vérifier ». Vous décidez.
    [tableaux.md](../outils/glossaire/attestation/tableaux.md), partie « Contredits ». Dites
    lesquels corriger. Il y a deux tableaux ; dans chacun, les premières lignes sont les termes
    les plus courants dans ces textes.
-3. **Essayer l'installeur d'essai** de la version 0.18 : chercher « huissier de justice »,
-   « contrat », « Conseil d'État ». La mention « Attesté » se lit-elle bien ? L'article est-il
-   coupé ?
+3. **Essayer la dernière version publiée** : chercher « huissier de justice », « contrat »,
+   « Conseil d'État ». La mention « Attesté » se lit-elle bien ? L'article est-il coupé ?
 4. **Fixer l'objectif de la version 1.0.** Voir ci-dessous.
 5. **Si une personne peut relire** : le fichier
    [relecture.csv](../outils/glossaire/attestation/relecture.csv) est fait pour Excel. Il

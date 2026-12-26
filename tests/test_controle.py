@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -101,6 +102,23 @@ def test_le_controle_essaie_l_application_et_ecrit_son_rapport(application, tmp_
     assert rapport["terme_allume"] == {"terme": "contrat", "dans_le_texte": 3, "dans_la_traduction": 3}
     assert rapport["ecrans"] == ["parametres", "description", "aide", "texte", "terme"]
     assert rapport["textes_de_qt"] == {"en_francais": True}
+    # L'IA : éteinte au départ ; allumée, elle a traduit deux phrases par le service de comédie du contrôle, puis
+    # le service s'est tu et un message simple l'a dit. Aucune vraie IA n'a été appelée.
+    ia = rapport["ia"]
+    assert ia["eteinte_au_depart"] is True
+    assert ia["essai_de_la_connexion"][0].startswith("Le service répond : il propose 1 modèle.")
+    assert ia["essai_de_la_connexion"][1].startswith("Le modèle a répondu en ")
+    assert ia["traduction"]["phrases"] == 2 and ia["traduction"]["etat"] == "Traduction par l’IA · à relire"
+    assert ia["traduction"]["accord_demande"] is True and ia["traduction"]["termes_donnes"] >= 1
+    assert ia["panne"].startswith("Le logiciel d’IA ne répond pas sur cet ordinateur.")
+    assert ia["coffre"]["essai"] == "écrire, relire, effacer"
+    # Sous Windows, c'est le vrai coffre du système qui est essayé, sous le nom réservé au contrôle.
+    assert ia["coffre"]["garde_la_cle_apres_la_fermeture"] is (sys.platform == "win32")
+    assert ia["chiffrement"]["bibliotheque"].startswith(("OpenSSL", "LibreSSL"))
+    # Après son essai, l'IA est éteinte de nouveau, et le contrôle n'a rien laissé derrière lui.
+    assert suivi.reglages.value("intelligence/active", False, bool) is False
+    assert suivi.messages == [] and suivi.accords == []
+    assert not [fil.name for fil in threading.enumerate() if fil.name == "service-de-comedie"]
     # Les fichiers annoncés existent : le document Word de la traduction et l'image de la fenêtre.
     assert (tmp_path / "rapport" / rapport["document"]["fichier"]).stat().st_size == rapport["document"]["octets"]
     assert (tmp_path / "rapport" / rapport["image"]["fichier"]).read_bytes().startswith(b"\x89PNG")
@@ -116,6 +134,60 @@ def test_le_controle_ne_touche_pas_aux_reglages_de_l_utilisateur(application, tm
     suivi.demarrer()
     assert suivi.fenetre.reglages is suivi.reglages
     _attendre_la_fin(suivi)
+    suivi.fenetre.deleteLater()
+    suivi.ecran.deleteLater()
+
+
+def test_le_controle_ne_touche_pas_a_la_cle_de_l_utilisateur(application, tmp_path, demarrage_court,
+                                                             coffre_des_tests):
+    """Le coffre de l'ordinateur peut contenir la vraie clé de l'utilisateur : le contrôle ne la lit pas."""
+    from traducteur.ia import coffre
+
+    coffre_des_tests.ecrire("service.example", "la-cle-de-l-utilisateur")
+    lectures = []
+    lire = coffre_des_tests.lire
+    coffre_des_tests.lire = lambda: lectures.append(1) or lire()
+    suivi = controle.Controle(application, tmp_path)
+    suivi.demarrer()
+    # La fenêtre du contrôle range sa clé en mémoire, dans un coffre à elle.
+    assert isinstance(suivi.fenetre.liaison.coffre, coffre.CoffreEnMemoire)
+    assert suivi.fenetre.liaison.coffre is not coffre_des_tests
+    _attendre_la_fin(suivi)
+    assert _rapport(tmp_path)["ia"]["coffre"]["essai"] == "écrire, relire, effacer"
+    assert lectures == [] and lire() == coffre.Secret("service.example", "la-cle-de-l-utilisateur")
+    # Le coffre est essayé sous un nom réservé au contrôle, qui n'est pas celui de la clé de l'utilisateur.
+    assert coffre.CIBLE_DU_CONTROLE == "TraducteurJuridique/controle" != coffre.CIBLE
+    suivi.fenetre.deleteLater()
+    suivi.ecran.deleteLater()
+
+
+def test_une_ia_allumee_au_depart_fait_echouer_le_controle(application, tmp_path, demarrage_court):
+    """L'IA allumée sans que personne l'ait demandé : le contrôle échoue, sans rien envoyer et sans attendre un clic."""
+    suivi = controle.Controle(application, tmp_path)
+    suivi.reglages.setValue("intelligence/active", True)
+    suivi.demarrer()
+    _attendre_la_fin(suivi)
+    rapport = _rapport(tmp_path)
+    assert rapport["reussi"] is False and suivi.code == 1
+    assert "ia : l'IA est allumée sans que personne l'ait demandé" in rapport["erreurs"]
+    # La traduction du texte d'exemple aurait envoyé le texte à l'IA : le contrôle a répondu « non » à la demande
+    # d'accord, et il la signale.
+    assert "accord demandé pour envoyer un texte à « localhost »" in rapport["erreurs"]
+    suivi.fenetre.deleteLater()
+    suivi.ecran.deleteLater()
+
+
+def test_un_service_qui_ne_traduit_pas_fait_echouer_le_controle(application, tmp_path, demarrage_court, monkeypatch):
+    """Le service de comédie répond en français à un texte français : ce n'est pas une traduction."""
+    monkeypatch.setattr(controle, "REPONSE_DE_COMEDIE", "Le contrat est signé.")
+    suivi = controle.Controle(application, tmp_path)
+    suivi.demarrer()
+    _attendre_la_fin(suivi, 30_000)
+    rapport = _rapport(tmp_path)
+    assert rapport["reussi"] is False and "ia" not in rapport
+    assert any(erreur.startswith("ia : ") for erreur in rapport["erreurs"]), rapport["erreurs"]
+    # L'IA est éteinte de nouveau, même après un échec.
+    assert suivi.reglages.value("intelligence/active", False, bool) is False
     suivi.fenetre.deleteLater()
     suivi.ecran.deleteLater()
 

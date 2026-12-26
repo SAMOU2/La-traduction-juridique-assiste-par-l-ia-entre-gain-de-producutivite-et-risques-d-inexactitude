@@ -59,9 +59,9 @@ def installer_les_textes_de_qt(application: QApplication) -> QTranslator | None:
     return None
 
 
-#: Groupe des réglages de la partie « Intelligence artificielle », que seule la version 0.6 a eue.
-#: Si une telle partie revient un jour, elle devra ranger ses réglages sous un autre nom, ou le retrait
-#: ci-dessous devra disparaître : sinon ses réglages seraient effacés à chaque ouverture.
+#: Groupe des réglages de la partie « Intelligence artificielle » de la version 0.6, la seule à l'avoir employé.
+#: La partie est revenue avec la version 0.19 : elle range ses réglages sous un autre nom (« intelligence »,
+#: voir ``interface/ia.py``), et sa clé dans le coffre de l'ordinateur. Ce groupe-ci est toujours retiré.
 REGLAGES_DE_L_IA = "ia"
 
 
@@ -69,9 +69,10 @@ def retirer_les_reglages_de_l_ia(reglages: QSettings) -> bool:
     """Retire les réglages que la version 0.6 a pu laisser sur l'ordinateur, dont une clé d'accès.
 
     La version 0.6 avait, dans « Paramètres », une partie « Intelligence artificielle ». Elle y
-    enregistrait la clé d'accès à un service en ligne, sans chiffrement. Cette partie est retirée :
-    plus rien dans l'application ne lit ces réglages, et plus rien ne permet d'effacer la clé. Ils
-    sont donc retirés ici, à l'ouverture. Les autres réglages ne changent pas.
+    enregistrait la clé d'accès à un service en ligne, sans chiffrement. Plus rien dans l'application
+    ne lit ces réglages, et plus rien ne permet d'effacer cette clé : ils sont donc retirés ici, à
+    l'ouverture. Les autres réglages ne changent pas, ni ceux de l'IA d'aujourd'hui (version 0.19),
+    rangés sous un autre nom ; sa clé à elle est dans le coffre de l'ordinateur.
 
     Renvoie vrai s'il y avait de tels réglages.
     """
@@ -84,11 +85,15 @@ def retirer_les_reglages_de_l_ia(reglages: QSettings) -> bool:
     return presents
 
 
-def ouvrir(application: QApplication, chemin_glossaire: str | None = None, reglages: QSettings | None = None):
+def ouvrir(application: QApplication, chemin_glossaire: str | None = None, reglages: QSettings | None = None,
+           coffre=None):
     """Affiche l'écran de démarrage (s'il est activé), construit la fenêtre principale, puis l'affiche.
 
     Renvoie la fenêtre et l'écran de démarrage (``None`` s'il est désactivé dans les réglages).
     La fenêtre s'affiche quand l'écran de démarrage a fini ; sans lui, tout de suite.
+
+    ``coffre`` est l'endroit où la clé du service d'IA est rangée : celui de l'ordinateur, s'il n'est pas
+    donné. Le contrôle de l'installation en donne un autre, pour ne pas toucher à la clé de l'utilisateur.
     """
     from .interface import boites
     from .interface.demarrage import EcranDemarrage
@@ -102,7 +107,7 @@ def ouvrir(application: QApplication, chemin_glossaire: str | None = None, regla
         ecran = EcranDemarrage()
         ecran.show()
         application.processEvents()  # l'écran est dessiné avant le chargement du glossaire
-    fenetre = FenetrePrincipale(chemin_glossaire, reglages=reglages)
+    fenetre = FenetrePrincipale(chemin_glossaire, reglages=reglages, coffre=coffre)
 
     def montrer() -> None:
         fenetre.show()
