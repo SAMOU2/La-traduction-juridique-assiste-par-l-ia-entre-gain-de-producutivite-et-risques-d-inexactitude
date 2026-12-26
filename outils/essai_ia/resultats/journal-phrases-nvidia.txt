@@ -1,0 +1,13 @@
+=== nvidia : 2026-12-26T19:52:06Z, 4 processeurs, 15 Go de mémoire
+IA « nvidia-riva-translate » :
+  état : clé absente ; 0 traductions sur 0
+  La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».
+IA « nvidia-mistral-large » :
+  état : clé absente ; 0 traductions sur 0
+  La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».
+IA « nvidia-nemotron-ultra » :
+  état : clé absente ; 0 traductions sur 0
+  La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».
+IA « nvidia-gemma-12b » :
+  état : clé absente ; 0 traductions sur 0
+  La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».

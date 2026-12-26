@@ -62,56 +62,56 @@
    "moteur": "nvidia-gemma-12b",
    "nom": "Gemma 3 12B, chez NVIDIA",
    "etat": "clé absente",
-   "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.",
+   "detail": "La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».",
    "preparation": "",
    "passage": {
-    "date": "2026-12-01T20:23:13Z",
+    "date": "2026-12-26T19:52:07Z",
     "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46737037974",
-    "commit": "d005de6"
+    "fabrication": "51999901282",
+    "commit": "86c8e3c"
    }
   },
   {
    "moteur": "nvidia-mistral-large",
    "nom": "Mistral Large 4, chez NVIDIA",
    "etat": "clé absente",
-   "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.",
+   "detail": "La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».",
    "preparation": "",
    "passage": {
-    "date": "2026-12-01T20:23:13Z",
+    "date": "2026-12-26T19:52:07Z",
     "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46737037974",
-    "commit": "d005de6"
+    "fabrication": "51999901282",
+    "commit": "86c8e3c"
    }
   },
   {
    "moteur": "nvidia-nemotron-ultra",
    "nom": "Nemotron 3 Ultra, chez NVIDIA",
    "etat": "clé absente",
-   "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.",
+   "detail": "La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».",
    "preparation": "",
    "passage": {
-    "date": "2026-12-01T20:23:13Z",
+    "date": "2026-12-26T19:52:07Z",
     "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46737037974",
-    "commit": "d005de6"
+    "fabrication": "51999901282",
+    "commit": "86c8e3c"
    }
   },
   {
    "moteur": "nvidia-riva-translate",
    "nom": "Riva Translate 4B v2, chez NVIDIA, par l'anglais",
    "etat": "clé absente",
-   "detail": "Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.",
+   "detail": "La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».",
    "preparation": "",
    "passage": {
-    "date": "2026-12-01T20:23:13Z",
+    "date": "2026-12-26T19:52:07Z",
     "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 processeurs",
     "python": "3.11.18",
-    "fabrication": "46737037974",
-    "commit": "d005de6"
+    "fabrication": "51999901282",
+    "commit": "86c8e3c"
    }
   },
   {

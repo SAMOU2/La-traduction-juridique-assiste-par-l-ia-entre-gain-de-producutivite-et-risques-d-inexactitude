@@ -30,10 +30,10 @@ Phrases d'essai : 60. Calcul comparé à sacreBLEU 2.6.0 (nrefs:1|case:mixed|eff
 
 ### IA qui n'ont pas pu être essayées, ou pas jusqu'au bout
 
-- Gemma 3 12B, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
-- Mistral Large 4, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
-- Nemotron 3 Ultra, chez NVIDIA : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
-- Riva Translate 4B v2, chez NVIDIA, par l'anglais : clé absente. Le secret « NVIDIA_API_KEY » n'est pas enregistré dans le dépôt.
+- Gemma 3 12B, chez NVIDIA : clé absente. La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».
+- Mistral Large 4, chez NVIDIA : clé absente. La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».
+- Nemotron 3 Ultra, chez NVIDIA : clé absente. La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».
+- Riva Translate 4B v2, chez NVIDIA, par l'anglais : clé absente. La clé « NVIDIA_API_KEY » est introuvable. Sur GitHub, elle s'enregistre dans les « secrets » du dépôt. Sur un ordinateur, elle s'écrit dans le fichier « .env », à la racine du projet : son modèle est « .env.example ».
 
 ### Les nombres, du français vers l'arabe
 
