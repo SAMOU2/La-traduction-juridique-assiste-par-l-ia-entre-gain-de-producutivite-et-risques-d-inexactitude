@@ -15,11 +15,70 @@ Le dépôt contient l'application (Python et PySide6) et les dessins qui l'ont p
 **La suite :** le [plan de la version 1.0](PLAN.md). Une IA traduira le texte entier, le
 glossaire contrôlera les termes, et l'application montrera ce qu'il faut relire.
 
-## L'application (version 0.17)
+## L'application (version 0.18)
 
-La version 0.17 **allume le terme que le pointeur désigne** sur l'écran « Texte » : dans le
-texte, dans sa traduction et dans la liste des termes, en même temps. Le glossaire et la
-traduction sont ceux de la version 0.16.
+La version 0.18 **dit quels équivalents se lisent dans un texte officiel**. Un programme a
+cherché les 5 000 termes du glossaire dans la Constitution et dans treize lois, publiées en
+arabe et en français au Journal officiel. **946 équivalents portent la mention « Attesté »**,
+avec le texte et l'article. Les 4 054 autres gardent la mention « À vérifier ». C'est l'étape 3
+du [plan](PLAN.md).
+
+- **Sous l'équivalent.** La fiche écrit « Attesté », en bleu, puis le texte et l'article. Pour
+  « huissier de justice » = « محضر قضائي » : « Attesté · Code de procédure civile et
+  administrative, art. 939 ». Dans une petite fenêtre, le nom du texte est abrégé et le numéro
+  de l'article reste lisible : « Code…, art. 939 ». Le pointeur sur la mention affiche la
+  référence entière, avec le numéro et la date du Journal officiel.
+- **Ce que veut dire « Attesté ».** Le terme et son équivalent se lisent dans le même passage
+  du texte officiel, l'un dans la version française, l'autre dans la version arabe. Et il y a
+  moins d'une chance sur cent que ce soit un hasard.
+- **« Attesté » ne veut pas dire « vérifié ».** Un programme a rapproché les deux versions.
+  **Personne n'a relu le résultat.** Dans une phrase longue, deux mots peuvent être voisins
+  sans se traduire, et un mot peut avoir un autre sens ailleurs. Près d'un terme attesté sur
+  trois (306) ne se lit avec son équivalent que dans un seul passage. Avant d'employer un
+  équivalent dans un acte, lire l'article cité.
+- **Les autres équivalents et les synonymes ne sont pas attestés.** Seul l'équivalent écrit en
+  grand l'est. Sous un équivalent attesté, le titre des autres équivalents devient « Autres ·
+  à vérifier ». Dans le cercle « Synonymes », la mention dit « À vérifier · synonyme non
+  attesté ». La définition et les phrases d'exemple gardent leur propre mention.
+- **Le noyau attesté ressemble aux textes lus.** Il est fort en droit public : la moitié des
+  termes de l'organisation judiciaire et du droit constitutionnel sont attestés. Il est faible
+  en droit privé : 13 % des termes du droit civil, 4 % de ceux du droit de la famille, aucun
+  de ceux du droit maritime. **Aucun code n'a été lu en entier** : pour cinq textes, seuls les
+  articles modifiés ou ajoutés par une loi récente sont lus.
+- **154 termes sont « contredits ».** Ils sont dans les textes, jamais avec l'équivalent du
+  glossaire : « en vigueur » y est dans 71 passages, jamais avec « حيز التنفيذ ». Parfois, le
+  terme a seulement un autre sens dans ces textes. Rien n'a été corrigé : ces termes gardent
+  leur équivalent et la mention « À vérifier ». La liste est prête, avec un article où lire
+  chaque terme et, deux fois sur trois, les mots de l'autre langue qui l'accompagnent.
+- **Sur l'écran « Texte ».** Dans la liste des termes, l'infobulle d'une case dit « Équivalent
+  attesté », avec le texte et l'article, ou « Équivalent à vérifier ». **La traduction d'un
+  texte ne change pas** : elle emploie les mêmes équivalents qu'avant, attestés ou non.
+- **Le reste.** Le centre d'aide a une septième question : « Que signifie la mention
+  « Attesté » ? ». L'écran « Terme », avant toute recherche, propose en exemple des termes
+  attestés : « contrat », « mémoire », « convention internationale », « démissionner »,
+  « emblème national ».
+- **Ce qui n'a pas été fait. Personne n'a relu les 946 attestations**, ni les 30 termes tirés
+  au sort pour cela : le taux d'erreur de la méthode n'est pas connu. L'assistant a lu ces 30
+  termes sans y voir d'erreur ; ce n'est pas la lecture d'un juriste. Personne n'a regardé la
+  mention sur un vrai écran : les captures ont été faites sans écran, sous Linux.
+- **Ce qui reste à faire.** Relire les 30 termes tirés au sort (dix minutes). Décider quoi
+  faire des termes contredits. Fixer le nombre de termes attestés que la version 1.0 doit
+  avoir, et lire d'autres textes pour y arriver : le droit civil, le droit de la famille et le
+  droit commercial d'abord. Et toujours : faire relire le glossaire par un juriste et par un
+  traducteur. Les entrées n° 41 à 5 000 ont été écrites de mémoire par un assistant
+  d'intelligence artificielle, et **personne n'a relu le glossaire**.
+
+![Le terme « huissier de justice » dans la version 0.18 : la mention « Attesté » sous l'équivalent, avec le texte officiel et l'article ; les autres équivalents et le synonyme restent « à vérifier »](docs/apercu-huissier-atteste.png)
+
+*Capture faite sans écran, sous Linux.*
+
+Le détail est dans [docs/glossaire-atteste.md](docs/glossaire-atteste.md) : ce que veut dire
+la mention, les textes lus, la méthode, les chiffres, les limites, et ce qu'il vous reste à
+faire. Les listes sont dans le dossier `outils/glossaire/attestation/`.
+
+La version 0.17 avait **allumé le terme que le pointeur désigne** sur l'écran « Texte » : dans
+le texte, dans sa traduction et dans la liste des termes, en même temps. Le glossaire et la
+traduction étaient ceux de la version 0.16.
 
 - **Ce qui s'allume.** Amener le pointeur de la souris sur un terme écrit en bleu, dans le
   texte ou dans sa traduction, ou sur sa case dans la liste « Termes juridiques détectés ». Le
@@ -45,17 +104,12 @@ traduction sont ceux de la version 0.16.
 - **Il faut une souris.** Au clavier, la touche Tab passe d'une case à l'autre sans rien
   allumer. Rien n'a été essayé sur un écran tactile.
 - **Le contrôle de l'application** (option `--controle`), lancé à chaque fabrication de
-  l'installeur, amène maintenant le pointeur sur le premier terme du texte d'exemple : ce terme
+  l'installeur, amène depuis le pointeur sur le premier terme du texte d'exemple : ce terme
   doit s'allumer aux trois endroits, puis s'éteindre.
-- **Ce qui n'a pas été fait. Personne n'a essayé cette version avec une vraie souris, sur un
+- **Ce qui n'a pas été fait. Personne n'a essayé cet écran avec une vraie souris, sur un
   écran.** Les tests déplacent un pointeur simulé, et les captures ont été faites sans écran,
   sous Linux. Les deux couleurs (fond `#C2D3FF`, texte `#1A3FA6`) ont été choisies sur ces
-  captures.
-- **Ce qui reste à faire.** Regarder cet écran sous Windows, avec une souris. Faire relire les
-  équivalents, les définitions, les phrases et les synonymes par un juriste et par un
-  traducteur : les entrées n° 41 à 5 000 ont été écrites de mémoire par un assistant
-  d'intelligence artificielle, et **personne n'a relu le glossaire**. Après chaque contrôle, la
-  source s'écrit dans le glossaire, à la place de la mention « À vérifier ».
+  captures. Il reste à regarder cet écran sous Windows, avec une souris.
 
 ![Écran « Texte » de la version 0.17 : le terme « contrat » allumé à ses trois occurrences dans le texte, aux trois « العقد » de la traduction et sur sa case](docs/apercu-texte-terme-allume.png)
 
@@ -67,9 +121,11 @@ Le mode d'emploi est plus bas : point 7 de la partie « Utiliser l'écran « Tex
 La version 0.16 avait **écrit la mention « À vérifier » là où elle manquait** : sous
 l'équivalent des 1 000 entrées complètes, et au-dessus des synonymes de toutes les entrées. Le
 glossaire gardait le contenu de la version 0.15 : aucun terme, aucun équivalent et aucun
-synonyme n'avait été ajouté ni corrigé.
+synonyme n'avait été ajouté ni corrigé. **Depuis la version 0.18, 946 de ces équivalents
+portent la mention « Attesté » à la place** : les nombres qui suivent sont ceux des versions
+0.16 et 0.17.
 
-- **Sous l'équivalent, pour les 5 000 entrées.** Au pied de l'équivalent, la fiche écrit
+- **Sous l'équivalent, pour les 5 000 entrées.** Au pied de l'équivalent, la fiche écrivait
   « À vérifier · équivalent d'exemple ». Jusqu'à la version 0.15, seuls les 4 000 termes seuls
   portaient cette mention. Les 1 000 entrées complètes (« contrat », « huissier de justice »)
   ne l'avaient pas, alors que personne n'a relu leurs équivalents non plus.
@@ -86,13 +142,13 @@ synonyme n'avait été ajouté ni corrigé.
   de les employer. Dans un texte à traduire, un synonyme est traduit comme le terme. » **La
   mention ne vérifie rien** : elle rappelle ce qui reste à contrôler.
 - **Une colonne de plus dans le glossaire : `source_equivalent`.** C'est la troisième, après
-  `terme_ar`. Dans le glossaire fourni, elle dit « à vérifier (équivalent d'exemple) » pour les
-  5 000 entrées. Une fois l'équivalent et les synonymes d'une entrée contrôlés, y écrire la
+  `terme_ar`. Dans le glossaire fourni, elle disait « à vérifier (équivalent d'exemple) » pour
+  les 5 000 entrées. Une fois l'équivalent et les synonymes d'une entrée contrôlés, y écrire la
   source, par exemple « Code civil, art. 54 » : la fiche affiche alors « Source : Code civil,
   art. 54 » au pied de l'équivalent, et la mention des synonymes disparaît. Les synonymes n'ont
   pas de colonne à eux : ils suivent celle de l'équivalent. Un glossaire qui n'a pas cette
   colonne est lu comme avant.
-- **Sur l'écran « Texte ».** Dans la liste des termes, l'infobulle de chaque case dit
+- **Sur l'écran « Texte ».** Dans la liste des termes, l'infobulle de chaque case disait
   « Équivalent à vérifier : il n'est repris d'aucune source citée. » Jusqu'à la version 0.15,
   seules les cases des termes seuls le disaient. **La traduction n'avait pas changé** : un
   programme avait traduit les 20 004 définitions et phrases d'exemple du glossaire avec la
@@ -101,10 +157,11 @@ synonyme n'avait été ajouté ni corrigé.
 - **Le reste.**
   - Dans le centre d'aide, la réponse à « Que signifie la mention « À vérifier » ? » parle des
     synonymes et de la nouvelle colonne.
-  - L'écran « Terme », avant toute recherche, propose d'autres termes en exemple : « contrat »,
-    « protection », « incapacité permanente », « endossement pignoratif », « avantage fiscal ».
-    Il les prenait parmi les entrées dont l'équivalent n'était pas à vérifier. Il n'y en a
-    plus : il les prend dans tout le glossaire.
+  - L'écran « Terme », avant toute recherche, proposait d'autres termes en exemple :
+    « contrat », « protection », « incapacité permanente », « endossement pignoratif »,
+    « avantage fiscal ». Avant, il les prenait parmi les entrées dont l'équivalent n'était pas
+    à vérifier. Il n'y en avait plus : il les prenait dans tout le glossaire. Depuis la
+    version 0.18, il les prend parmi les équivalents attestés.
   - Sous un seul synonyme qui n'a pas de fiche, la légende passe au singulier : « Ce terme n'a
     pas encore d'entrée dans le glossaire ».
   - « Paramètres » et le centre d'aide affichent moins de texte. Sous le titre de ces deux
@@ -116,6 +173,9 @@ synonyme n'avait été ajouté ni corrigé.
     [plus bas](#paramètres-description-de-la-plateforme-centre-daide).
 
 ![Le terme « huissier de justice » dans la version 0.16 : la mention « À vérifier » sous l'équivalent et ses deux autres équivalents, et au-dessus du synonyme « huissier »](docs/apercu-huissier-a-verifier.png)
+
+*Capture de la version 0.16. Depuis la version 0.18, cet équivalent porte la mention
+« Attesté » : voir la capture qui ouvre cette page.*
 
 Le détail est plus bas : paragraphe « La mention « À vérifier » » de la partie « Utiliser
 l'écran « Terme » », et [Le glossaire CSV](#le-glossaire-csv).
@@ -421,22 +481,25 @@ on voit le bureau ou la fenêtre qui se trouve derrière :
 ![Centre d'aide](docs/apercu-aide.png)
 
 *Captures produites sous Linux, sans écran. L'aspect des caractères peut changer d'un système à
-l'autre. La capture qui ouvre cette page est de la version 0.17. Celle de l'écran « Texte »
-sans terme allumé est de la version 0.10 : refaite avec la version 0.17, elle est identique.
-Celles de l'écran « Terme » (« contrat »), du terme « testament », du terme « huissier de
-justice » avec la mention « À vérifier », de l'écran « Paramètres » et du centre d'aide sont de
-la version 0.16 : refaites avec la version 0.17, elles sont identiques. Les autres captures de
-l'écran « Terme » montrent la version qui les a apportées : celle du terme « protégé » avec sa
-phrase est de la version 0.11, celle du terme « chèque barré » de la version 0.12, celles des
-termes « protégé » et « diversité biologique » avec leur définition de la version 0.13, celle
-du terme « diversité biologique » avec sa phrase de la version 0.14, celle du terme « huissier
-de justice » trouvé par son synonyme de la version 0.15. Elles ne montrent pas ce que la
-version 0.16 a changé : la mention « À vérifier » y manque sous l'équivalent de « huissier de
-justice » et au-dessus de son synonyme, et elle est au singulier sous l'équivalent de
-« protégé » et de « diversité biologique », qui ont d'autres équivalents. Celle de l'écran de
-démarrage date de la version 0.5.2 : cet écran n'a pas changé depuis. L'adresse affichée dans
-le centre d'aide est un exemple. La capture de l'[installation](#installation) a été faite sous
-Windows, avec la version 0.5.3 : elle montre l'ancienne fiche, à cinq colonnes.*
+l'autre. La capture qui ouvre cette page est de la version 0.18, comme celles de l'écran
+« Terme » (« contrat ») et du centre d'aide. Celle de l'écran « Texte » avec un terme allumé
+est de la version 0.17. Celle de l'écran « Texte » sans terme allumé est de la version 0.10, et
+celle du terme « testament » de la version 0.16 : refaites avec la version 0.18, elles sont
+identiques. Celle de l'écran « Paramètres » est de la version 0.16 : cet écran n'a pas changé
+depuis. Les autres captures de l'écran « Terme » montrent la version qui les a apportées :
+celle du terme « protégé » avec sa phrase est de la version 0.11, celle du terme « chèque
+barré » de la version 0.12, celles des termes « protégé » et « diversité biologique » avec
+leur définition de la version 0.13, celle du terme « diversité biologique » avec sa phrase de
+la version 0.14, celle du terme « huissier de justice » trouvé par son synonyme de la version
+0.15, celle du même terme avec la mention « À vérifier » de la version 0.16. Elles ne montrent
+pas ce que les versions suivantes ont changé. Depuis la version 0.16, la mention « À
+vérifier » est écrite au-dessus des synonymes, et elle est au pluriel sous l'équivalent de
+« diversité biologique », qui a d'autres équivalents. Depuis la version 0.18, l'équivalent de
+« huissier de justice » et celui de « protégé » portent la mention « Attesté », avec un
+article, et non plus la mention « À vérifier ». Celle de l'écran de démarrage date de la
+version 0.5.2 : cet écran n'a pas changé depuis. L'adresse affichée dans le centre d'aide est
+un exemple. La capture de l'[installation](#installation) a été faite sous Windows, avec la
+version 0.5.3 : elle montre l'ancienne fiche, à cinq colonnes.*
 
 ### Ce qui est fait, ce qui reste à faire
 
@@ -455,12 +518,13 @@ Windows, avec la version 0.5.3 : elle montre l'ancienne fiche, à cinq colonnes.
 | Une définition et des synonymes pour chaque terme seul | **Fait (version 0.13) : les 4 000 termes seuls ont une définition** dans les deux langues, et 662 ont au moins un synonyme. Les définitions et les synonymes sont rédigés par un assistant d'intelligence artificielle et **restent à vérifier par un juriste** : voir [Les termes seuls](#les-termes-seuls). |
 | Une phrase d'exemple pour chaque terme seul | **Fait (version 0.14) : les 4 000 termes seuls ont leur phrase**, dans les deux langues : 1 887 depuis la version 0.11, 1 126 depuis la version 0.12, 987 depuis la version 0.14. Les phrases sont rédigées par un assistant d'intelligence artificielle et **restent à vérifier par un juriste** : voir [Les phrases d'exemple](#les-phrases-dexemple). |
 | Des synonymes pour les 1 000 entrées complètes | **Fait (version 0.15) : 462 entrées complètes ont au moins un synonyme**, contre 132 avant : 223 en ont en français, 358 en arabe. Les 550 nouveaux synonymes sont rédigés par un assistant d'intelligence artificielle et **restent à vérifier par un juriste** : voir [Les synonymes (version 0.15)](#les-synonymes-version-015). |
-| La mention « À vérifier » sous chaque équivalent et au-dessus des synonymes | **Fait (version 0.16) : la fiche des 5 000 entrées porte la mention sous l'équivalent**, et le cercle « Synonymes » la porte au-dessus des synonymes : 769 entrées ont un synonyme français, 654 un synonyme arabe. La mention signale ce qui est à contrôler : **elle ne vérifie rien**. Voir [Le glossaire CSV](#le-glossaire-csv). |
+| La mention « À vérifier » sous chaque équivalent et au-dessus des synonymes | **Fait (version 0.16) : la fiche des 5 000 entrées portait la mention sous l'équivalent**, et le cercle « Synonymes » la porte au-dessus des synonymes : 769 entrées ont un synonyme français, 654 un synonyme arabe. La mention signale ce qui est à contrôler : **elle ne vérifie rien**. Depuis la version 0.18, 4 054 équivalents la portent. Voir [Le glossaire CSV](#le-glossaire-csv). |
+| Un noyau de termes attestés : la mention « Attesté », avec le texte officiel et l'article (étape 3 du [plan](PLAN.md)) | **Commencé (version 0.18) : 946 équivalents sur 5 000 sont attestés** dans la Constitution et dans treize lois. Un programme a rapproché les deux versions des textes : **personne n'a relu le résultat**, et « attesté » ne veut pas dire « vérifié ». Le droit civil, le droit de la famille et le droit commercial sont peu couverts. Il reste à relire 30 termes tirés au sort, à décider quoi faire des 154 termes contredits, et à fixer l'objectif de la version 1.0 : voir [docs/glossaire-atteste.md](docs/glossaire-atteste.md). |
 | Écran « Texte » : le terme que le pointeur désigne s'allume dans le texte, dans la traduction et dans la liste des termes | **Fait (version 0.17).** Vérifié par des tests, avec un pointeur simulé, et sur des captures faites sans écran : **personne ne l'a essayé avec une vraie souris**. Voir les [limites connues](#limites-connues). |
 | Message au service informatique | Fait : l'application prépare le message, le logiciel de messagerie de l'ordinateur l'envoie. L'adresse du service est à saisir dans « Paramètres ». |
 | Liaison avec un service d'intelligence artificielle en ligne | Essayée dans la version 0.6, **retirée dans la version 0.7** : voir [L'essai d'un service d'IA (version 0.6)](#lessai-dun-service-dia-version-06). L'application ne se connecte à rien. |
 | Installeur pour Windows (fichier `.msi`) | Fait (version 0.5.3) : voir [Installation](#installation). Il est fabriqué et essayé automatiquement sur une machine Windows. **Personne ne l'a encore installé à la main** : voir les [limites connues](#limites-connues). |
-| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026). Les 886 tests réussissent sur les deux systèmes. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
+| Tests automatiques sous Windows et sous Linux, à chaque envoi de code | Fait (1er décembre 2026). Les 929 tests réussissent sur les deux systèmes. Ils s'exécutent sans écran et ne regardent pas l'aspect : voir [Tests](#tests). |
 | Choix de l'IA de traduction (étape 2 du [plan](PLAN.md)) | **Commencé, pas fini.** Les IA installées sur l'ordinateur ont été essayées sur soixante phrases de textes officiels ; les IA en ligne attendent une clé d'essai ; personne n'a encore lu les traductions. Rien ne change dans l'application : voir [docs/essai-des-ia.md](docs/essai-des-ia.md). |
 
 ### Installation
@@ -475,7 +539,7 @@ Il y a deux façons d'installer l'application :
 1. Ouvrir la page
    [Releases](https://github.com/SAMOU2/La-traduction-juridique-assiste-par-l-ia-entre-gain-de-producutivite-et-risques-d-inexactitude/releases)
    du dépôt. Sous la version la plus récente, dans « Assets », télécharger le fichier dont le
-   nom finit par `.msi`, par exemple `Traducteur-juridique-0.17.0.msi`.
+   nom finit par `.msi`, par exemple `Traducteur-juridique-0.18.0.msi`.
 2. Double-cliquer sur le fichier téléchargé.
 3. Cliquer sur **Suivant**, puis sur **Installer**, puis sur **Terminer**. L'application s'ouvre.
 
@@ -588,9 +652,9 @@ L'écran a deux parties : en haut, la **fiche** du terme ; dessous, le menu **Pl
 - La **fiche** a deux colonnes :
   - à gauche, le **terme**, avec sa catégorie grammaticale, son pluriel et son domaine ;
   - à droite, sur fond bleu, son **équivalent**, avec sa catégorie, son pluriel et ses autres
-    équivalents. Au pied de la colonne : la mention **À vérifier**, ou la source de
-    l'équivalent quand le glossaire en cite une. **Copier l'équivalent** place l'équivalent
-    dans le presse-papiers.
+    équivalents. Au pied de la colonne : la mention **À vérifier**, la mention **Attesté**
+    avec le texte officiel et l'article (version 0.18), ou la source de l'équivalent quand le
+    glossaire en cite une. **Copier l'équivalent** place l'équivalent dans le presse-papiers.
 - Un terme qui a plusieurs sens (« action » : « دعوى » ou « سهم ») a un onglet par sens, en
   haut de la fiche.
 - Les deux flèches placées en bas de la colonne du terme ouvrent l'entrée précédente et
@@ -607,7 +671,7 @@ L'écran a deux parties : en haut, la **fiche** du terme ; dessous, le menu **Pl
 | **Ressources** | Les textes de loi, les ouvrages et les sites à consulter. **Copier les références** les place dans le presse-papiers. Un clic sur l'adresse d'un site l'ouvre dans le navigateur. |
 | **Expressions** | Les autres entrées du glossaire trouvées par la recherche (« contrat de vente » pour « contrat »). Un clic sur une ligne ouvre sa fiche. |
 | **Termes associés** | Les termes qu'on rencontre avec celui-ci. |
-| **Synonymes** | Les synonymes du terme, dans la même langue. La mention « À vérifier » les précède quand l'équivalent la porte. |
+| **Synonymes** | Les synonymes du terme, dans la même langue. La mention « À vérifier » les précède quand l'équivalent la porte, et quand il est attesté (les synonymes, eux, ne le sont pas). |
 
 - Un cercle **coloré** a quelque chose à montrer. Une pastille donne le nombre d'éléments :
   « 2 » phrases, « 69 » expressions.
@@ -662,13 +726,14 @@ glossaire : voir [Corriger le glossaire](#corriger-le-glossaire).
 **La mention « À vérifier ».** Elle est écrite en orange, à côté d'un point d'exclamation.
 
 - Dans la fiche, au pied de l'équivalent, elle signale un équivalent sans source : la colonne
-  `source_equivalent` commence par « à vérifier ». C'est le cas des 5 000 équivalents du
-  glossaire fourni (version 0.16) : la fiche écrit « À vérifier · équivalent d'exemple ». Quand
-  d'autres équivalents suivent l'équivalent, elle écrit « équivalents d'exemple » : la mention
-  vaut aussi pour eux.
+  `source_equivalent` commence par « à vérifier ». C'est le cas de 4 054 des 5 000 équivalents
+  du glossaire fourni depuis la version 0.18 (de tous dans les versions 0.16 et 0.17) : la
+  fiche écrit « À vérifier · équivalent d'exemple ». Quand d'autres équivalents suivent
+  l'équivalent, elle écrit « équivalents d'exemple » : la mention vaut aussi pour eux.
 - Dans le cercle « Synonymes », elle précède les synonymes : « À vérifier · synonymes
   d'exemple », ou « synonyme d'exemple » s'il n'y en a qu'un. Les synonymes n'ont pas de
-  colonne à eux : ils portent la mention quand l'équivalent la porte.
+  colonne à eux : ils portent la mention quand l'équivalent la porte. Ils la portent aussi
+  quand l'équivalent est attesté : « À vérifier · synonymes non attestés ».
 - Sous la définition, elle signale une définition sans source : la colonne `source_definition`
   est vide, ou commence par « à vérifier ». C'est le cas de 4 993 des 5 000 définitions du
   glossaire fourni : 993 des 1 000 entrées complètes, et les 4 000 définitions des termes
@@ -688,6 +753,31 @@ glossaire : voir [Corriger le glossaire](#corriger-le-glossaire).
   s'affiche pour un terme sans définition dont cette colonne commence par « à vérifier », et
   pour un terme dont cette colonne dit « à vérifier (équivalent et définition d'exemple) ».
   Dans les autres cas, l'équivalent s'affiche sans mention.
+
+**La mention « Attesté »** (version 0.18). Elle est écrite en bleu, à côté d'une icône de
+document, au pied de l'équivalent.
+
+- Elle dit que le terme et son équivalent se lisent dans le même passage d'un texte officiel
+  publié en français et en arabe. Le texte et l'article la suivent : « Attesté · Loi n° 23-12
+  sur les marchés publics, art. 31 » pour « contrat ». 946 des 5 000 équivalents du glossaire
+  fourni la portent.
+- Quand la place manque, le nom du texte est abrégé : « Code…, art. 939 », puis « art. 939 ».
+  Le numéro de l'article reste lisible.
+- Laisser le pointeur sur la mention affiche la référence entière, avec le numéro et la date
+  du Journal officiel, puis cette réserve : « C'est une indication, pas une preuve : un
+  programme a rapproché le texte français et le texte arabe, personne ne l'a relu. »
+- Elle ne vaut que pour l'équivalent écrit en grand. Quand d'autres équivalents le suivent,
+  leur titre devient « Autres · à vérifier » (« Autre · à vérifier » s'il n'y en a qu'un). Dans
+  le cercle « Synonymes », la mention dit « À vérifier · synonymes non attestés », ou
+  « synonyme non attesté ». La définition et les phrases d'exemple gardent leur propre mention.
+- Le bleu n'est ni l'orange de « À vérifier », ni le vert d'une vérification : personne n'a
+  jugé. **« Attesté » ne veut pas dire « vérifié ».**
+- Dans un autre glossaire, la mention s'affiche quand la colonne `source_equivalent` commence
+  par le mot « attesté » : « attesté : Constitution, art. 34 — Journal officiel n° 82 du
+  30 décembre 2020 ». Ce qui précède le tiret long est affiché ; la suite se lit dans
+  l'infobulle.
+- La méthode, les textes lus, les chiffres et les limites sont dans
+  [docs/glossaire-atteste.md](docs/glossaire-atteste.md).
 
 La recherche ne tient pas compte des majuscules, des accents, d'un article placé devant le terme
 (« le contrat », « العقد »), des signes diacritiques arabes ni des variantes d'écriture de la
@@ -719,8 +809,8 @@ termes juridiques du texte.
    - Laisser le pointeur sur une case affiche le nombre d'occurrences du terme dans le texte.
    - Un signe orange précède un terme **ambigu** : le contexte n'a pas permis de choisir entre
      deux sens. L'infobulle donne l'autre sens.
-   - L'infobulle signale aussi un **équivalent à vérifier** : depuis la version 0.16, c'est
-     le cas de tous les termes du glossaire fourni.
+   - L'infobulle dit aussi si l'équivalent est **à vérifier**, ou dans quel texte officiel il
+     est **attesté** (version 0.18) : « Équivalent attesté : Constitution, art. 78. »
    - Quand les termes sont nombreux, la liste défile : elle n'occupe jamais plus du tiers de
      l'écran, environ.
 7. **Le pointeur sur un terme l'allume partout** (version 0.17). Amener le pointeur de la
@@ -793,7 +883,8 @@ façon dont un texte est traduit, et ce qu'il faut savoir avant de se fier à un
 - Si aucun logiciel de messagerie ne répond, l'adresse est copiée dans le presse-papiers, pour
   écrire depuis une autre messagerie. **Copier l'adresse** la copie directement.
 - Tant que l'adresse n'est pas saisie, la carte le dit, et le bouton renvoie à « Paramètres ».
-- Six questions fréquentes, puis la liste des raccourcis du clavier.
+- Sept questions fréquentes, puis la liste des raccourcis du clavier. L'une d'elles est
+  arrivée avec la version 0.18 : « Que signifie la mention « Attesté » ? ».
 
 ### Comment le texte est traduit
 
@@ -935,7 +1026,7 @@ Une ligne par terme ; la première ligne donne le nom des colonnes. Seules les c
 | Colonne | Écran « Terme » | Écran « Texte » |
 | --- | --- | --- |
 | `terme_fr`, `terme_ar` | Le terme et son équivalent, selon le sens de traduction | Mots et expressions cherchés dans le texte, et leur traduction |
-| `source_equivalent` | Au pied de l'équivalent (version 0.16). Si elle commence par « à vérifier », l'équivalent porte la mention « À vérifier », et les synonymes des deux langues aussi : sous l'équivalent pour ceux de la langue cible, dans le cercle « Synonymes » pour ceux de la langue source. Si elle cite une source, cette source s'affiche au pied de l'équivalent (« Source : Code civil, art. 54 »), et les synonymes n'ont pas de mention. Si elle est vide : voir `source_definition`, plus bas. | Si elle commence par « à vérifier » : l'infobulle de la case du terme signale un équivalent à vérifier |
+| `source_equivalent` | Au pied de l'équivalent (version 0.16). Si elle commence par « à vérifier », l'équivalent porte la mention « À vérifier », et les synonymes des deux langues aussi : sous l'équivalent pour ceux de la langue cible, dans le cercle « Synonymes » pour ceux de la langue source. Si elle commence par « attesté » (version 0.18), l'équivalent porte la mention « Attesté », suivie de ce que la colonne écrit ensuite, jusqu'au tiret long : le texte officiel et l'article. Les autres équivalents et les synonymes portent alors la mention « À vérifier ». Si elle cite une autre source, cette source s'affiche au pied de l'équivalent (« Source : Code civil, art. 54 »), et les synonymes n'ont pas de mention. Si elle est vide : voir `source_definition`, plus bas. | Si elle commence par « à vérifier » : l'infobulle de la case du terme signale un équivalent à vérifier. Si elle commence par « attesté » : l'infobulle nomme le texte officiel et l'article. |
 | `categorie_fr`, `categorie_ar` | Catégorie grammaticale, sous le terme et sous l'équivalent | Si `categorie_fr` contient « masculin » ou « féminin », l'article français est écrit (« le », « la », « un », « une »). Si elle contient « pluriel » (« biens », « droits de l'homme »), le terme est traité comme un pluriel (« les », « des », « ses »). |
 | `pluriel_fr`, `pluriel_ar` | Pluriel, sous le terme et sous l'équivalent ; il sert aussi à la recherche | Reconnaissance et écriture du pluriel |
 | `domaine` | Domaine, sous le terme | — |
@@ -978,6 +1069,12 @@ Il est fait de trois parties :
 | n° 1 001 à 5 000 | Termes seuls : une définition (version 0.13) et une phrase d'exemple (version 0.14) pour chacun | 4 000 |
 
 L'objectif de 5 000 entrées est atteint. Quatre entrées sur cinq sont des termes seuls.
+
+Depuis la version 0.18, **946 équivalents sont « attestés »** : un programme a lu le terme et
+son équivalent dans le même passage d'un texte officiel. Ce sont 26 des 40 premières entrées,
+365 des 960 suivantes et 555 des 4 000 termes seuls. Ce n'est pas une relecture, et leurs
+synonymes, leur définition et leur phrase d'exemple restent à vérifier : voir
+[docs/glossaire-atteste.md](docs/glossaire-atteste.md).
 
 Nombre d'entrées par domaine (premier domaine indiqué dans la colonne `domaine`) :
 
@@ -1032,9 +1129,11 @@ d'exemple à neuf d'entre elles ; le reste n'a pas été modifié.
   pluriels, les domaines, les synonymes, les termes associés et les ressources ont été rédigés
   pour la démonstration. Dans la version 0.15, 13 de ces entrées ont reçu 17 synonymes de
   plus (« acquéreur » pour « acheteur », « كراء » pour « إيجار ») : voir
-  [Les synonymes (version 0.15)](#les-synonymes-version-015). Depuis la version 0.16, la
-  colonne `source_equivalent` de ces 40 entrées dit « à vérifier (équivalent d'exemple) »,
-  comme celle des entrées suivantes : aucun de ces équivalents ne cite une source.
+  [Les synonymes (version 0.15)](#les-synonymes-version-015). Dans la version 0.16, la
+  colonne `source_equivalent` de ces 40 entrées disait « à vérifier (équivalent d'exemple) »,
+  comme celle des entrées suivantes : aucun de ces équivalents ne citait une source. Depuis
+  la version 0.18, 26 de ces 40 équivalents sont attestés : la colonne nomme le texte officiel
+  et l'article. Les 14 autres gardent la mention.
 - Neuf de ces entrées n'avaient pas d'exemple à elles : « contrat de vente », « contrat de
   bail », « contrat de travail », « conclusion du contrat », « droit », « mauvaise foi »,
   « responsabilité », « article » et « Journal officiel ». Elles ont reçu une phrase rédigée
@@ -1050,8 +1149,10 @@ contenu est à vérifier.
 - **Termes et équivalents.** Ce sont des noms et des groupes nominaux. Les équivalents suivent
   autant que possible le vocabulaire des textes algériens (« cour » : « مجلس قضائي »,
   « lettre de change » : « سفتجة », « wilaya » : « ولاية »). Un autre équivalent en usage est
-  parfois donné comme synonyme (« كمبيالة »). Depuis la version 0.16, chaque équivalent porte
+  parfois donné comme synonyme (« كمبيالة »). Dans la version 0.16, chaque équivalent portait
   la mention « à vérifier (équivalent d'exemple) », dans la colonne `source_equivalent`.
+  Depuis la version 0.18, 365 de ces 960 équivalents sont attestés dans un texte officiel ;
+  les 595 autres gardent la mention.
 - **Définitions.** Elles sont courtes, dans les deux langues, et toutes portent la source
   « à vérifier (définition d'exemple) ». Quelques-unes suivent de près la formulation d'un
   code, écrite de mémoire (« droit de propriété », « mariage », « garde », « commerçant »…) :
@@ -1347,12 +1448,14 @@ spécialiste. **Chaque équivalent est à vérifier**, et chaque définition aus
   urbanisme et environnement, propriété intellectuelle, consommation et numérique, droit
   maritime et nationalité. Le cercle « Contextualisation » est coloré pour tous les termes.
   Voir [Les phrases d'exemple](#les-phrases-dexemple). Les captures du terme « protégé » sont au
-  [début de cette page](#lapplication-version-017).
+  [début de cette page](#lapplication-version-018).
 - **La mention « À vérifier ».** Depuis la version 0.16, elle est écrite dans deux colonnes.
   - `source_equivalent` dit « à vérifier (équivalent d'exemple) ». L'application affiche
     « À vérifier · équivalent d'exemple » au pied de l'équivalent (« équivalents d'exemple »
     quand d'autres équivalents le suivent), et « À vérifier · synonymes d'exemple » dans le
-    cercle « Synonymes ».
+    cercle « Synonymes ». Depuis la version 0.18, 555 des 4 000 termes seuls ont un équivalent
+    attesté : leur colonne nomme le texte officiel et l'article, et la fiche affiche la
+    mention « Attesté ».
   - `source_definition` dit « à vérifier (définition d'exemple) ». L'application affiche
     « À vérifier · définition d'exemple » sous la définition.
   - Après le contrôle de l'équivalent et des synonymes, écrire la source dans
@@ -1711,6 +1814,11 @@ exemple « Code civil, art. 54 ») : la fiche affiche cette source au pied de l'
 mention disparaît alors aussi au-dessus des synonymes, dans les deux langues** : ils n'ont pas
 de colonne à eux. Ne la retirer qu'après les avoir contrôlés eux aussi.
 
+Pour 946 équivalents, la colonne `source_equivalent` commence par « attesté » (version 0.18) :
+un programme l'a écrite, voir [Les équivalents attestés](#les-équivalents-attestés) plus bas.
+Après le contrôle d'un de ces équivalents par une personne, la remplacer de la même façon par
+la source.
+
 Pour corriger la définition d'un terme, modifier les colonnes `definition_fr` et
 `definition_ar` de sa ligne. Une fois la définition vérifiée, remplacer la mention de la
 colonne `source_definition` par sa source : voir [Les termes seuls](#les-termes-seuls).
@@ -1732,7 +1840,10 @@ Le dossier `outils/glossaire/` garde ce qui a servi à écrire les entrées n° 
 - `definitions/` : les définitions et les synonymes des termes seuls, une ligne par terme,
   dans un fichier du même nom que le fichier de termes (19 fichiers texte, version 0.13) :
   `terme français | définition française | définition arabe | sf=synonymes français | sa=synonymes arabes` ;
-- `construire.py` : le script qui vérifie ces fichiers et les assemble.
+- `construire.py` : le script qui vérifie ces fichiers et les assemble ;
+- `attester.py` et `attestation/` (version 0.18) : le script qui cherche les termes dans les
+  textes officiels, et les quatre fichiers qu'il écrit. Voir
+  [Les équivalents attestés](#les-équivalents-attestés).
 
 ```
 python outils/glossaire/construire.py               vérifie les lots, les exemples, les termes seuls
@@ -1772,13 +1883,61 @@ autre nom, en français ou en arabe, et un nom d'un seul mot qui est aussi un mo
 à partir des lots, des exemples, des termes seuls et des définitions. Une correction faite à la
 main dans le CSV après la 40e entrée est donc perdue si on le relance. C'est aussi le cas d'une
 source écrite dans la colonne `source_equivalent` : pour chaque entrée qu'il récrit, le script
-y remet « à vérifier (équivalent d'exemple) ». Il faut choisir : corriger le CSV et ne plus
-utiliser le script, ou corriger les fichiers de `lots/`, `exemples/`, `termes/` et
-`definitions/` et relancer le script. Le format des fichiers est décrit au début de
-`construire.py`.
+y remet « à vérifier (équivalent d'exemple) », ou la source d'un équivalent attesté. Il faut
+choisir : corriger le CSV et ne plus utiliser le script, ou corriger les fichiers de `lots/`,
+`exemples/`, `termes/` et `definitions/` et relancer le script. Le format des fichiers est
+décrit au début de `construire.py`.
 
 Depuis la version 0.16, le script s'arrête si le fichier CSV n'a pas la colonne
 `source_equivalent`, et il signale une des 40 premières entrées dont cette colonne est vide.
+
+#### Les équivalents attestés
+
+Depuis la version 0.18, le script `outils/glossaire/attester.py` cherche chaque terme du
+glossaire, avec son équivalent, dans les textes officiels du dossier
+`outils/textes_officiels/` : la Constitution et treize lois, publiées en arabe et en français
+au Journal officiel. Il ne fait aucun choix à la main, et **personne n'a relu ce qu'il
+trouve**.
+
+```
+python outils/glossaire/attester.py                 fait la recherche et donne les nombres, sans rien
+                                                    écrire ; dit si les fichiers du dossier
+                                                    attestation/ lui correspondent
+python outils/glossaire/attester.py --ecrire        récrit les quatre fichiers du dossier attestation/
+python outils/glossaire/construire.py --ecrire      reporte ensuite les termes attestés dans le CSV
+```
+
+Les deux commandes se lancent dans cet ordre, après un changement d'un terme ou d'un texte. La
+recherche dure une vingtaine de secondes.
+
+| Fichier de `outils/glossaire/attestation/` | Ce qu'il contient |
+| --- | --- |
+| `attestations.csv` | Une ligne par entrée du glossaire : le verdict, le nombre de passages où chaque terme figure, l'article cité. `construire.py` le lit. |
+| `tableaux.md` | Les textes lus, les nombres par nature de terme, par domaine et par texte, les termes contredits, les termes attestés que les textes rendent plus souvent autrement, les termes incertains |
+| `relecture.md` | 30 termes attestés tirés au sort, chacun avec ses deux passages : dix minutes de lecture, pour savoir si la méthode se trompe |
+| `relecture.csv` | Les 946 termes attestés puis les 154 termes contredits, avec leurs passages et deux colonnes vides pour l'avis d'un relecteur. Il est prévu pour Excel ; personne ne l'y a encore ouvert. |
+
+- **Quatre verdicts.** « Attesté » : le terme et son équivalent sont dans le même passage, et
+  il y a moins d'une chance sur cent que ce soit un hasard (946 entrées). « Incertain » : ils
+  sont dans le même passage, mais ce sont deux mots courants (40). « Contredit » : l'un des
+  deux est dans trois passages au moins, jamais avec l'autre (154). « Introuvable » : le
+  script ne peut rien dire (3 860).
+- **Ce que `construire.py` écrit.** Pour un équivalent attesté, la colonne `source_equivalent`
+  nomme le texte et l'article : « attesté : Constitution, art. 34 — Journal officiel n° 82 du
+  30 décembre 2020 ». Pour les autres, elle garde « à vérifier (équivalent d'exemple) ». Rien
+  d'autre ne change dans le glossaire : aucun équivalent n'est corrigé, même contredit.
+- **Dans les 40 premières entrées**, c'est la seule cellule que le script écrit. Une source
+  écrite à la main y reste, même quand l'équivalent est attesté : le contrôle fait par une
+  personne vaut plus que le rapprochement fait par un programme.
+- **Ne pas corriger ces quatre fichiers à la main** : le script les récrit. Un test vérifie
+  qu'ils correspondent au glossaire et aux textes.
+- **Ajouter un texte.** Une ligne dans `outils/textes_officiels/sources.csv` : une machine de
+  GitHub télécharge le numéro du Journal officiel et en tire le texte. Puis une ligne dans la
+  liste `TEXTES` de `attester.py` : le fichier, le nom du texte, sa référence et sa place dans
+  le numéro.
+
+La méthode, les chiffres et les limites sont dans
+[docs/glossaire-atteste.md](docs/glossaire-atteste.md).
 
 ### Organisation du code
 
@@ -1820,6 +1979,9 @@ outils/
   aide_installation/         script qui dessine les images de docs/aide-installation
   glossaire/                 construction du glossaire d'exemple : script, lots de termes, phrases d'exemple,
                              définitions des termes seuls
+    construire.py            vérifie ces fichiers et écrit le glossaire
+    attester.py              cherche chaque terme et son équivalent dans les textes officiels (étape 3 du plan)
+    attestation/             ce que cette recherche a donné : verdicts, tableaux, feuilles de relecture
   installeur/                fabrication de l'installeur Windows
     construire.py            enchaîne toutes les étapes, puis essaie l'installeur
     icone.py                 icône de l'application au format de Windows
@@ -1856,6 +2018,7 @@ tests/                       tests automatiques
 docs/                        captures d'écran
   aide-installation/         images d'aide (dessins) : que faire si Windows 10 refuse d'ouvrir l'installeur
   essai-des-ia.md            essai des IA de traduction : ce qui a été essayé, les mesures, ce qu'il reste à faire
+  glossaire-atteste.md       équivalents attestés : la méthode, les textes lus, les chiffres, les limites
 maquette/                    première maquette SVG des deux écrans (version 0.1)
   proposition/               proposition d'interface (version 0.3)
 ```
@@ -1867,7 +2030,9 @@ supplémentaire.
 Les dossiers `outils/textes_officiels/` et `outils/essai_ia/` ne font pas partie de
 l'application : l'installeur ne les contient pas, et l'application installée ne se connecte
 toujours à rien. Ils servent à choisir l'IA de la version 1.0 : voir le [plan](PLAN.md),
-étape 2.
+étape 2. Depuis la version 0.18, les textes officiels servent aussi à dire quels équivalents
+du glossaire sont attestés (étape 3) : l'application n'en lit que le résultat, dans le
+glossaire.
 
 ### Tests
 
@@ -1876,7 +2041,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-Les 886 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
+Les 929 tests s'exécutent sans ouvrir de fenêtre. La plupart utilisent un petit glossaire de
 40 entrées (`tests/donnees/glossaire_essai.csv`), pour que leurs résultats ne dépendent pas du
 contenu du glossaire fourni. Les tests de `tests/test_glossaire_fourni.py` portent sur ce
 dernier : ils contiennent des nombres (5 000 entrées, 70 résultats pour « contrat ») à mettre
@@ -1960,20 +2125,41 @@ un autre synonyme. Un terme seul qui a une définition doit porter la mention «
 (définition d'exemple) » dans la colonne `source_definition` : ce test est à adapter quand
 une source remplace la mention.
 
-Depuis la version 0.16, ils demandent que la colonne `source_equivalent` des 5 000 entrées dise
-« à vérifier (équivalent d'exemple) ». Ils comptent les entrées qui ont un synonyme arabe
-(654 : leur fiche écrit la mention au pluriel sous l'équivalent, du français vers l'arabe) et
-celles qui ont un synonyme français (769 : leur cercle « Synonymes » porte la mention). Ce test
-est à adapter, lui aussi, quand une source remplace la mention d'un équivalent. Un autre test
-ouvre la fiche de « huissier de justice » avec le glossaire fourni : la mention doit être
-écrite sous l'équivalent et au-dessus du synonyme, à la hauteur de celle d'une phrase
-d'exemple.
+Depuis la version 0.16, ils demandent que la colonne `source_equivalent` de chaque entrée dise
+« à vérifier (équivalent d'exemple) ». Depuis la version 0.18, elle peut dire à la place
+« attesté : », suivi d'un texte officiel, d'un article et d'un numéro du Journal officiel :
+c'est le cas de 946 entrées, nombre écrit dans `tests/conftest.py`. Ils comptent les entrées
+qui ont un synonyme arabe (654) et celles qui ont un synonyme français (769), et parmi elles
+les entrées attestées (213 et 199) : leurs autres équivalents et leurs synonymes doivent
+rester « à vérifier ». Ce test est à adapter quand une source écrite à la main remplace la
+mention d'un équivalent. Deux autres tests ouvrent une fiche avec le glossaire fourni. Pour
+« dommage corporel », la mention « À vérifier » doit être écrite sous l'équivalent et
+au-dessus du synonyme, à la hauteur de celle d'une phrase d'exemple. Pour « huissier de
+justice », la mention « Attesté » doit citer le Code de procédure civile et administrative et
+l'article 939, dans les deux sens de traduction ; dans une fenêtre de 900 × 600 points, le nom
+du texte doit être abrégé et le numéro de l'article rester écrit.
 
 Les tests de `tests/test_outil_glossaire.py` lancent le script
 `outils/glossaire/construire.py` sur des copies des fichiers : il doit accepter les lots, les
 phrases d'exemple et les définitions fournis, et refuser une phrase d'exemple ou une
 définition mal écrite. Depuis la version 0.16, il doit aussi refuser un fichier CSV qui n'a
-pas la colonne `source_equivalent`.
+pas la colonne `source_equivalent`. Depuis la version 0.18, il doit reporter dans le glossaire
+les équivalents attestés, reprendre la mention « à vérifier » quand une attestation est
+retirée, et garder une source écrite à la main.
+
+Les 26 tests de `tests/test_attestation.py` portent sur la recherche des termes dans les textes
+officiels (`outils/glossaire/attester.py`, version 0.18). Vingt et un portent sur les règles,
+avec de petits exemples et un faux texte de loi de cinq articles : la mise en face des
+articles, l'article écarté quand ses deux versions n'ont pas des longueurs comparables, la
+coupe en alinéas, les accents remis sur les majuscules, la part du hasard, les quatre verdicts,
+les quatre fichiers écrits. Cinq tests portent sur la recherche entière, refaite sur les
+quatorze textes. Ils demandent les nombres donnés dans
+[docs/glossaire-atteste.md](docs/glossaire-atteste.md) (946 attestés, 154 contredits), et que
+les quatre fichiers du dossier `attestation/` et la colonne `source_equivalent` du glossaire
+soient ceux que la recherche donne : **si un terme ou un texte change sans que la recherche
+soit refaite, un test échoue.** Ces tests vérifient que le programme fait ce qui est écrit.
+**Ils ne vérifient pas qu'un équivalent attesté est juste** : seule une personne qui lit les
+deux passages peut le dire.
 
 Les tests de l'interface vérifient ce que chaque écran affiche et ce que fait chaque commande.
 Ils ne vérifient pas l'aspect : celui-ci a été contrôlé à l'œil, sur des captures (voir les
@@ -2015,7 +2201,7 @@ toute seule quand l'application ou l'installeur change :
 
 - sur la branche `main`, l'installeur est publié sur la page
   [Releases](https://github.com/SAMOU2/La-traduction-juridique-assiste-par-l-ia-entre-gain-de-producutivite-et-risques-d-inexactitude/releases)
-  comme version `v0.17.0`, puis `v0.17.1`… ;
+  comme version `v0.18.0`, puis `v0.18.1`… ;
 - sur une branche de travail (`arena/…`), il est publié comme **version d'essai**, remplacée à
   chaque fabrication. Elle sert à essayer un travail avant de le fusionner dans `main` ; elle
   est retirée quand ce travail est fusionné.
@@ -2231,20 +2417,58 @@ long. Cette fabrication n'a été faite que sur la machine de GitHub.
   texte à traduire reçoit sa traduction du glossaire : une erreur dans la phrase arabe passe
   alors dans la traduction. L'application le signale à l'étape 5 et au survol de l'étiquette
   de résultat : elle dit que la phrase est reprise d'un exemple « à vérifier ».
-- **Les versions 0.14 à 0.17 n'ont été regardées sur aucun écran.** Les captures du début de
+- **Les versions 0.14 à 0.18 n'ont été regardées sur aucun écran.** Les captures du début de
   cette page ont été faites sans écran, sous Linux. Personne n'a regardé les nouvelles phrases,
   les nouveaux synonymes ni les nouvelles mentions dans l'application sous Windows, ni les
   écrans « Paramètres » et « Centre d'aide » de la version 0.16, ni le terme allumé de la
-  version 0.17. La place de la mention au-dessus des synonymes a été mesurée par les tests et
-  regardée sur des captures, en français et en arabe.
-- **La mention « À vérifier » est sur chaque fiche.** Depuis la version 0.16, les 5 000
-  équivalents du glossaire fourni la portent : elle dit vrai, puisque personne ne les a relus,
-  mais elle ne distingue plus une entrée d'une autre. Elle redeviendra utile à mesure que des
-  sources seront écrites dans le glossaire. **Elle ne vérifie rien** : un équivalent faux et un
-  équivalent juste portent la même mention.
+  version 0.17, ni la mention « Attesté » de la version 0.18. La place de la mention au-dessus
+  des synonymes a été mesurée par les tests et regardée sur des captures, en français et en
+  arabe.
+- **La mention « Attesté » n'est pas une vérification (version 0.18).** Un programme a mis en
+  face les deux versions de quatorze textes officiels, et il a trouvé le terme et son
+  équivalent dans le même passage.
+  - **Personne n'a relu les 946 attestations**, ni les 30 termes tirés au sort pour cela. Le
+    taux d'erreur de la méthode n'est pas connu. L'assistant qui a écrit le programme a lu ces
+    30 termes dans les deux langues : il n'y a vu aucune erreur. Il n'est pas juriste, et
+    c'est une IA : sa lecture ne remplace pas celle d'une personne.
+  - Deux mots d'un même passage ne se traduisent pas toujours : dans une phrase longue, ils
+    peuvent n'être que voisins. Le programme écarte les rencontres que le hasard explique ; il
+    ne lit pas la phrase.
+  - 306 équivalents attestés ne se lisent avec leur terme que dans un seul passage, 191 dans
+    plusieurs passages d'un seul texte, 449 dans deux textes ou plus.
+  - La mention ne vaut que pour ces textes : la Constitution, des lois de droit public et de
+    procédure. Un mot peut avoir un autre sens dans un contrat ou dans un jugement. Et le
+    texte officiel n'emploie pas toujours ce mot-là : 79 termes français attestés, présents
+    dans quatre passages au moins, y figurent plus souvent sans leur équivalent qu'avec lui.
+  - **Aucun code n'a été lu en entier.** Le noyau attesté couvre mal le droit privé : 13 % des
+    termes du droit civil, 10 % de ceux du droit commercial, 4 % de ceux du droit de la
+    famille.
+  - L'édition française du Journal officiel est elle-même une traduction : le texte arabe est
+    le texte d'origine.
+  - Seul l'équivalent écrit en grand est attesté. Les autres équivalents, les synonymes, la
+    définition et les phrases d'exemple ne le sont pas.
+  - Les 154 termes « contredits » n'ont pas été corrigés : ils gardent l'équivalent du
+    glossaire et la mention « À vérifier ». Rien, dans l'application, ne les distingue des
+    autres termes à vérifier.
+  - Le texte arabe vient de fichiers PDF. Un article sur onze n'est pas utilisé (78 sur 836) :
+    le programme ne retrouve pas sa version arabe, ou les deux versions n'ont pas des
+    longueurs comparables. Dans les feuilles de relecture, certains nombres sont écrits à
+    l'envers (« 5 1 » pour 15, « 9 3 5 » pour 539) : le passage français donne le bon nombre.
+  - Dans une fenêtre de 900 × 600 points, le nom du texte est abrégé (« Code…, art. 939 ») :
+    il se lit en entier dans l'infobulle. La traduction d'un texte ne tient pas compte de la
+    mention : elle emploie un équivalent attesté comme un autre.
+
+  Voir [docs/glossaire-atteste.md](docs/glossaire-atteste.md).
+- **La mention « À vérifier » est sur quatre fiches sur cinq.** Dans les versions 0.16 et
+  0.17, les 5 000 équivalents du glossaire fourni la portaient. Depuis la version 0.18, 4 054
+  la portent ; les 946 autres portent la mention « Attesté ». Elle dit vrai, puisque personne
+  ne les a relus. **Elle ne vérifie rien** : un équivalent faux et un équivalent juste portent
+  la même mention.
 - **Les synonymes n'ont pas de mention à eux dans le glossaire.** Ils suivent la colonne
   `source_equivalent`. Écrire une source dans cette colonne retire la mention de l'équivalent
-  et celle des synonymes des deux langues, même si ces synonymes n'ont pas été contrôlés.
+  et celle des synonymes des deux langues, même si ces synonymes n'ont pas été contrôlés. Une
+  colonne qui commence par « attesté » ne la retire pas : les synonymes d'un équivalent
+  attesté gardent la mention « À vérifier ».
 - **Les 550 synonymes de la version 0.15 n'ont été relus par personne.** Un assistant
   d'intelligence artificielle les a écrits de mémoire, pour 381 des 1 000 entrées complètes.
   Beaucoup sont des mots de sens voisin, que le droit distingue parfois (« extrait de
@@ -2276,11 +2500,14 @@ long. Cette fabrication n'a été faite que sur la machine de GitHub.
   ont été écrites de mémoire par un assistant d'intelligence artificielle, et aucun juriste
   ne les a relues. Un
   équivalent peut être faux, vieilli, ou étranger à l'usage algérien. L'application les marque
-  « À vérifier » ; elle ne les vérifie pas. Voir [Les termes seuls](#les-termes-seuls).
+  « À vérifier » ; elle ne les vérifie pas. Depuis la version 0.18, 555 de ces équivalents
+  sont « attestés » : un programme les a lus dans un texte officiel, personne ne les a relus.
+  Voir [Les termes seuls](#les-termes-seuls).
 - **5 000 entrées, dont 1 000 complètes.** L'objectif de 5 000 entrées est atteint avec des
   termes seuls. Depuis la version 0.14, chaque entrée a une définition et une phrase d'exemple,
-  mais 4 993 définitions sur 5 000 et 4 969 phrases sur 5 002 sont à vérifier, comme les
-  5 000 équivalents.
+  mais 4 993 définitions sur 5 000 et 4 969 phrases sur 5 002 sont à vérifier, comme 4 054
+  équivalents sur 5 000. Les 946 autres équivalents sont attestés, ce qui n'est pas une
+  vérification.
 - **Adjectifs, verbes et locutions.** Ils ont une fiche, mais la traduction d'un texte ne les
   remplace pas. Un adjectif n'est écrit qu'au masculin singulier, un verbe qu'à l'infinitif :
   pour « protégés » ou « exécutoires », l'écran « Terme » ne trouve pas la fiche et propose
@@ -2467,7 +2694,7 @@ partie de l'application.
 ## Maquette de l'application de bureau
 
 Maquette SVG des deux écrans du prototype (version 0.1). Les deux écrans sont programmés (voir
-[L'application](#lapplication-version-017)). L'application actuelle ne ressemble plus à cette
+[L'application](#lapplication-version-018)). L'application actuelle ne ressemble plus à cette
 maquette : elle est gardée pour mémoire.
 
 ### Écran 1 — Recherche d'un terme
