@@ -10,8 +10,12 @@ from traducteur.glossaire import (
     definition_a_verifier,
     detecter_separateur,
     equivalent_a_verifier,
+    equivalent_atteste,
     equivalents_a_verifier,
+    lieu_de_l_attestation,
+    lieux_abreges,
     mention_a_verifier,
+    mention_attestee,
     source_de_l_equivalent,
     synonymes_a_verifier,
 )
@@ -456,3 +460,74 @@ def test_la_mention_de_l_equivalent_vaut_pour_les_autres_equivalents_et_pour_les
     assert mentions(pret) == [("Equivalent à relire", "Synonyme à relire"), ("Équivalents à relire", None)]
     assert mentions(don) == [("repris d’un forum", ""), ("repris d’un forum", None)]
     assert mentions(gage) == [("", ""), ("", None)]
+
+
+@pytest.mark.parametrize(
+    ("source", "attendu"),
+    [
+        ("attesté : Constitution, art. 34 — Journal officiel n° 82 du 30 décembre 2020",
+         "Constitution, art. 34 — Journal officiel n° 82 du 30 décembre 2020"),
+        # Avec ou sans majuscule, avec ou sans accent, l'accent écrit à part (e + accent), des espaces devant.
+        ("Attesté : Code pénal, art. 95 bis 4", "Code pénal, art. 95 bis 4"),
+        ("atteste (Code civil, art. 54)", "Code civil, art. 54"),
+        ("  atteste\u0301 : Code civil, art. 54", "Code civil, art. 54"),
+        ("ATTESTÉ", ""),
+        # Un autre mot qui commence de même : une source écrite à la main, affichée telle quelle.
+        ("attestée par le Code civil", None),
+        ("attestation du notaire", None),
+        ("Code civil, art. 54", None),
+        ("à vérifier (équivalent d’exemple)", None),
+        ("", None),
+    ],
+)
+def test_une_source_qui_commence_par_atteste(source, attendu):
+    """Version 0.18 : « attesté », puis le texte officiel et l'article."""
+    assert mention_attestee(source) == attendu
+    # Une source n'est jamais à la fois « à vérifier » et « attestée ».
+    assert mention_a_verifier(source) is None or attendu is None
+
+
+def test_un_equivalent_atteste():
+    """Version 0.18 : ni « à vérifier », ni « source » ; les autres équivalents et les synonymes restent à vérifier."""
+    glossaire = Glossaire.depuis_texte(
+        "terme_fr;terme_ar;source_equivalent;synonymes_fr;synonymes_ar;definition_fr;source_definition\n"
+        "huissier de justice;محضر قضائي;attesté : Code de procédure civile et administrative, art. 939 — article "
+        "modifié ou ajouté par la loi n° 22-13, Journal officiel n° 48 du 17 juillet 2022;huissier;"
+        "مفوض قضائي | عدل منفذ;"
+        "Officier chargé de signifier les actes.;à vérifier (définition d’exemple)\n"
+        "vente;بيع;attesté : Constitution, art. 34 — Journal officiel n° 82 du 30 décembre 2020;;;;\n"
+        "bail;إيجار;Lexique d’essai, p. 12;location;كراء;;\n"
+        "testament;وصية;à vérifier (équivalent d’exemple);;;;\n"
+        "dépôt;وديعة;;consignation;;;à vérifier (équivalent d’exemple)\n")
+    huissier, vente, bail, testament, depot = glossaire.entrees
+    assert equivalent_atteste(huissier) == (
+        "Code de procédure civile et administrative, art. 939 — article modifié ou ajouté par la loi n° 22-13, "
+        "Journal officiel n° 48 du 17 juillet 2022")
+    assert lieu_de_l_attestation(equivalent_atteste(huissier)) == "Code de procédure civile et administrative, art. 939"
+    assert lieu_de_l_attestation(equivalent_atteste(vente)) == "Constitution, art. 34"
+    # Un équivalent attesté n'est pas à vérifier, et l'attestation n'est pas affichée comme une source ordinaire.
+    for entree in (huissier, vente):
+        assert equivalent_a_verifier(entree) is None and source_de_l_equivalent(entree) == ""
+        assert equivalents_a_verifier(entree, AR) is None and equivalents_a_verifier(entree, FR) is None
+    # Les synonymes d'un terme attesté ne le sont pas : l'attestation ne porte que sur le terme et son équivalent.
+    assert synonymes_a_verifier(huissier, FR) == "synonyme non attesté"
+    assert synonymes_a_verifier(huissier, AR) == "synonymes non attestés"
+    assert synonymes_a_verifier(vente, FR) is None and synonymes_a_verifier(vente, AR) is None
+    # La définition garde sa propre mention.
+    assert definition_a_verifier(huissier) == "définition d’exemple"
+    # Les autres sources ne sont pas des attestations : une source écrite à la main, une mention, une cellule vide.
+    assert [equivalent_atteste(entree) for entree in (bail, testament, depot)] == [None, None, None]
+    assert source_de_l_equivalent(bail) == "Lexique d’essai, p. 12" and synonymes_a_verifier(bail, FR) is None
+    assert equivalent_a_verifier(testament) == equivalent_a_verifier(depot) == "équivalent d’exemple"
+
+
+def test_le_lieu_d_une_attestation_s_abrege():
+    """Quand la place manque : le nom du texte est coupé après un mot plein, le numéro de l'article reste."""
+    assert lieux_abreges("Code de procédure civile et administrative, art. 939") == [
+        "Code de procédure civile…, art. 939", "Code de procédure…, art. 939", "Code…, art. 939", "art. 939"]
+    assert lieux_abreges("Loi n° 23-12 sur les marchés publics, art. 31") == [
+        "Loi n° 23-12 sur les marchés…, art. 31", "Loi n° 23-12…, art. 31", "art. 31"]
+    assert lieux_abreges("Constitution, art. 34") == ["art. 34"]
+    assert lieux_abreges("Code pénal, art. 95 bis 4") == ["Code…, art. 95 bis 4", "art. 95 bis 4"]
+    # Une attestation écrite autrement, sans article : pas de forme courte.
+    assert lieux_abreges("Lexique d’essai, p. 12") == [] and lieux_abreges("") == []

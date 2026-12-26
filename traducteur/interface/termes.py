@@ -14,7 +14,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
-from ..glossaire import Entree, equivalent_a_verifier
+from ..glossaire import Entree, equivalent_a_verifier, equivalent_atteste, lieu_de_l_attestation
 from ..traduction import TermeDetecte, Traduction
 from . import icones, theme
 from .composants import (
@@ -36,7 +36,8 @@ from .fiche import CelluleEntree, GrilleEntrees
 class CelluleTerme(CelluleEntree):
     """La case d'un terme relevé dans le texte : son entrée du glossaire, et ce que le texte en dit.
 
-    L'infobulle donne le nombre d'occurrences du terme, et dit si son équivalent est à vérifier.
+    L'infobulle donne le nombre d'occurrences du terme, et dit si son équivalent est à vérifier, ou dans
+    quel texte officiel il est attesté.
     Quand le terme a plusieurs sens dans le glossaire et que le contexte n'a pas permis de
     choisir, un signe orange précède le terme.
     """
@@ -58,12 +59,15 @@ class CelluleTerme(CelluleEntree):
         #: Avertissement sur les autres sens du terme (vide s'il n'en a qu'un).
         self.alerte = "" if not autres else (f"Ambigu : aussi « {autres} »" if terme.incertain
                                              else f"Autre sens : « {autres} »")
-        #: Vrai si le glossaire donne l'équivalent de ce terme comme « à vérifier » : c'est le cas de tous les
-        #: termes du glossaire fourni (colonne « source_equivalent », version 0.16).
+        #: Vrai si le glossaire donne l'équivalent de ce terme comme « à vérifier » : c'est le cas de quatre
+        #: termes sur cinq du glossaire fourni (colonne « source_equivalent », version 0.16).
         self.a_verifier = equivalent_a_verifier(terme.entree) is not None
+        #: Le texte officiel et l'article où l'équivalent est attesté (version 0.18) ; vide s'il ne l'est pas.
+        self.atteste = lieu_de_l_attestation(equivalent_atteste(terme.entree) or "")
         self.retrait = self.LARGEUR_DU_SIGNE if self.incertain else 0
-        self.setAccessibleDescription(". ".join(morceau for morceau in (
-            self.occurrences, self.alerte, "Équivalent à vérifier" if self.a_verifier else "") if morceau))
+        mention = "Équivalent à vérifier" if self.a_verifier else "Équivalent attesté" if self.atteste else ""
+        self.setAccessibleDescription(". ".join(morceau for morceau in (self.occurrences, self.alerte, mention)
+                                                if morceau))
 
     def ajuster(self) -> None:
         super().ajuster()
@@ -75,6 +79,8 @@ class CelluleTerme(CelluleEntree):
             lignes.append(f"{self.alerte}. Ce terme a d’autres sens dans le glossaire.")
         if self.a_verifier:
             lignes.append("Équivalent à vérifier : il n’est repris d’aucune source citée.")
+        elif self.atteste:
+            lignes.append(f"Équivalent attesté : {self.atteste}.")
         self.setToolTip(infobulle(*lignes))
 
     def enterEvent(self, evenement) -> None:  # noqa: N802 (nom imposé par Qt)

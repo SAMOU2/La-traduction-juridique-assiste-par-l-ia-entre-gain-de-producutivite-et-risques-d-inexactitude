@@ -2,9 +2,11 @@
 
 Le script assemble les lots de termes, les phrases d'exemple et les termes seuls dans
 ``donnees/glossaire_juridique.csv``. Depuis la version 0.11, un terme seul peut avoir sa phrase d'exemple ;
-depuis la version 0.13, il peut avoir sa définition et des synonymes de plus, écrits dans ``definitions/``. Ces
-tests travaillent sur des copies du fichier CSV et des dossiers ``exemples/``, ``termes/`` et ``definitions/`` :
-ils ne modifient aucun fichier du projet.
+depuis la version 0.13, il peut avoir sa définition et des synonymes de plus, écrits dans ``definitions/``.
+Depuis la version 0.18, il reporte dans la colonne « source_equivalent » les équivalents attestés dans un texte
+officiel, que ``attester.py`` écrit dans ``attestation/attestations.csv``. Ces tests travaillent sur des copies
+du fichier CSV, du fichier des attestations et des dossiers ``exemples/``, ``termes/`` et ``definitions/`` : ils
+ne modifient aucun fichier du projet.
 """
 
 import csv
@@ -22,7 +24,13 @@ from conftest import (
     TERMES_SEULS_AVEC_EXEMPLE,
 )
 
-from traducteur.glossaire import Glossaire, definition_a_verifier, equivalent_a_verifier
+from traducteur.glossaire import (
+    Glossaire,
+    definition_a_verifier,
+    equivalent_a_verifier,
+    equivalent_atteste,
+    mention_attestee,
+)
 from traducteur.langues import AR, FR
 from traducteur.surlignage import positions_du_terme
 
@@ -42,10 +50,15 @@ def script():
 
 @pytest.fixture
 def outil(script, monkeypatch, tmp_path):
-    """Le script, réglé pour lire et écrire des copies : le CSV, les exemples, les termes seuls, les définitions."""
+    """Le script, réglé pour lire et écrire des copies : le CSV, les exemples, les termes seuls, les définitions.
+
+    Le fichier des attestations est copié lui aussi : un test peut le changer ou le retirer.
+    """
     fichier, dossier, termes = tmp_path / "glossaire.csv", tmp_path / "exemples", tmp_path / "termes"
-    definitions = tmp_path / "definitions"
+    definitions, attestations = tmp_path / "definitions", tmp_path / "attestations.csv"
     shutil.copy(script.CSV, fichier)
+    shutil.copy(script.ATTESTATIONS, attestations)
+    monkeypatch.setattr(script, "ATTESTATIONS", attestations)
     shutil.copytree(script.EXEMPLES, dossier)
     shutil.copytree(script.TERMES, termes)
     shutil.copytree(script.DEFINITIONS, definitions)
@@ -102,8 +115,16 @@ def test_les_lots_et_les_exemples_fournis_sont_acceptes(outil, glossaire_fourni,
     assert f"termes seuls avec des synonymes : {en_francais} en français, {en_arabe} en arabe" in sortie
     # Version 0.16 : chaque entrée porte la mention de son équivalent, dans la colonne « source_equivalent ». Le
     # script l'écrit pour les entrées des lots et pour les termes seuls ; les 40 premières la portent déjà.
+    # Version 0.18 : pour un équivalent attesté, la colonne nomme le texte officiel et l'article.
     assert glossaire_fourni.colonnes[:3] == ["terme_fr", "terme_ar", "source_equivalent"]
-    assert {entree.source_equivalent for entree in glossaire_fourni.entrees} == {outil.SOURCE_EQUIVALENT}
+    attestees = outil.lire_les_attestations()
+    for entree in glossaire_fourni.entrees:
+        attendue = attestees.get((entree.terme_fr, entree.terme_ar), outil.SOURCE_EQUIVALENT)
+        assert entree.source_equivalent == attendue, entree.terme_fr
+    assert all(mention_attestee(source) for source in attestees.values())
+    assert (f"équivalents attestés dans un texte officiel : {len(attestees)} sur {NOMBRE_D_ENTREES} "
+            "(les autres portent la mention « à vérifier »)") in sortie
+    assert "ne correspondent plus à une entrée" not in sortie
     # Le fichier fourni est bien celui que donnent les lots, les exemples, les termes seuls et leurs définitions.
     assert "Le fichier CSV correspond aux lots, aux exemples et aux définitions." in sortie
     # Sans l'option --ecrire, le fichier CSV n'est pas touché.
@@ -111,17 +132,21 @@ def test_les_lots_et_les_exemples_fournis_sont_acceptes(outil, glossaire_fourni,
 
 
 def test_la_colonne_source_equivalent_est_exigee(outil, monkeypatch, capsys):
-    """Version 0.16 : les 40 entrées d'origine, écrites à la main, doivent remplir « source_equivalent »."""
+    """Version 0.16 : les 40 entrées d'origine, écrites à la main, doivent remplir « source_equivalent ».
+
+    L'entrée essayée est « contrat de vente », dont l'équivalent n'est pas attesté : pour un équivalent attesté,
+    le script écrit la cellule lui-même (voir ``test_les_equivalents_attestes_des_entrees_d_origine``).
+    """
     lignes = outil.CSV.read_text(encoding="utf-8-sig").splitlines()
-    debut = "contrat;عقد;à vérifier (équivalent d’exemple);"
-    assert lignes[0].startswith("terme_fr;terme_ar;source_equivalent;") and lignes[1].startswith(debut)
+    debut = "contrat de vente;عقد البيع;à vérifier (équivalent d’exemple);"
+    assert lignes[0].startswith("terme_fr;terme_ar;source_equivalent;") and lignes[2].startswith(debut)
     # Une cellule vide : le script la signale, avec la ligne du fichier CSV, et rend le code 1.
-    vide = [lignes[0], lignes[1].replace(debut, "contrat;عقد;;", 1), *lignes[2:]]
+    vide = [*lignes[:2], lignes[2].replace(debut, "contrat de vente;عقد البيع;;", 1), *lignes[3:]]
     outil.CSV.write_text("\n".join(vide) + "\n", encoding="utf-8-sig")
     code, sortie = lancer(outil, monkeypatch, capsys)
     assert code == 1 and "1 ERREUR(S) :" in sortie
-    assert ("glossaire.csv:2: « contrat » : la colonne « source_equivalent » est vide (écrire la source de "
-            "l'équivalent, ou « à vérifier (équivalent d’exemple) »)") in sortie
+    assert ("glossaire.csv:3: « contrat de vente » : la colonne « source_equivalent » est vide (écrire la source "
+            "de l'équivalent, ou « à vérifier (équivalent d’exemple) »)") in sortie
     # Sans la colonne (un fichier d'avant la version 0.16), le script s'arrête tout de suite : l'application
     # n'afficherait la mention sous aucun équivalent.
     rangs = list(csv.reader(io.StringIO("\n".join(lignes) + "\n", newline=""), delimiter=";"))
@@ -130,6 +155,98 @@ def test_la_colonne_source_equivalent_est_exigee(outil, monkeypatch, capsys):
     outil.CSV.write_text(sans_colonne.getvalue(), encoding="utf-8-sig")
     with pytest.raises(SystemExit, match="la colonne « source_equivalent » manque"):
         lancer(outil, monkeypatch, capsys)
+
+
+def test_les_attestations_sont_lues_et_reportees(script, tmp_path):
+    """Version 0.18 : le fichier des attestations, et ce qu'il change dans les 40 entrées écrites à la main."""
+    # Sans le fichier, aucun équivalent n'est attesté. Dans le fichier, seules les lignes qui portent une source
+    # comptent : un terme « incertain » ou « contredit » n'en porte pas.
+    assert script.lire_les_attestations(tmp_path / "absent.csv") == {}
+    source = "attesté : Code d’essai, art. 7 — Journal officiel n° 1 du 2 janvier 2020"
+    fichier = tmp_path / "attestations.csv"
+    autre = "attesté : Code d’essai, art. 9 — Journal officiel n° 1 du 2 janvier 2020"
+    fichier.write_text(f"terme_fr;terme_ar;verdict;source\ncontrat;عقد;attesté;{source}\narrêt;قرار;incertain;\n"
+                       f"juge;قاضٍ;attesté;{autre}\nloi;قانون;attesté;{autre}\ndroit;حق;attesté;{autre}\n",
+                       encoding="utf-8-sig")
+    attestees = script.lire_les_attestations(fichier)
+    assert attestees == {("contrat", "عقد"): source, ("juge", "قاضٍ"): autre, ("loi", "قانون"): autre,
+                         ("droit", "حق"): autre} and mention_attestee(source)
+
+    # Dans les entrées d'origine, le script n'écrit qu'une cellule : la source de l'équivalent.
+    origine = ("terme_fr;terme_ar;source_equivalent;definition_fr\n"
+               "contrat;عقد;à vérifier (équivalent d’exemple);« Accord ; il oblige. »\n"
+               "bail;إيجار;attesté : Code retiré, art. 2 — Journal officiel n° 3;\n"
+               "vente;بيع;Lexique d’essai, p. 3;\n"
+               "prix;ثمن;à vérifier (équivalent d’exemple);\n"
+               "juge;قاضٍ;Relu par une juriste, d’après le Code d’essai, art. 4;\n"
+               "loi;قانون;attesté : Code d’essai, art. 1 — Journal officiel n° 1 du 2 janvier 2020;\n"
+               "droit;حق;;\n")
+    assert script.reporter_les_attestations(origine, attestees) == (
+        "terme_fr;terme_ar;source_equivalent;definition_fr\n"
+        # l'équivalent attesté reçoit sa source ; la définition, qui contient un point-virgule, ne change pas
+        f"contrat;عقد;{source};« Accord ; il oblige. »\n"
+        # une attestation retirée du fichier : la cellule reprend la mention « à vérifier »
+        "bail;إيجار;à vérifier (équivalent d’exemple);\n"
+        # une source écrite à la main reste
+        "vente;بيع;Lexique d’essai, p. 3;\n"
+        "prix;ثمن;à vérifier (équivalent d’exemple);\n"
+        # elle reste aussi quand l'équivalent est attesté : le contrôle d'une personne vaut plus que le
+        # rapprochement d'un programme
+        "juge;قاضٍ;Relu par une juriste, d’après le Code d’essai, art. 4;\n"
+        # une attestation plus ancienne est mise à jour ; une cellule vide reçoit l'attestation
+        f"loi;قانون;{autre};\n"
+        f"droit;حق;{autre};\n")
+    # Sans la colonne, rien n'est écrit : le script s'arrête plus loin, avec un message.
+    sans_colonne = "terme_fr;terme_ar\ncontrat;عقد\n"
+    assert script.reporter_les_attestations(sans_colonne, attestees) == sans_colonne
+
+    # Le glossaire fourni est à jour : ses 40 premières lignes sont rendues à l'octet près. Sans attestation,
+    # seule leur source change.
+    fourni = script.lire_l_origine()
+    assert script.reporter_les_attestations(fourni, script.lire_les_attestations()) == fourni
+    sans = script.reporter_les_attestations(fourni, {}).splitlines()
+    assert len(sans) == 41 and all(f";{script.SOURCE_EQUIVALENT};" in ligne for ligne in sans[1:])
+    changees = sum(1 for avant, apres in zip(fourni.splitlines(), sans, strict=True) if avant != apres)
+    assert changees == sum(1 for ligne in fourni.splitlines() if ";attesté : " in ligne) >= 20
+
+
+def test_les_equivalents_attestes_sont_ecrits_dans_le_csv(outil, monkeypatch, capsys):
+    """Version 0.18 : « source_equivalent » suit le fichier des attestations, pour les trois sortes d'entrées."""
+    ecrire_les_termes(outil, "## Droit de l'espace | Satellites ## DIP", "satellite | قمر صناعي | ma | أقمار صناعية",
+                      "orbite | مدار | fm | مدارات")
+    lot = Glossaire.charger(outil.CSV).entrees[40]  # la première entrée d'un lot
+    sources = {nom: f"attesté : Code d’essai, art. {rang} — Journal officiel n° 1 du 2 janvier 2020"
+               for rang, nom in enumerate(("origine", "lot", "seul", "retire"), 1)}
+    outil.ATTESTATIONS.write_text(
+        "terme_fr;terme_ar;verdict;source\n"
+        f"contrat;عقد;attesté;{sources['origine']}\n"
+        f"{lot.terme_fr};{lot.terme_ar};attesté;{sources['lot']}\n"
+        f"satellite;قمر صناعي;attesté;{sources['seul']}\n"
+        "orbite;مدار;contredit;\n"
+        f"terme retiré;مصطلح محذوف;attesté;{sources['retire']}\n", encoding="utf-8-sig")
+    code, sortie = lancer(outil, monkeypatch, capsys, "--ecrire")
+    assert code == 0 and "ERREUR" not in sortie, sortie
+    assert "équivalents attestés dans un texte officiel : 3 sur 1002 (les autres portent la mention" in sortie
+    # Une attestation dont le terme n'est plus dans le glossaire ne s'applique à rien. Le script le dit sans
+    # s'arrêter : sinon, un terme corrigé dans un lot bloquerait l'écriture du CSV, que la recherche doit relire.
+    assert "1 attestation(s) ne correspondent plus à une entrée" in sortie
+    glossaire = Glossaire.charger(outil.CSV)
+    attestes = {entree.terme_fr: entree.source_equivalent for entree in glossaire.entrees
+                if entree.source_equivalent != outil.SOURCE_EQUIVALENT}
+    assert attestes == {"contrat": sources["origine"], lot.terme_fr: sources["lot"], "satellite": sources["seul"]}
+    satellite, orbite = glossaire.entrees[-2:]
+    assert equivalent_atteste(satellite) == "Code d’essai, art. 3 — Journal officiel n° 1 du 2 janvier 2020"
+    assert equivalent_a_verifier(satellite) is None and equivalent_atteste(orbite) is None
+    assert equivalent_a_verifier(orbite) == "équivalent d’exemple"
+
+    # Sans le fichier des attestations, chaque équivalent reprend la mention « à vérifier », ceux des 40
+    # premières entrées compris : c'est le glossaire tel qu'il était avant la version 0.18.
+    outil.ATTESTATIONS.unlink()
+    code, sortie = lancer(outil, monkeypatch, capsys, "--ecrire")
+    assert code == 0 and "(3 ligne(s) modifiée(s))" in sortie
+    assert "équivalents attestés dans un texte officiel : 0 sur 1002" in sortie
+    assert "ne correspondent plus à une entrée" not in sortie
+    assert {entree.source_equivalent for entree in Glossaire.charger(outil.CSV).entrees} == {outil.SOURCE_EQUIVALENT}
 
 
 def test_une_phrase_corrigee_est_ecrite_dans_le_csv(outil, monkeypatch, capsys):
@@ -429,6 +546,7 @@ def test_la_definition_d_un_terme_seul(outil, monkeypatch, capsys):
     assert "termes seuls avec des synonymes : 1 en français, 1 en arabe" in sortie
 
     glossaire = Glossaire.charger(outil.CSV)
+    attestees = outil.lire_les_attestations()
     seuls = {entree.terme_fr: entree for entree in glossaire.entrees[ENTREES_COMPLETES:]}
     satellite, lancer_ = seuls["satellite"], seuls["lancer"]
     # Dans le CSV, l'apostrophe droite du fichier de définitions est devenue une apostrophe courbe.
@@ -441,9 +559,15 @@ def test_la_definition_d_un_terme_seul(outil, monkeypatch, capsys):
         assert bool(entree.definition_fr) == bool(entree.definition_ar) == defini, terme
         # Chaque mention « à vérifier » a sa colonne : celle de l'équivalent, toujours ; celle de la définition,
         # quand le terme en a une. (Avant la version 0.16, une seule colonne portait les deux.)
-        assert entree.source_equivalent == outil.SOURCE_EQUIVALENT, terme
+        # Version 0.18 : « conformément à = طبقا ل » est un terme du glossaire fourni, attesté dans la
+        # Constitution. Le fichier des attestations le dit, et sa source remplace la mention de l'équivalent.
+        atteste = terme == "conformément à"
+        assert ((entree.terme_fr, entree.terme_ar) in attestees) == atteste, terme
+        assert entree.source_equivalent == (attestees[("conformément à", "طبقا ل")] if atteste
+                                            else outil.SOURCE_EQUIVALENT), terme
         assert entree.source_definition == (outil.SOURCE if defini else ""), terme
-        assert equivalent_a_verifier(entree) == "équivalent d’exemple", terme
+        assert equivalent_a_verifier(entree) == (None if atteste else "équivalent d’exemple"), terme
+        assert (equivalent_atteste(entree) is not None) == atteste, terme
         assert definition_a_verifier(entree) == ("définition d’exemple" if defini else None), terme
     assert outil.SOURCE == "à vérifier (définition d’exemple)"
 

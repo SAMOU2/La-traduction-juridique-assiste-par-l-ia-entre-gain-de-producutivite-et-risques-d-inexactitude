@@ -387,6 +387,7 @@ def test_le_centre_d_aide(fenetre, application):
     assert [question.text() for question in aide.questions] == [question for question, _ in pages.QUESTIONS] == [
         "Comment chercher un terme ?", "Comment traduire un texte ?",
         "Pourquoi des mots restent-ils dans la langue d’origine ?", "Que signifie la mention « À vérifier » ?",
+        "Que signifie la mention « Attesté » ?",  # version 0.18
         "Comment compléter le glossaire ?", "Comment utiliser un autre glossaire ?"]
     contenu = textes(aide.carte_questions)
     for _, reponse in pages.QUESTIONS:
@@ -514,6 +515,13 @@ def test_la_description_de_la_plateforme(fenetre, application):
     assert not any(__version__ in texte or "ersion" in texte for texte in contenu)
     # Elle ne décrit plus l'ancienne fiche en cinq champs, ni les cartes de l'écran « Texte ».
     assert not any("cinq champs" in texte or "enchaînement" in texte for texte in contenu)
+    # « À savoir » : quatre points. Les deux derniers disent ce que valent les deux mentions de la fiche ; depuis la
+    # version 0.18, un équivalent « attesté » n'est pas présenté comme vérifié.
+    a_savoir = textes(description.carte_a_savoir)[1:]
+    assert len(a_savoir) == 4
+    assert "marqués « À vérifier »" in a_savoir[2] and a_savoir[2].endswith("l’application ne les vérifie pas.")
+    assert a_savoir[3].startswith("Un équivalent marqué « Attesté » se lit, avec le terme, dans un texte officiel")
+    assert "personne ne l’a relu" in a_savoir[3] and "vérifié" not in a_savoir[3]
 
 
 def test_la_description_sans_glossaire(application):

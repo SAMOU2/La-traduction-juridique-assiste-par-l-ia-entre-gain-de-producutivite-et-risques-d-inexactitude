@@ -243,6 +243,7 @@ QLabel[classe="ressource"][arabe="true"] {{ font-size: 14px; }}
 QLabel[classe="pied"] {{ color: {TEXTE_3}; font-size: 12px; }}
 QLabel[classe="piedFort"] {{ color: {TEXTE_2}; font-size: 12px; font-weight: 600; }}
 QLabel[classe="piedAlerte"] {{ color: {AMBRE}; font-size: 12px; font-weight: 600; }}
+QLabel[classe="piedAtteste"] {{ color: {BLEU}; font-size: 12px; font-weight: 600; }}
 #rondVide {{ background: {GRIS_100}; border: none; border-radius: 20px; }}
 QLabel[classe="videTitre"] {{ color: {TEXTE_2}; font-size: 13px; font-weight: 600; }}
 QLabel[classe="videTexte"] {{ color: {TEXTE_3}; font-size: 13px; }}

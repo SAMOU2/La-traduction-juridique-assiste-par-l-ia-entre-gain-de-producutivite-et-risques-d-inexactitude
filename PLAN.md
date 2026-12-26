@@ -2,12 +2,13 @@
 
 Ce plan dit quoi faire, et dans quel ordre, pour passer du prototype (version 0.17) à une
 première version que de vraies personnes peuvent utiliser. Il date du 1er décembre 2026. Il est
-mis à jour à chaque étape : une case cochée, c'est une chose faite et vérifiée.
+mis à jour à chaque étape : une case cochée, c'est une chose faite et vérifiée. Dernière mise
+à jour : 26 décembre 2026 (version 0.18).
 
 **Le but.** Une IA traduit le texte entier. Le glossaire contrôle les termes. L'application
 montre ce qu'il faut relire. La personne qui traduit décide.
 
-**Où on en est (1er décembre 2026).** Les étapes 1 et 2 sont commencées, aucune n'est finie.
+**Où on en est (26 décembre 2026).** Les étapes 1, 2 et 3 sont commencées, aucune n'est finie.
 
 - Étape 1 : à chaque envoi de code, les tests s'exécutent sous Windows et sous Linux, et ils
   réussissent. La version 0.17 est dans `main` : la demande de fusion n° 24 a été fusionnée à
@@ -19,6 +20,13 @@ montre ce qu'il faut relire. La personne qui traduit décide.
   3 Go installée sur l'ordinateur, avec les termes du glossaire. Il reste les IA en ligne
   (elles attendent votre clé d'essai), votre lecture de vingt phrases, et vos réponses : le
   budget, qui fournit la clé, la mémoire de votre ordinateur. Le choix n'est pas fait.
+- Étape 3 (version 0.18) : un programme a cherché les 5 000 termes du glossaire dans la
+  Constitution et dans treize lois. **946 équivalents sont « attestés »** : leur fiche cite le
+  texte et l'article. 154 sont « contredits ». Voir
+  [docs/glossaire-atteste.md](docs/glossaire-atteste.md). Personne n'a relu le résultat, et
+  aucun code n'est lu en entier. Il reste votre lecture de 30 termes tirés au sort, votre avis
+  sur les termes contredits, et votre décision : combien de termes attestés pour la
+  version 1.0.
 
 **Pour lancer une étape**, il suffit d'écrire à l'assistant : « étape 1 », « étape 2 »…
 
@@ -51,7 +59,9 @@ Quatre choses manquent pour de vrais utilisateurs :
    son modèle n'a pas répondu à temps, et cette partie a été retirée. Aucun texte n'a encore
    été traduit par une IA.
 2. **Le glossaire n'est pas vérifié.** Ses 5 000 équivalents portent tous la mention
-   « À vérifier » : une IA les a écrits, et personne ne les a relus.
+   « À vérifier » : une IA les a écrits, et personne ne les a relus. *Commencé le 26 décembre
+   2026 : 946 équivalents sont attestés dans un texte officiel, sans relecture. Voir
+   l'étape 3.*
 3. **Personne n'a regardé l'application sur un vrai écran**, à la connaissance de l'assistant,
    ni lancé l'installeur à la main. Si vous l'avez fait, dites-le : l'étape 1 sera plus courte.
 4. **Les tests ne s'exécutent que sous Linux.** Sous Windows, seul le contrôle automatique de
@@ -226,18 +236,22 @@ ferait écrire ses propres erreurs.
 
 Trois niveaux, affichés sur chaque fiche :
 
-| Niveau | Ce qu'il veut dire | Aujourd'hui |
-| --- | --- | --- |
-| « À vérifier » | Écrit par une IA, relu par personne | 5 000 équivalents |
-| « Attesté » | Le terme et son équivalent se lisent dans le même article d'un texte officiel, publié en français et en arabe. La fiche cite l'article. | 0 |
-| « Relu » | Un juriste ou un traducteur a confirmé | 0 |
+| Niveau | Ce qu'il veut dire | Le 1er décembre 2026 | Le 26 décembre 2026 |
+| --- | --- | --- | --- |
+| « À vérifier » | Écrit par une IA, relu par personne | 5 000 équivalents | 4 054 |
+| « Attesté » | Le terme et son équivalent se lisent dans le même passage (un article ou un alinéa) d'un texte officiel, publié en français et en arabe. La fiche cite l'article. | 0 | 946 |
+| « Relu » | Un juriste ou un traducteur a confirmé | 0 | 0 |
 
 « Attesté » ne veut pas dire « vérifié » : un programme a trouvé les deux mots dans le même
-article, personne n'a jugé. C'est une bonne indication, pas une preuve.
+passage, personne n'a jugé. C'est une bonne indication, pas une preuve.
 
 Sept définitions et 33 phrases d'exemple citent déjà le Code civil. Elles ont été relevées sur
 des sites web, et n'ont pas été comparées au Journal officiel : elles passent par la même
-vérification.
+vérification. *Pas encore fait : le Code civil n'est pas lu.*
+
+**Commencé le 26 décembre 2026 (version 0.18), avec les textes déjà dans le dépôt** : la
+Constitution et treize lois de 2018 à 2023. Les nombres, la méthode et les limites sont dans
+[docs/glossaire-atteste.md](docs/glossaire-atteste.md).
 
 Vous :
 
@@ -248,23 +262,57 @@ Vous :
       Journal officiel. Si vous avez déjà ces fichiers, gardez-les. Le texte arabe des numéros
       de 2005 à 2015 ne se lit pas par un programme : le premier code sera peut-être un texte
       paru depuis 2018. À décider au début de l'étape 3.
+      Le 26 décembre 2026 : l'étape a commencé sans ce code, avec les quatorze textes du
+      dépôt. Un code entier reste le bienvenu. À défaut : le numéro et l'année de numéros du
+      Journal officiel parus depuis 2018 (travail, banque, assurances…), que l'assistant fait
+      télécharger.
 - [ ] Relire 30 termes « attestés » tirés au hasard (10 minutes), ou les faire relire : cela
       dit si la méthode se trompe.
+      La feuille est prête : `outils/glossaire/attestation/relecture.md`. Répondre dans la
+      conversation, avec les numéros : « 4 et 17 sont faux, je ne sais pas pour le 9 ».
+      L'assistant l'a lue sans y voir d'erreur : cela ne remplace pas votre lecture.
+- [ ] Regarder les 154 termes contredits, et dire lesquels corriger : partie « Contredits »
+      de `outils/glossaire/attestation/tableaux.md`.
+- [ ] Essayer l'installeur d'essai de la version 0.18 : chercher « huissier de justice »,
+      « contrat », « Conseil d'État ». La mention « Attesté » se lit-elle bien ? Les dix
+      essais de l'étape 1 peuvent se faire sur cette version.
+- [ ] Fixer l'objectif : combien de termes attestés pour la version 1.0, et dans quels
+      domaines. Trois cas sont chiffrés dans
+      [docs/glossaire-atteste.md](docs/glossaire-atteste.md#fixer-lobjectif-de-la-version-10).
 - [ ] Continuer à chercher une personne qui relit. Même deux heures sur les 200 termes les plus
       courants comptent.
+      Le fichier à lui donner est prêt : `outils/glossaire/attestation/relecture.csv`.
+      Ouvrez-le une fois dans Excel avant de le donner : personne ne l'a encore fait.
 
 L'assistant :
 
 - [ ] Lire les deux PDF, et mettre chaque article français en face de son article arabe.
-- [ ] Chercher chaque terme du glossaire et son équivalent dans le même article, puis écrire
+      En partie (26 décembre 2026) : pas encore de code entier. C'est fait pour la
+      Constitution et treize lois : sur 836 articles, 803 sont mis en face et 758 gardés.
+- [x] Chercher chaque terme du glossaire et son équivalent dans le même article, puis écrire
       l'article dans la colonne `source_equivalent`.
-- [ ] Faire trois listes : les termes attestés, les termes contredits (le texte officiel
+      Fait le 26 décembre 2026 pour ces quatorze textes (`outils/glossaire/attester.py`) :
+      946 équivalents attestés. Leur fiche affiche « Attesté », le texte et l'article
+      (version 0.18). La recherche est à relancer à chaque nouveau texte : deux commandes.
+- [x] Faire trois listes : les termes attestés, les termes contredits (le texte officiel
       emploie un autre mot), les termes introuvables.
+      Fait le 26 décembre 2026 : 946 attestés, 154 contredits, 3 860 introuvables. Une
+      quatrième liste : 40 « incertains », où les deux mots se croisent, mais où le hasard
+      suffit à l'expliquer. Le verdict de chaque entrée est dans
+      `outils/glossaire/attestation/attestations.csv`.
 - [ ] Pour chaque terme contredit, proposer le mot du texte officiel, avec l'article. Vous
       validez la liste.
+      En partie : le programme donne pour chaque terme un article où le lire et, deux fois
+      sur trois, les mots qui l'accompagnent. C'est une piste calculée. Le mot à retenir n'est
+      pas encore écrit terme par terme, et rien n'est corrigé dans le glossaire.
 - [ ] Après ce premier code, donner les chiffres. **L'objectif de la version 1.0 (combien de
       termes attestés) est fixé à ce moment-là.** Les autres codes suivent.
-- [ ] Préparer une feuille de relecture (Excel), prête à donner à un relecteur.
+      En partie : les chiffres sont donnés, sans Code civil. L'objectif reste à fixer avec
+      vous.
+- [x] Préparer une feuille de relecture (Excel), prête à donner à un relecteur.
+      Fait le 26 décembre 2026 : `outils/glossaire/attestation/relecture.csv`, 946 termes
+      attestés puis 154 termes contredits, avec leurs passages et deux colonnes à remplir. Les
+      tests contrôlent son contenu. Elle n'a pas encore été ouverte dans Excel.
 
 **Fini quand :** l'objectif chiffré est atteint, et chaque fiche dit « Attesté », avec
 l'article, ou « À vérifier ».
@@ -394,7 +442,7 @@ Ensuite : demande de fusion, fusion dans `main`, publication de `v1.0.0`.
 | --- | --- |
 | Aucune IA n'est assez bonne, ou aucune ne s'utilise ni ne se paie depuis l'Algérie | L'étape 2 le dit avant qu'on programme. La version 1.0 garderait alors le glossaire seul, et le plan serait revu. |
 | **Confidentialité.** Avec une IA en ligne, le texte quitte l'ordinateur, souvent vers un autre pays. Un texte juridique contient des noms et des données personnelles. | L'application prévient et demande l'accord. Le mode sans internet reste. Une IA installée sur l'ordinateur est essayée à l'étape 2. **À faire vérifier par un juriste :** ce que permet la loi algérienne n° 18-07 du 10 juin 2018 sur les données personnelles pour un envoi vers l'étranger (voir les sources). L'assistant n'est pas juriste. |
-| Les PDF officiels se lisent mal (pages en image, arabe mal extrait) | L'essai sur un premier code le dit tôt. L'objectif chiffré de l'étape 3 s'adapte. **Constaté à l'étape 2 :** le texte arabe se lit bien dans les numéros parus depuis 2018, pas dans ceux de 2005 à 2015. |
+| Les PDF officiels se lisent mal (pages en image, arabe mal extrait) | L'essai sur un premier code le dit tôt. L'objectif chiffré de l'étape 3 s'adapte. **Constaté à l'étape 2 :** le texte arabe se lit bien dans les numéros parus depuis 2018, pas dans ceux de 2005 à 2015. **Constaté à l'étape 3 :** dans les quatorze textes lus, 78 articles sur 836 ne servent pas : le programme ne retrouve pas leur version arabe, ou les deux versions n'ont pas des longueurs comparables. |
 | Personne n'essaie l'application sur un vrai ordinateur | Pas de version 1.0 : c'est une case obligatoire de l'étape 7. |
 | Le service d'IA change (prix, qualité, arrêt) | L'utilisateur peut changer de service dans « Paramètres ». Les textes d'essai sont traduits de nouveau avant chaque version. |
 | Le glossaire attesté reste petit | Seuls les termes attestés contrôlent l'IA : moins de termes, moins de contrôles, mais pas de faux contrôles. |
@@ -406,7 +454,7 @@ Ensuite : demande de fusion, fusion dans `main`, publication de `v1.0.0`.
 | Supprimer la version 0.6.0 publiée | Étape 1 | Oui |
 | Budget de l'IA : gratuite seulement, ou payante possible | Étape 2 | À vous de dire |
 | Qui fournit la clé de l'IA | Étape 2 | Chaque utilisateur la sienne |
-| Combien de termes attestés pour la version 1.0 | Étape 3, après le premier code | D'après les chiffres de l'essai |
+| Combien de termes attestés pour la version 1.0 | Étape 3 : les chiffres sont donnés depuis le 26 décembre 2026 | Environ 1 200, avec cinq à dix lois de plus dans les domaines peu couverts. À revoir quand les premières auront été lues. |
 | Nom définitif de l'application | Étape 6 | Garder « Traducteur juridique » |
 | Adresse qui reçoit les signalements d'erreurs | Étape 6 | Une adresse créée pour le projet |
 | Signer l'installeur (payant) | Étape 6 | Pas pour la version 1.0 |

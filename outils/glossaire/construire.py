@@ -12,6 +12,14 @@ lots, des exemples, des termes seuls et de leurs définitions : une correction f
 la 40e entrée est perdue. Pour la conserver, la faire dans le lot, dans le fichier d'exemples, dans le fichier de
 termes seuls ou dans le fichier de définitions, ou ne plus utiliser ce script.
 
+Les équivalents attestés (à partir de la version 0.18) : ``attester.py`` cherche chaque terme et son équivalent
+dans des textes officiels publiés dans les deux langues, et écrit ce qu'il trouve dans le fichier
+``attestation/attestations.csv``. Ce script-ci le lit : pour un équivalent attesté, la colonne « source_equivalent »
+nomme le texte et l'article (« attesté : Constitution, art. 34 — Journal officiel n° 82 du 30 décembre 2020 ») ;
+pour les autres, elle garde la mention « à vérifier ». C'est la seule cellule que le script écrit dans les
+40 premières entrées ; une source écrite à la main y reste, même quand l'équivalent est attesté. Après un
+changement de terme : d'abord ``attester.py --ecrire``, puis ce script.
+
 Options d'affichage : --pluriels (pluriels français calculés pour les termes de plusieurs mots), --homonymes
 (termes qui désignent plusieurs entrées), --domaines (nombre d'entrées nouvelles par domaine), --manquants
 (entrées qui n'ont pas encore de phrase d'exemple, termes seuls qui n'ont pas encore de définition),
@@ -109,6 +117,10 @@ SOURCE_EXEMPLE = "à vérifier (phrase d’exemple)"
 #: la portaient, dans la colonne « source_definition » : « à vérifier (équivalent d'exemple) » sans définition,
 #: « à vérifier (équivalent et définition d'exemple) » avec une définition.
 SOURCE_EQUIVALENT = "à vérifier (équivalent d’exemple)"
+#: Les équivalents que ``attester.py`` a lus dans un texte officiel (à partir de la version 0.18) : pour eux, la
+#: colonne « source_equivalent » nomme le texte et l'article, après le mot « attesté ». Le fichier est écrit par
+#: ``attester.py --ecrire`` ; ce script-ci ne fait que le reporter dans le glossaire.
+ATTESTATIONS = pathlib.Path(__file__).parent / "attestation" / "attestations.csv"
 #: Longueur maximale d'une phrase d'exemple, pour qu'elle reste courte à l'écran (« Contextualisation »).
 LONGUEUR_EXEMPLE = 170
 #: Longueur maximale de la définition d'un terme seul. La plus longue définition des lots compte 175 caractères.
@@ -116,7 +128,7 @@ LONGUEUR_DEFINITION = 200
 OBJECTIF = 5000
 
 sys.path.insert(0, str(DEPOT))
-from traducteur.glossaire import Entree  # noqa: E402
+from traducteur.glossaire import Entree, mention_a_verifier, mention_attestee  # noqa: E402
 from traducteur.langues import AR, FR, cle_souple, cles_de_recherche  # noqa: E402
 from traducteur.segmentation import segmenter_en_phrases  # noqa: E402
 from traducteur.surlignage import VERBE, motif_du_terme, nature_du_terme  # noqa: E402
@@ -863,13 +875,54 @@ def lire_l_origine() -> str:
     return origine
 
 
+def lire_les_attestations(fichier: pathlib.Path | None = None) -> dict[tuple[str, str], str]:
+    """Les équivalents attestés : (terme français, terme arabe) -> source à écrire dans « source_equivalent ».
+
+    Sans le fichier, aucun équivalent n'est attesté : tous gardent la mention « à vérifier ».
+    """
+    fichier = fichier or ATTESTATIONS
+    if not fichier.exists():
+        return {}
+    with fichier.open(encoding="utf-8-sig", newline="") as flux:
+        return {(ligne["terme_fr"], ligne["terme_ar"]): ligne["source"]
+                for ligne in csv.DictReader(flux, delimiter=";") if ligne["source"]}
+
+
+def reporter_les_attestations(origine: str, attestees: dict[tuple[str, str], str]) -> str:
+    """Le début du CSV, où la source de l'équivalent de chaque entrée d'origine suit les attestations.
+
+    C'est la seule cellule que le script écrit dans les entrées d'origine : la source d'un équivalent attesté,
+    ou la mention « à vérifier » quand une attestation a été retirée.
+
+    Une source écrite à la main reste, même quand l'équivalent est attesté : elle vient d'un contrôle fait par
+    une personne, et le rapprochement fait par un programme ne la remplace pas.
+    """
+    lignes = list(csv.reader(io.StringIO(origine, newline=""), delimiter=";"))
+    if "source_equivalent" not in lignes[0]:
+        return origine
+    francais, arabe, source = (lignes[0].index(nom) for nom in ("terme_fr", "terme_ar", "source_equivalent"))
+    for ligne in lignes[1:]:
+        attestee = attestees.get((ligne[francais], ligne[arabe]))
+        deja_attestee = mention_attestee(ligne[source]) is not None
+        if attestee:
+            if deja_attestee or mention_a_verifier(ligne[source]) is not None or not ligne[source].strip():
+                ligne[source] = attestee
+        elif deja_attestee:
+            ligne[source] = SOURCE_EQUIVALENT
+    sortie = io.StringIO()
+    csv.writer(sortie, delimiter=";", lineterminator="\n").writerows(lignes)
+    return sortie.getvalue()
+
+
 def construire() -> int:
-    origine = lire_l_origine()
+    attestees = lire_les_attestations()
+    origine = reporter_les_attestations(lire_l_origine(), attestees)
     anciennes = list(csv.DictReader(io.StringIO(origine, newline=""), delimiter=";"))
     colonnes = list(anciennes[0].keys())
     erreurs = Erreurs()
-    # Les entrées d'origine sont écrites à la main : le script n'y écrit pas la mention de l'équivalent, il
-    # vérifie qu'elle y est (ou une source). Sans la colonne, l'application n'afficherait aucune mention.
+    # Les entrées d'origine sont écrites à la main. Le script n'y écrit que la source d'un équivalent attesté
+    # (voir ``reporter_les_attestations``) ; pour les autres, il vérifie que la mention y est, ou une source.
+    # Sans la colonne, l'application n'afficherait aucune mention.
     if "source_equivalent" not in colonnes:
         sys.exit(f"{CSV} : la colonne « source_equivalent » manque (elle suit « terme_ar » depuis la version 0.16).")
     for rang, ancienne in enumerate(anciennes, 2):
@@ -976,7 +1029,8 @@ def construire() -> int:
                 cle not in sans_journal_officiel for cle in entree["cles"]):
             ressources.append(JO)
         valeurs = {
-            "terme_fr": entree["fr"], "terme_ar": entree["ar"], "source_equivalent": SOURCE_EQUIVALENT,
+            "terme_fr": entree["fr"], "terme_ar": entree["ar"],
+            "source_equivalent": attestees.get((entree["fr"], entree["ar"]), SOURCE_EQUIVALENT),
             "categorie_fr": categorie_fr, "categorie_ar": categorie_ar,
             "pluriel_fr": pluriel, "pluriel_ar": entree["pluriel_ar"],
             "domaine": entree["domaine"], "synonymes_fr": " | ".join(entree["sf"]),
@@ -989,9 +1043,19 @@ def construire() -> int:
         }
         ecrivain.writerow([valeurs[colonne] for colonne in colonnes])
 
+    paires = {(ancienne["terme_fr"], ancienne["terme_ar"]) for ancienne in anciennes}
+    paires.update((entree["fr"], entree["ar"]) for entree in nouvelles)
     total = len(anciennes) + len(nouvelles)
     print(f"{len(anciennes)} entrées d'origine + {len(completes)} entrées des lots + {len(seuls)} termes seuls "
           f"= {total} (objectif {OBJECTIF}, reste {OBJECTIF - total})")
+    print(f"équivalents attestés dans un texte officiel : {len(set(attestees) & paires)} sur {total} "
+          "(les autres portent la mention « à vérifier »)")
+    # Une attestation sans entrée n'est pas une erreur : un terme a été retiré ou corrigé depuis la dernière
+    # recherche, et elle ne s'applique plus à rien. La recherche est à refaire après l'écriture du CSV.
+    sans_entree = len(set(attestees) - paires)
+    if sans_entree:
+        print(f"{sans_entree} attestation(s) ne correspondent plus à une entrée : après --ecrire, relancer "
+              "« python outils/glossaire/attester.py --ecrire », puis ce script")
     sans_exemple = [entree for entree in nouvelles if "exemple" not in entree]
     manquent = collections.Counter(entree["seul"] for entree in sans_exemple)
     print(f"phrases d'exemple : {len(completes) - manquent[False]} sur {len(completes)} entrées des lots"
