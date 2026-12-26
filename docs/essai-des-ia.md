@@ -30,6 +30,10 @@ en ligne (elles attendent une clé) et la lecture des traductions par une person
   passe par l'anglais.
 - **Deux choses manquent pour choisir** : les IA en ligne (elles attendent votre clé d'essai)
   et la lecture de vingt phrases par une personne.
+- **Le 26 décembre 2026, la clé d'essai n'était toujours pas dans les « secrets » du dépôt** :
+  à un cinquième passage, les quatre IA en ligne ont répondu « clé absente ». Le même jour,
+  l'application a commencé à traduire avec une IA (version 0.19) : voir
+  [L'essai par l'application](#lessai-par-lapplication-version-019).
 
 ## Votre idée : le modèle « nemotron-3.5-embed-1b » de NVIDIA
 
@@ -251,6 +255,48 @@ texte de départ : chaque nombre du texte doit s'y retrouver.
 9. **Les machines n'étaient pas toutes les mêmes** (4 processeurs chacune, chez deux
    hébergeurs). Les temps se comparent en gros : moins d'une seconde, quelques secondes, près
    de dix.
+
+## L'essai par l'application (version 0.19)
+
+Depuis la version 0.19, l'application fait traduire un texte par une IA : c'est l'étape 4 du
+plan, commencée avant la fin de celle-ci. Elle emploie la consigne mesurée ici, et elle donne à
+l'IA les équivalents attestés du glossaire. Le modèle proposé au départ est Gemma 3 4B : c'est
+la proposition provisoire, pas un choix.
+
+Le 26 décembre 2026, le script `outils/essai_ia/application.py` a fait traduire le texte
+d'exemple de l'écran « Texte » par Gemma 3 4B, avec le code de l'application, sur une machine
+Linux de GitHub (fabrication n° 52009995086). Les écrans n'ont pas servi.
+
+| Sens | Phrases traduites | Durée | Termes donnés | Termes repris | À la seconde demande |
+| --- | --- | --- | --- | --- | --- |
+| Français → arabe | 5 sur 5 | 37,2 s | 13 | 12 | 0 |
+| Arabe → français | 5 sur 5 | 53,2 s | 13 | 7 | 1 |
+
+**Ce que le premier passage a montré** (fabrication n° 52007711398). De l'arabe vers le
+français, la quatrième phrase est revenue mal faite : « L'« عقد » ne se limite pas à l'imposer
+au « contractant »… ». Un mot était resté en arabe, et l'IA avait ajouté des guillemets, comme
+ceux de la liste des termes.
+
+**Les mêmes défauts sont dans les réponses mesurées ici.** Un programme a relu les 120 réponses
+que Gemma 3 4B avait données avec les termes du glossaire, le 1er décembre 2026 :
+
+| Sens | Sans défaut | Dans la mauvaise langue | Un mot non traduit | Des guillemets ajoutés |
+| --- | --- | --- | --- | --- |
+| Français → arabe | 51 | 0 | 1 | 8 |
+| Arabe → français | 49 | 4 | 7 | 0 |
+
+**La règle ajoutée.** Une réponse mal faite est demandée une seconde fois, sans les termes. La
+seconde réponse est prise si elle est écrite dans la bonne langue et sans ces défauts. Sinon la
+première est gardée, et le défaut est compté. L'essai avait demandé chaque phrase avec et sans
+les termes : rejouée sur ces réponses, la règle en remplace 18 sur 20, et 2 gardent leurs
+guillemets. Un test refait ce compte (`tests/test_ia_traduction.py`).
+
+**Ce que cela ne dit pas.** Ce contrôle regarde l'écriture, pas le sens. Au second passage, la
+phrase redemandée est revenue sans mot arabe ni guillemets : « L'engagement ne se limite pas à
+lier les parties aux stipulations qui y sont contenues… ». Mais « العقد », « le contrat », y
+est rendu par « L'engagement » : sans les termes, l'IA ne les emploie plus. Dix phrases ne
+mesurent rien : c'est un essai de fonctionnement. Personne n'a relu ces traductions, aucune
+vraie IA n'a été essayée sous Windows, et aucune IA en ligne n'a été essayée par l'application.
 
 ## Ce que l'essai ne dit pas
 

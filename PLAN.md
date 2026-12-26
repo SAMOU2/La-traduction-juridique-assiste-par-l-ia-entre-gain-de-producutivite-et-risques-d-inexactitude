@@ -3,12 +3,12 @@
 Ce plan dit quoi faire, et dans quel ordre, pour passer du prototype (version 0.17) à une
 première version que de vraies personnes peuvent utiliser. Il date du 1er décembre 2026. Il est
 mis à jour à chaque étape : une case cochée, c'est une chose faite et vérifiée. Dernière mise
-à jour : 26 décembre 2026 (version 0.18).
+à jour : 26 décembre 2026 (version 0.19).
 
 **Le but.** Une IA traduit le texte entier. Le glossaire contrôle les termes. L'application
 montre ce qu'il faut relire. La personne qui traduit décide.
 
-**Où on en est (26 décembre 2026).** Les étapes 1, 2 et 3 sont commencées, aucune n'est finie.
+**Où on en est (26 décembre 2026).** Les étapes 1 à 4 sont commencées, aucune n'est finie.
 
 - Étape 1 : à chaque envoi de code, les tests s'exécutent sous Windows et sous Linux, et ils
   réussissent. La version 0.17 est dans `main` : la demande de fusion n° 24 a été fusionnée à
@@ -27,6 +27,15 @@ montre ce qu'il faut relire. La personne qui traduit décide.
   aucun code n'est lu en entier. Il reste votre lecture de 30 termes tirés au sort, votre avis
   sur les termes contredits, et votre décision : combien de termes attestés pour la
   version 1.0.
+- Étape 4 (version 0.19) : une IA peut traduire le texte entier. Elle est facultative, et
+  éteinte à l'installation. **L'assistant a commencé cette étape avant la fin de l'étape 2** :
+  vous aviez demandé de continuer sans nommer d'étape, et l'étape 2 attend vos réponses.
+  L'application propose donc l'IA de la proposition provisoire (Gemma 3 4B, installée sur
+  l'ordinateur). Elle se change dans « Paramètres » : **le choix reste le vôtre**. Les tests
+  réussissent sous Windows et sous Linux, et une vraie IA a traduit dix phrases sur une machine
+  de GitHub. Personne n'a vu ces écrans sur un vrai écran, aucune vraie IA n'a été essayée sous
+  Windows ni en ligne, et personne n'a relu les traductions. Vous avez demandé la fusion dans
+  `main` le 26 décembre 2026, avant vos essais. Il reste ces essais.
 
 **Pour lancer une étape**, il suffit d'écrire à l'assistant : « étape 1 », « étape 2 »…
 
@@ -273,9 +282,9 @@ Vous :
       L'assistant l'a lue sans y voir d'erreur : cela ne remplace pas votre lecture.
 - [ ] Regarder les 154 termes contredits, et dire lesquels corriger : partie « Contredits »
       de `outils/glossaire/attestation/tableaux.md`.
-- [ ] Essayer l'installeur d'essai de la version 0.18 : chercher « huissier de justice »,
-      « contrat », « Conseil d'État ». La mention « Attesté » se lit-elle bien ? Les dix
-      essais de l'étape 1 peuvent se faire sur cette version.
+- [ ] Essayer la dernière version publiée : chercher « huissier de justice », « contrat »,
+      « Conseil d'État ». La mention « Attesté » se lit-elle bien ? Les dix essais de l'étape 1
+      peuvent se faire sur cette version.
 - [ ] Fixer l'objectif : combien de termes attestés pour la version 1.0, et dans quels
       domaines. Trois cas sont chiffrés dans
       [docs/glossaire-atteste.md](docs/glossaire-atteste.md#fixer-lobjectif-de-la-version-10).
@@ -321,29 +330,51 @@ l'article, ou « À vérifier ».
 
 **But :** traduire un texte entier avec l'IA choisie, sans surprise pour l'utilisateur.
 
+**Commencée le 26 décembre 2026 (version 0.19), avant la fin de l'étape 2.** L'IA proposée au
+départ est celle de la proposition provisoire ; elle se change dans « Paramètres ». Ici, une
+case cochée est faite, et vérifiée par les tests sous Windows et sous Linux. **Aucune n'a été
+vue sur un vrai écran** : c'est votre case, plus bas. Le détail est dans le
+[README](README.md#traduire-avec-une-ia-version-019).
+
 L'assistant :
 
-- [ ] Deux façons de traduire, au choix de l'utilisateur : « glossaire seul » (comme
+- [x] Deux façons de traduire, au choix de l'utilisateur : « glossaire seul » (comme
       aujourd'hui, sans internet) et « IA ».
-- [ ] Dans « Paramètres », une partie « Intelligence artificielle », éteinte au départ : le
+      Sur l'écran « Texte », sous le texte : « Glossaire » ou « IA ».
+- [x] Dans « Paramètres », une partie « Intelligence artificielle », éteinte au départ : le
       service, la clé, un bouton pour essayer la connexion.
-- [ ] Avant le premier envoi, un message : « Votre texte va être envoyé à… ». L'utilisateur
+- [x] Avant le premier envoi, un message : « Votre texte va être envoyé à… ». L'utilisateur
       accepte ou refuse. Tant que l'IA est allumée, l'écran le montre.
-- [ ] La clé est rangée dans le coffre de Windows (le gestionnaire d'informations
+      L'écran « Texte » montre le choix « Glossaire » ou « IA » tant qu'elle est allumée, et
+      ne le montre pas quand elle est éteinte.
+- [x] La clé est rangée dans le coffre de Windows (le gestionnaire d'informations
       d'identification), pas en clair comme dans la version 0.6. L'application n'écrit les
       textes dans aucun journal.
-- [ ] Chaque panne a un message simple : pas d'internet, clé refusée, service trop lent, quota
+      Vérifié sur la machine Windows de GitHub, par le programme installé.
+- [x] Chaque panne a un message simple : pas d'internet, clé refusée, service trop lent, quota
       atteint. La traduction par le glossaire reste possible.
-- [ ] Un texte long est envoyé par morceaux. L'écran montre l'avancement, et un bouton arrête
+      Vérifié avec un faux service : aucune panne d'un vrai service n'a été essayée.
+- [x] Un texte long est envoyé par morceaux. L'écran montre l'avancement, et un bouton arrête
       la traduction.
-- [ ] L'IA reçoit, avec chaque phrase, les termes attestés à employer.
-- [ ] Les tests utilisent un faux service : aucun test n'appelle une vraie IA. Un test vérifie
+      Un morceau est une phrase.
+- [x] L'IA reçoit, avec chaque phrase, les termes attestés à employer.
+- [x] Les tests utilisent un faux service : aucun test n'appelle une vraie IA. Un test vérifie
       que l'application ne se connecte à rien tant que l'IA est éteinte.
+- [x] Ajouté en chemin : essayer le code de l'application avec une vraie IA, sur une machine
+      de GitHub. Le 26 décembre 2026, Gemma 3 4B a traduit dix phrases sur dix, sans les
+      écrans.
+- [x] Ajouté en chemin : redemander, sans les termes, une réponse mal faite (un mot resté dans
+      la langue du texte, des guillemets ajoutés). C'est un premier morceau de l'étape 5.
+- [ ] Essayer une IA en ligne : il faut votre clé d'essai (étape 2).
+- [ ] Faire les captures des nouveaux écrans, et les mettre dans le README.
 
 Vous :
 
 - [ ] Essayer chaque installeur d'essai : traduire une page dans chaque sens, couper internet
       pendant une traduction, saisir une mauvaise clé.
+      Avec une IA installée sur l'ordinateur : installer Ollama, puis `ollama pull gemma3:4b`
+      (3,3 Go à télécharger, environ 8 Go de mémoire). Ou avec un service en ligne et sa clé.
+      Les gestes sont dans le [README](README.md#traduire-avec-une-ia-version-019).
 
 **Fini quand :** une page est traduite dans les deux sens sur votre ordinateur, et chaque panne
 essayée donne un message clair.
@@ -352,6 +383,11 @@ essayée donne un message clair.
 
 **But :** montrer à la personne qui traduit où regarder. C'est ici que le risque d'erreur
 diminue.
+
+**Un premier contrôle existe depuis la version 0.19.** Une réponse de l'IA qui garde un mot
+dans la langue du texte, ou qui ajoute des guillemets, est redemandée ; si elle reste mal
+faite, elle est comptée. La phrase n'est pas encore marquée dans le texte, et ce contrôle ne
+regarde que l'écriture. Aucune case ci-dessous n'est cochée.
 
 L'assistant :
 
