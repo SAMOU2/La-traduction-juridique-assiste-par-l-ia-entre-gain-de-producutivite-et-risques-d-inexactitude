@@ -413,6 +413,9 @@ def test_eteindre_l_ia_abandonne_l_essai(fenetre, faux):
     resultats = []
     partie.essai_fini.connect(resultats.append)
     partie.tester()
+    # Le premier temps de l'essai est parti. Sans cette attente, le test dépend de la vitesse de la machine : sous
+    # Windows, l'essai a été abandonné avant sa première demande.
+    attendre(lambda: faux.recues, quoi="la première demande")
     partie.interrupteur.click()
     assert not partie.essai_en_cours() and partie.cadre_essai.isHidden()
     attendre_la_fin()
@@ -535,6 +538,41 @@ def test_les_etapes_disent_ce_que_l_ia_a_fait(fenetre, faux, accords):
     regles, reconstruction = texte.bande.etapes[3:]
     assert (regles.resultat, reconstruction.resultat) == ("non employées", "2 phrases sur 2 par l’IA")
     assert f"l’IA « {MODELE} »" in reconstruction.explication
+
+
+def test_une_reponse_mal_faite_est_redemandee_et_l_etat_le_dit(fenetre, faux, accords):
+    """Des guillemets ajoutés, un mot non traduit : la phrase est redemandée sans les termes."""
+    allumer(fenetre, faux)
+    mal_faite = "يوقع vendeur العقد."
+    # Phrase 1 : des guillemets, puis une réponse sans défaut. Phrase 2 : un mot non traduit, les deux fois.
+    prevoir(faux, "« العقد » شريعة المتعاقدين.", PHRASE_1_AR, mal_faite, mal_faite)
+    texte = ecrire(fenetre)
+    texte.bouton_traduire.click()
+    attendre(lambda: not texte.traduction_en_cours(), quoi="la fin de la traduction")
+    assert phrases_recues(faux) == [PHRASE_1, PHRASE_1, PHRASE_2, PHRASE_2]
+    consignes = [demande.json["messages"][0]["content"] for demande in faux.recues]
+    assert ["Use these terms:" in consigne for consigne in consignes] == [True, False, True, False]
+    # La seconde réponse de la phrase 1 est prise ; la première réponse de la phrase 2 est gardée.
+    assert texte.zone_cible.toPlainText().lstrip("\u200f") == f"{PHRASE_1_AR} {mal_faite}"
+    bilan = texte.traduction.ia
+    assert (bilan.traduites, bilan.redemandees, bilan.avec_defaut) == (2, 1, 1)
+    # La traduction est entière : son état reste « à relire », et l'explication dit ce qui s'est passé.
+    assert (texte.badge.etat, texte.badge.texte()) == ("ia", "Traduction par l’IA · à relire")
+    constat = ("1 phrase a été redemandée sans les termes : la première réponse était mal faite. "
+               "1 phrase garde un défaut visible : un mot non traduit, ou des guillemets ajoutés.")
+    assert f"{constat} Une IA peut se tromper" in texte.badge.toolTip()
+    assert texte.bande.etapes[4].explication.endswith(constat)
+
+
+def test_sans_reponse_mal_faite_l_etat_n_en_parle_pas(fenetre, faux, accords):
+    allumer(fenetre, faux)
+    prevoir(faux, PHRASE_1_AR, PHRASE_2_AR)
+    texte = ecrire(fenetre)
+    texte.bouton_traduire.click()
+    attendre(lambda: not texte.traduction_en_cours(), quoi="la fin de la traduction")
+    for explication in (texte.badge.toolTip(), texte.bande.etapes[4].explication):
+        assert "redemandée" not in explication and "défaut" not in explication
+    assert texte.bande.etapes[4].explication.endswith("dans la traduction.")
 
 
 def test_de_l_arabe_vers_le_francais(fenetre, faux, accords):

@@ -98,9 +98,10 @@ def resume(bilan: ia.BilanIA) -> str:
              f"termes du glossaire donnés : {bilan.termes_donnes}, repris dans la traduction : {bilan.termes_repris}")
     if lentes:
         ligne += f" ; phrase la plus lente : {secondes(max(lentes))}"
-    sans = sum(1 for detail in bilan.details if detail.sans_les_termes)
-    if sans:
-        ligne += f" ; {sans} traduites à la seconde demande, sans les termes"
+    if bilan.redemandees:
+        ligne += f" ; {bilan.redemandees} traduites à la seconde demande, sans les termes"
+    if bilan.avec_defaut:
+        ligne += f" ; {bilan.avec_defaut} avec un défaut visible"
     if bilan.arret:
         ligne += f" ; arrêt : {bilan.arret}"
     return ligne
@@ -113,8 +114,11 @@ def details(bilan: ia.BilanIA) -> list[str]:
         if detail.etat == ia.RECOPIEE:
             continue
         if detail.etat == ia.TRADUITE:
+            remarques = "".join(
+                [", à la seconde demande (sans les termes)" if detail.sans_les_termes else "",
+                 f", défaut visible : {detail.defaut}" if detail.defaut else ""])
             lignes.append(f"- phrase {detail.rang + 1} : traduite en {secondes(detail.duree)}, "
-                          f"{detail.repris} termes repris sur {len(detail.termes)} — {detail.texte}")
+                          f"{detail.repris} termes repris sur {len(detail.termes)}{remarques} — {detail.texte}")
         else:
             lignes.append(f"- phrase {detail.rang + 1} : non traduite — {detail.raison}")
     return lignes
@@ -156,6 +160,7 @@ def main(arguments: list[str] | None = None) -> int:
             if not bilan.traduites:
                 code = 1
             annoncer(f"{titre} — {sens}", resume(bilan), "notice" if bilan.traduites else "error")
+            annoncer(f"{titre} — {sens} — phrase par phrase", "\n".join(details(bilan)))
             annoncer(f"{titre} — {sens} — le texte affiché", texte)
             lignes += [f"## Traduire, {sens}", "", resume(bilan) + ".", "", *details(bilan), "",
                        "Le texte affiché :", "", *[f"> {ligne}" for ligne in texte.splitlines()], ""]

@@ -112,5 +112,11 @@ def test_si_le_coffre_de_windows_ne_s_ouvre_pas_l_application_s_ouvre_tout_de_me
     assert isinstance(OUVRIR(), coffre.CoffreEnMemoire)
 
 
-def test_pendant_les_tests_le_coffre_de_l_ordinateur_n_est_pas_ouvert(coffre_des_tests):
+def test_pendant_les_tests_la_cle_de_l_utilisateur_n_est_ni_lue_ni_modifiee(coffre_des_tests):
     assert coffre.ouvrir() is coffre_des_tests and isinstance(coffre_des_tests, coffre.CoffreEnMemoire)
+    assert isinstance(coffre.ouvrir("TraducteurJuridique/autre"), coffre.CoffreEnMemoire)
+    # Le contrôle de l'installation essaie le coffre de l'ordinateur, sous un nom à lui.
+    du_controle = coffre.ouvrir(coffre.CIBLE_DU_CONTROLE)
+    assert isinstance(du_controle, coffre.CoffreDeWindows if SOUS_WINDOWS else coffre.CoffreEnMemoire)
+    assert coffre.CIBLE_DU_CONTROLE != coffre.CIBLE
+    assert getattr(du_controle, "cible", coffre.CIBLE_DU_CONTROLE) == coffre.CIBLE_DU_CONTROLE

@@ -79,17 +79,23 @@ def glossaire_de_demarrage(monkeypatch):
 def coffre_des_tests(monkeypatch):
     """Pendant les tests, la clé d'accès à l'IA n'est gardée qu'en mémoire.
 
-    Le coffre de l'ordinateur n'est ni lu ni modifié : il peut contenir une vraie clé. Les tests du coffre de
-    Windows (``test_ia_coffre.py``) l'ouvrent eux-mêmes, sous un nom réservé aux tests.
+    Dans le coffre de l'ordinateur, la clé de l'utilisateur n'est ni lue ni modifiée. Deux sortes de tests ouvrent
+    le vrai coffre de Windows, chacune sous un nom à elle, pour y ranger une clé de comédie et l'effacer : les
+    tests du coffre (``test_ia_coffre.py``), et ceux qui lancent le contrôle de l'installation, comme le fait le
+    programme installé (``test_controle.py``).
     """
     from traducteur.ia import coffre
 
     memoire = coffre.CoffreEnMemoire()
     autres: dict[str, coffre.CoffreEnMemoire] = {}
+    coffre_de_l_ordinateur = coffre.ouvrir
 
     def ouvrir(cible: str = coffre.CIBLE):
-        # Sous un autre nom (celui du contrôle de l'installation, par exemple), c'est un autre coffre.
-        return memoire if cible == coffre.CIBLE else autres.setdefault(cible, coffre.CoffreEnMemoire())
+        if cible == coffre.CIBLE:
+            return memoire
+        if cible == coffre.CIBLE_DU_CONTROLE:
+            return coffre_de_l_ordinateur(cible)
+        return autres.setdefault(cible, coffre.CoffreEnMemoire())  # sous un autre nom, c'est un autre coffre
 
     monkeypatch.setattr(coffre, "ouvrir", ouvrir)
     return memoire

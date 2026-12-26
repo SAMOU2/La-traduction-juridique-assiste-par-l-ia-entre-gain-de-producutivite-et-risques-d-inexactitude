@@ -79,9 +79,10 @@ def test_sur_une_machine_de_github_le_resultat_est_annonce_et_resume(faux, capsy
     assert application.main(["--adresse", faux.adresse, "--modele", MODELE, "--glossaire", str(GLOSSAIRE_D_ESSAI)]) == 0
     sortie = capsys.readouterr().out
     annonces = [ligne for ligne in sortie.splitlines() if ligne.startswith("::")]
-    assert len(annonces) == 5 and all(ligne.startswith("::notice title=IA dans l'application ") for ligne in annonces)
+    assert len(annonces) == 7 and all(ligne.startswith("::notice title=IA dans l'application ") for ligne in annonces)
     # Une annotation tient sur une ligne : le retour à la ligne du texte traduit y est écrit « %0A ».
-    assert "%0A" in annonces[2] and "\n" not in annonces[2]
+    assert "phrase par phrase::- phrase 1 : traduite en " in annonces[2] and "%0A- phrase 5 : " in annonces[2]
+    assert "le texte affiché::" in annonces[3] and "%0A" in annonces[3] and "\n" not in annonces[3]
     ecrit = resume.read_text(encoding="utf-8")
     assert ecrit.startswith("# L'IA dans l'application, essayée avec une vraie IA")
     assert f"- IA : « {MODELE} », sur cet ordinateur." in ecrit and "## Tester la connexion" in ecrit
@@ -133,10 +134,16 @@ def test_la_cle_d_un_service_en_ligne_est_lue_dans_une_variable_et_jamais_affich
 
 def test_le_bilan_se_resume_en_une_ligne():
     bilan = ia.BilanIA("localhost", True, MODELE, a_traduire=3, duree=20.04, details=[
-        ia.PhraseIA(0, texte="…", termes=(("contrat", "عقد"), ("loi", "قانون")), repris=1, duree=8.26),
+        ia.PhraseIA(0, texte="…", termes=(("contrat", "عقد"), ("loi", "قانون")), repris=1, duree=8.26,
+                    defaut=ia.MOT_NON_TRADUIT),
         ia.PhraseIA(1, texte="…", sans_les_termes=True, duree=11.5),
         ia.PhraseIA(2, ia.NON_TRADUITE, raison="L’IA a répondu dans la langue du texte.")])
     assert application.resume(bilan) == (
         "2 phrases traduites sur 3 en 20,0 s ; termes du glossaire donnés : 2, repris dans la traduction : 1 ; "
-        "phrase la plus lente : 11,5 s ; 1 traduites à la seconde demande, sans les termes")
-    assert application.details(bilan)[2] == "- phrase 3 : non traduite — L’IA a répondu dans la langue du texte."
+        "phrase la plus lente : 11,5 s ; 1 traduites à la seconde demande, sans les termes ; "
+        "1 avec un défaut visible")
+    assert application.details(bilan) == [
+        "- phrase 1 : traduite en 8,3 s, 1 termes repris sur 2, défaut visible : L’IA a laissé un mot écrit dans la "
+        "langue du texte. — …",
+        "- phrase 2 : traduite en 11,5 s, 0 termes repris sur 0, à la seconde demande (sans les termes) — …",
+        "- phrase 3 : non traduite — L’IA a répondu dans la langue du texte."]

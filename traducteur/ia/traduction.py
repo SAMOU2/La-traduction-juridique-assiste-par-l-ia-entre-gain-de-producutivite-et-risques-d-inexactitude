@@ -10,11 +10,15 @@ glossaire fourni, ce sont les équivalents « attestés », et eux seuls (voir `
 La consigne est celle qui a été mesurée à l'étape 2 du plan (``outils/essai_ia``, docs/essai-des-ia.md) :
 les mesures ne valent que pour elle. Un test vérifie que les deux textes sont les mêmes.
 
-Trois précautions :
+Quatre précautions :
 
 * une réponse écrite dans la mauvaise langue est refusée. La phrase est alors demandée une seconde
   fois, sans les termes : à l'essai, c'est avec les termes qu'une petite IA répondait parfois dans la
   langue du texte ;
+* une réponse qui garde un mot écrit dans la langue du texte, ou qui ajoute des guillemets, est mal
+  faite (voir ``defaut_de_la_reponse``). La phrase est demandée une seconde fois, sans les termes ;
+  la seconde réponse est prise si elle n'a pas ces défauts, sinon la première est gardée et le
+  défaut est compté ;
 * une réponse coupée (l'IA a atteint sa longueur maximale) est refusée : il manquerait la fin de la
   phrase, sans que rien ne le montre ;
 * une phrase que l'IA n'a pas traduite reste écrite dans la langue du texte, et elle est comptée.
@@ -32,6 +36,8 @@ import re
 import time
 from collections.abc import Callable, MutableMapping
 from dataclasses import dataclass, field, replace
+
+import regex
 
 from ..glossaire import Entree, equivalent_a_verifier
 from ..langues import AR, FR, deviner_langue
@@ -76,8 +82,15 @@ NON_TRADUITE = "non traduite"
 MAUVAISE_LANGUE = "L’IA a répondu dans la langue du texte."
 REPONSE_COUPEE = "La réponse de l’IA est coupée : la phrase est trop longue pour elle."
 ARRET_DEMANDE = "La traduction a été arrêtée."
+#: Défauts visibles d'une phrase traduite (voir ``defaut_de_la_reponse``).
+MOT_NON_TRADUIT = "L’IA a laissé un mot écrit dans la langue du texte."
+GUILLEMETS_AJOUTES = "L’IA a ajouté des guillemets que le texte n’a pas."
 
 _LETTRE = re.compile(r"[^\W\d_]")
+_LETTRE_ARABE = regex.compile(r"\p{Arabic}")
+_MOT_LATIN = regex.compile(r"\p{Latin}{2,}")
+#: Guillemets et signes de citation. L'apostrophe n'en fait pas partie.
+_CITATION = "«»“”„\""
 
 #: Fonction qui interroge le service : celle du connecteur, ou une autre dans les tests.
 Demander = Callable[..., connecteur.Reponse]
@@ -115,6 +128,8 @@ class PhraseIA:
     raison: str = ""
     #: Vrai si la traduction vient de la seconde demande, faite sans les termes.
     sans_les_termes: bool = False
+    #: Pour une phrase traduite : le défaut visible qu'elle garde, écrit pour l'utilisateur ; vide s'il n'y en a pas.
+    defaut: str = ""
     #: Temps de réponse de l'IA, en secondes.
     duree: float = 0.0
     #: Vrai si la traduction a été reprise de la mémoire : rien n'a été envoyé pour cette phrase.
@@ -149,6 +164,16 @@ class BilanIA:
     def non_traduites(self) -> int:
         """Phrases restées dans la langue du texte : refusées, ou pas encore envoyées au moment de l'arrêt."""
         return self.a_traduire - self.traduites
+
+    @property
+    def redemandees(self) -> int:
+        """Phrases dont la traduction vient de la seconde demande, faite sans les termes du glossaire."""
+        return sum(1 for detail in self.details if detail.etat == TRADUITE and detail.sans_les_termes)
+
+    @property
+    def avec_defaut(self) -> int:
+        """Phrases traduites qui gardent un défaut visible : un mot non traduit, des guillemets ajoutés."""
+        return sum(1 for detail in self.details if detail.etat == TRADUITE and detail.defaut)
 
     @property
     def termes_donnes(self) -> int:
@@ -210,6 +235,29 @@ def nouveau_bilan(base: Traduction, service: Service) -> BilanIA:
 
 
 # ---------------------------------------------------------------------- une phrase
+def defaut_de_la_reponse(traduction: str, texte: str, cible: str) -> str:
+    """Le défaut visible d'une traduction, écrit pour l'utilisateur ; vide si elle n'en montre pas.
+
+    Deux défauts sont cherchés. À l'essai de l'étape 2 (docs/essai-des-ia.md), une petite IA à qui l'on
+    donnait les termes du glossaire en montrait un dans 16 réponses sur 120 :
+
+    * un mot resté écrit dans la langue du texte : des lettres arabes dans une phrase française, un mot
+      en lettres latines dans une phrase arabe. Un sigle que le texte écrit en capitales (« SARL ») peut
+      rester tel quel dans une phrase arabe ;
+    * des guillemets que le texte n'a pas : l'IA recopie ceux de la liste des termes.
+
+    Ce contrôle regarde l'écriture, pas le sens : une phrase sans ces défauts peut être fausse.
+    """
+    if cible == FR:
+        if _LETTRE_ARABE.search(traduction):
+            return MOT_NON_TRADUIT
+    elif any(not (mot.isupper() and mot in texte) for mot in _MOT_LATIN.findall(traduction)):
+        return MOT_NON_TRADUIT
+    if any(signe in traduction for signe in _CITATION) and not any(signe in texte for signe in _CITATION):
+        return GUILLEMETS_AJOUTES
+    return ""
+
+
 def _demander_une_phrase(texte: str, source: str, cible: str, termes: tuple[tuple[str, str], ...], service: Service,
                          arret: Callable[[], bool] | None, demander: Demander) -> tuple[str, str]:
     """Une demande à l'IA. Renvoie la traduction (vide si elle est refusée) et la raison du refus."""
@@ -232,6 +280,10 @@ def traduire_la_phrase(rang: int, phrase: PhraseTraduite, source: str, cible: st
     Lève ``service.ErreurService`` si le service ne répond pas comme il faut (pas de connexion, clé refusée…).
     Une réponse refusée par l'application (mauvaise langue, réponse coupée) ne lève rien : la phrase est rendue
     « non traduite », avec la raison.
+
+    Quand des termes ont été donnés et que la réponse est écrite dans la mauvaise langue ou montre un défaut
+    (``defaut_de_la_reponse``), la phrase est demandée une seconde fois, sans les termes. Une traduction n'est
+    jamais retirée pour un défaut : si la seconde réponse n'est pas meilleure, la première est gardée.
     """
     texte = phrase.source.texte
     entrees = entrees_a_employer(phrase)
@@ -245,9 +297,13 @@ def traduire_la_phrase(rang: int, phrase: PhraseTraduite, source: str, cible: st
     else:
         debut = horloge()
         traduction, raison = _demander_une_phrase(texte, source, cible, termes, service, arret, demander)
-        if not traduction and raison == MAUVAISE_LANGUE and termes:
+        if termes and not traduction and raison == MAUVAISE_LANGUE:
             traduction, raison = _demander_une_phrase(texte, source, cible, (), service, arret, demander)
             detail.sans_les_termes = bool(traduction)
+        elif termes and traduction and defaut_de_la_reponse(traduction, texte, cible):
+            seconde, _ = _demander_une_phrase(texte, source, cible, (), service, arret, demander)
+            if seconde and not defaut_de_la_reponse(seconde, texte, cible):
+                traduction, detail.sans_les_termes = seconde, True
         detail.duree = horloge() - debut
         if not traduction:
             detail.etat, detail.raison = NON_TRADUITE, raison
@@ -255,6 +311,7 @@ def traduire_la_phrase(rang: int, phrase: PhraseTraduite, source: str, cible: st
         detail.texte = traduction
         if memoire is not None:
             memoire[cle] = (traduction, detail.sans_les_termes, detail.duree)
+    detail.defaut = defaut_de_la_reponse(detail.texte, texte, cible)
     detail.repris = sum(1 for entree in entrees if positions_du_terme(detail.texte, entree, cible))
     return detail
 

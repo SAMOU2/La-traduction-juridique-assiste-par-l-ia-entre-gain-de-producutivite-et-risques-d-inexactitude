@@ -118,6 +118,21 @@ _IA_A_RELIRE = ("Une IA peut se tromper sur un mot, un nombre ou une négation, 
                 "texte avant de vous en servir.")
 #: Comment traduire sans l'IA : écrit dans chaque message d'échec.
 _SANS_L_IA = "Pour traduire sans l’IA, choisissez « Glossaire » sous le texte, puis cliquez sur « Traduire »."
+
+
+def _reponses_mal_faites(bilan) -> str:
+    """Ce que l'application a fait des réponses mal faites de l'IA ; vide s'il n'y en a pas eu.
+
+    Suivie d'une espace, pour se placer dans une explication.
+    """
+    phrases = []
+    if bilan.redemandees:
+        phrases.append(f"{compte(bilan.redemandees, 'phrase a été redemandée', 'phrases ont été redemandées')} "
+                       "sans les termes : la première réponse était mal faite.")
+    if bilan.avec_defaut:
+        phrases.append(f"{compte(bilan.avec_defaut, 'phrase garde', 'phrases gardent')} un défaut visible : un mot "
+                       "non traduit, ou des guillemets ajoutés.")
+    return "".join(phrase + " " for phrase in phrases)
 #: Ajouté à l'infobulle de l'état de la traduction : un clic ouvre le détail du traitement.
 _VOIR_LES_ETAPES = "Cliquez pour voir les étapes du traitement."
 
@@ -630,7 +645,8 @@ class BandeEtapes(QWidget):
             reconstruction.explication = (
                 f"Chaque phrase a été envoyée à l’IA « {bilan.modele} » avec les termes du glossaire à employer : "
                 f"{compte(bilan.termes_donnes, 'terme donné', 'termes donnés')}, "
-                f"{compte(bilan.termes_repris, 'repris', 'repris')} dans la traduction.")
+                f"{compte(bilan.termes_repris, 'repris', 'repris')} dans la traduction. "
+                f"{_reponses_mal_faites(bilan)}").rstrip()
             return
 
         appliquees = sum(traduction.regles.values())
@@ -1376,7 +1392,7 @@ class PageTexte(QWidget):
             self.badge.definir(
                 "ia", "Traduction par l’IA · à relire", "IA · à relire",
                 explication=f"L’IA « {bilan.modele} » a traduit {compte(total, 'phrase')}, {lieu}. {termes} "
-                            f"{_IA_A_RELIRE}")
+                            f"{_reponses_mal_faites(bilan)}{_IA_A_RELIRE}")
             etat = f"Traduction par l’IA : {compte(total, 'phrase')}. À relire."
         else:
             decompte = f"{compte(traduites, 'phrase')} sur {nombre(total)}"
@@ -1388,7 +1404,7 @@ class PageTexte(QWidget):
                 explication=f"L’IA « {bilan.modele} » a traduit {decompte}, {lieu}. "
                             f"{compte(restantes, 'phrase est restée', 'phrases sont restées')} en "
                             f"{NOM_EN_FRANCAIS[traduction.source]}, en gris : {' '.join(raisons)} {termes} "
-                            f"{_IA_A_RELIRE}")
+                            f"{_reponses_mal_faites(bilan)}{_IA_A_RELIRE}")
             reperes.append(("point", COULEUR_ABSENT, "phrase non traduite", 0))
             etat = f"Traduction par l’IA : {decompte}. À relire."
         self.legende.definir(reperes)

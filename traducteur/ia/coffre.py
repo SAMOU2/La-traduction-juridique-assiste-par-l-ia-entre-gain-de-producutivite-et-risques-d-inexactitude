@@ -28,6 +28,9 @@ from dataclasses import dataclass
 
 #: Nom sous lequel la clé est rangée dans le coffre de Windows.
 CIBLE = "TraducteurJuridique/ia"
+#: Nom sous lequel le contrôle de l'installation essaie le coffre (``traducteur/controle.py``) : il y range une
+#: clé de comédie, la relit et l'efface. Ce n'est pas le nom de la clé de l'utilisateur.
+CIBLE_DU_CONTROLE = "TraducteurJuridique/controle"
 #: Ce que Windows affiche à côté de la clé.
 COMMENTAIRE = "Clé d’accès au service d’IA, rangée par l’application « Traducteur juridique »."
 #: Longueur maximale d'une clé, en caractères. Windows accepte 2 560 octets, soit 1 280 caractères.

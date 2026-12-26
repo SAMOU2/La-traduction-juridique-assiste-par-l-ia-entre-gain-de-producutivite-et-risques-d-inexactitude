@@ -112,6 +112,8 @@ def test_le_controle_essaie_l_application_et_ecrit_son_rapport(application, tmp_
     assert ia["traduction"]["accord_demande"] is True and ia["traduction"]["termes_donnes"] >= 1
     assert ia["panne"].startswith("Le logiciel d’IA ne répond pas sur cet ordinateur.")
     assert ia["coffre"]["essai"] == "écrire, relire, effacer"
+    # Sous Windows, c'est le vrai coffre du système qui est essayé, sous le nom réservé au contrôle.
+    assert ia["coffre"]["garde_la_cle_apres_la_fermeture"] is (sys.platform == "win32")
     assert ia["chiffrement"]["bibliotheque"].startswith(("OpenSSL", "LibreSSL"))
     # Après son essai, l'IA est éteinte de nouveau, et le contrôle n'a rien laissé derrière lui.
     assert suivi.reglages.value("intelligence/active", False, bool) is False
@@ -154,7 +156,7 @@ def test_le_controle_ne_touche_pas_a_la_cle_de_l_utilisateur(application, tmp_pa
     assert _rapport(tmp_path)["ia"]["coffre"]["essai"] == "écrire, relire, effacer"
     assert lectures == [] and lire() == coffre.Secret("service.example", "la-cle-de-l-utilisateur")
     # Le coffre est essayé sous un nom réservé au contrôle, qui n'est pas celui de la clé de l'utilisateur.
-    assert controle.CIBLE_DU_COFFRE == "TraducteurJuridique/controle" != coffre.CIBLE
+    assert coffre.CIBLE_DU_CONTROLE == "TraducteurJuridique/controle" != coffre.CIBLE
     suivi.fenetre.deleteLater()
     suivi.ecran.deleteLater()
 

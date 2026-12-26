@@ -5,6 +5,9 @@ demande et rend les réponses prévues. Quelques tests passent par le connecteur
 de ``test_ia_service.py``, sur l'ordinateur lui-même : ils montrent ce qui part vraiment.
 """
 
+import collections
+import csv
+import json
 import sys
 
 import pytest
@@ -21,7 +24,7 @@ from traducteur.glossaire import Glossaire, equivalent_a_verifier, equivalent_at
 from traducteur.ia import service as connecteur
 from traducteur.ia import traduction as ia
 from traducteur.ia.lecture import traduction_seule
-from traducteur.langues import AR, FR
+from traducteur.langues import AR, FR, deviner_langue
 from traducteur.traduction import IA, NEUTRE, SOURCE, TERME, Traducteur
 
 ADRESSE = "http://localhost:11434/v1"
@@ -243,6 +246,122 @@ def test_une_phrase_sans_terme_n_est_demandee_qu_une_fois(traducteur):
     fausse = FausseIA({"Il pleut.": ["Il pleut encore."]})
     traduction = ia.traduire(base, SERVICE, demander=fausse)
     assert len(fausse.demandes) == 1 and traduction.ia.details[0].raison == ia.MAUVAISE_LANGUE
+
+
+# ====================================================================== les réponses mal faites
+@pytest.mark.parametrize(("traduction", "texte", "cible", "attendu"), [
+    # Rien à signaler.
+    ("العقد شريعة الطرفين.", "Le contrat fait la loi des parties.", AR, ""),
+    ("Le contrat fait la loi des parties.", "العقد شريعة الطرفين.", FR, ""),
+    # Un mot resté dans la langue du texte. Le premier cas est celui de l'essai du 26 décembre 2026.
+    ("L'« عقد » ne se limite pas à l'imposer au « contractant ».", "ولا يقتصر العقد على إلزام المتعاقد.", FR,
+     ia.MOT_NON_TRADUIT),
+    ("Le Conseil tranche par composition جماعية.", "يفصل المجلس بتشكيلة جماعية.", FR, ia.MOT_NON_TRADUIT),
+    ("العقد fait شريعة الطرفين.", "Le contrat fait la loi des parties.", AR, ia.MOT_NON_TRADUIT),
+    ("Modalités تحدد كيفيات التطبيق.", "Les modalités d'application sont fixées.", AR, ia.MOT_NON_TRADUIT),
+    # Un sigle que le texte écrit en capitales peut rester tel quel ; un autre mot en capitales, non.
+    ("تخضع شركة SARL للقانون.", "La société SARL est soumise à la loi.", AR, ""),
+    ("DOCUMENT يحدد القانون.", "La loi fixe le statut.", AR, ia.MOT_NON_TRADUIT),
+    # Une lettre seule (« a) », « b) ») n'est pas un mot.
+    ("أ) العقد ؛ b) البيع.", "a) le contrat ; b) la vente.", AR, ""),
+    # Des guillemets que le texte n'a pas : l'IA recopie ceux de la liste des termes.
+    ("يحدد « قانون أساسي » وضع الموظفين.", "Un statut fixe la situation des fonctionnaires.", AR,
+     ia.GUILLEMETS_AJOUTES),
+    ("Le « contrat » fait la loi des parties.", "العقد شريعة الطرفين.", FR, ia.GUILLEMETS_AJOUTES),
+    ('Le "contrat" fait la loi des parties.', "العقد شريعة الطرفين.", FR, ia.GUILLEMETS_AJOUTES),
+    # Le texte a des guillemets : la traduction peut en avoir. Une apostrophe n'est pas un guillemet.
+    ("يسمى « المتعامل » في صلب النص.", "Il est dénommé « l'opérateur » dans le texte.", AR, ""),
+    ("Il est dénommé « l’opérateur ».", 'يسمى "المتعامل".', FR, ""),
+    ("L’exécution du contrat s'effectue de bonne foi.", "يجب تنفيذ العقد بحسن نية.", FR, ""),
+])
+def test_les_defauts_visibles_d_une_reponse(traduction, texte, cible, attendu):
+    assert ia.defaut_de_la_reponse(traduction, texte, cible) == attendu
+
+
+def test_une_reponse_mal_faite_est_redemandee_sans_les_termes(base):
+    """La seconde réponse n'a pas le défaut : elle remplace la première."""
+    fausse = FausseIA({**TRADUCTIONS, "Le contrat est écrit.": ["« العقد » مكتوب.", "العقد مكتوب."]})
+    traduction = ia.traduire(base, SERVICE, demander=fausse)
+    assert fausse.phrases == [*TRADUCTIONS, "Le contrat est écrit."]
+    assert "Use these terms" in fausse.demandes[2][1] and "Use these terms" not in fausse.demandes[3][1]
+    derniere = traduction.ia.details[-1]
+    assert (derniere.etat, derniere.texte, derniere.sans_les_termes, derniere.defaut) == (
+        ia.TRADUITE, "العقد مكتوب.", True, "")
+    assert (traduction.ia.traduites, traduction.ia.redemandees, traduction.ia.avec_defaut) == (3, 1, 0)
+    assert traduction.texte.endswith("العقد مكتوب.")
+
+
+@pytest.mark.parametrize("seconde", [
+    "العقد écrit.",  # la seconde réponse a un défaut elle aussi
+    "Le contrat est rédigé par écrit.",  # elle est écrite dans la langue du texte
+    connecteur.Reponse("العقد", "gemma3:4b", "length", 0.5, 1),  # elle est coupée
+])
+def test_une_traduction_n_est_jamais_retiree_pour_un_defaut(base, seconde):
+    """Si la seconde réponse n'est pas meilleure, la première est gardée, et son défaut est compté."""
+    fausse = FausseIA({**TRADUCTIONS, "Le contrat est écrit.": ["« العقد » مكتوب.", seconde]})
+    traduction = ia.traduire(base, SERVICE, demander=fausse)
+    assert len(fausse.demandes) == 4
+    derniere = traduction.ia.details[-1]
+    assert (derniere.etat, derniere.texte, derniere.sans_les_termes, derniere.defaut) == (
+        ia.TRADUITE, "« العقد » مكتوب.", False, ia.GUILLEMETS_AJOUTES)
+    assert (traduction.ia.traduites, traduction.ia.redemandees, traduction.ia.avec_defaut) == (3, 0, 1)
+    assert derniere.repris == 1  # le terme donné se lit dans la réponse gardée
+
+
+def test_sans_terme_une_reponse_mal_faite_n_est_pas_redemandee(traducteur):
+    """La seconde demande serait la même que la première : l'IA répondrait la même chose."""
+    base = traducteur.traduire("Il pleut.", FR)
+    fausse = FausseIA({"Il pleut.": ["إنها « تمطر »."]})
+    traduction = ia.traduire(base, SERVICE, demander=fausse)
+    assert len(fausse.demandes) == 1
+    assert (traduction.ia.traduites, traduction.ia.avec_defaut) == (1, 1)
+    assert traduction.ia.details[0].defaut == ia.GUILLEMETS_AJOUTES
+
+
+def test_le_defaut_d_une_phrase_reprise_de_la_memoire_est_encore_compte(base):
+    memoire: dict = {}
+    reponses = {**TRADUCTIONS, "Le contrat est écrit.": ["« العقد » مكتوب.", "« العقد » مكتوب."]}
+    premiere = ia.traduire(base, SERVICE, demander=FausseIA(reponses), memoire=memoire)
+    fausse = FausseIA({})
+    seconde = ia.traduire(base, SERVICE, demander=fausse, memoire=memoire)
+    assert fausse.demandes == [] and seconde.texte == premiere.texte
+    assert (premiere.ia.avec_defaut, seconde.ia.avec_defaut) == (1, 1)
+    assert seconde.ia.details[-1].defaut == ia.GUILLEMETS_AJOUTES and seconde.ia.details[-1].de_memoire
+
+
+def test_la_seconde_demande_rejouee_sur_les_reponses_mesurees_a_l_etape_2():
+    """Ce que la seconde demande aurait fait des 120 réponses de Gemma 3 4B mesurées le 1er décembre 2026.
+
+    Rien n'est envoyé. Les réponses sont celles de ``outils/essai_ia/resultats/gemma3-4b.json`` : chaque phrase
+    y a été traduite avec les termes du glossaire (« glossaire ») et sans eux (« seule »), c'est-à-dire comme
+    la première et la seconde demande de l'application. Ces nombres sont écrits dans le README et dans
+    docs/essai-des-ia.md : si l'essai de cette IA est refait, ils sont à refaire.
+    """
+    dossier = RACINE / "outils" / "essai_ia"
+    reponses = {(reponse["numero"], reponse["sens"], reponse["variante"]): reponse["texte"] for reponse in
+                json.loads((dossier / "resultats" / "gemma3-4b.json").read_text(encoding="utf-8"))["traductions"]}
+    with (dossier / "corpus.csv").open(encoding="utf-8", newline="") as fichier:
+        corpus = {int(ligne["numero"]): ligne for ligne in csv.DictReader(fichier, delimiter=";")}
+    assert len(corpus) == 60 and len(reponses) == 240
+
+    def constat(numero: int, source: str, cible: str, variante: str) -> str:
+        phrase = corpus[numero][source]
+        reponse = traduction_seule(reponses[(numero, f"{source}-{cible}", variante)], phrase)
+        if deviner_langue(reponse) != cible:
+            return ia.MAUVAISE_LANGUE
+        return ia.defaut_de_la_reponse(reponse, phrase, cible)
+
+    bilan = collections.Counter()
+    for numero in corpus:
+        for source, cible in ((FR, AR), (AR, FR)):
+            premiere = constat(numero, source, cible, "glossaire")
+            suite = "" if not premiere else "remplacée" if not constat(numero, source, cible, "seule") else "gardée"
+            bilan[(source, premiere, suite)] += 1
+    assert dict(bilan) == {
+        (FR, "", ""): 51, (FR, ia.GUILLEMETS_AJOUTES, "remplacée"): 6, (FR, ia.GUILLEMETS_AJOUTES, "gardée"): 2,
+        (FR, ia.MOT_NON_TRADUIT, "remplacée"): 1,
+        (AR, "", ""): 49, (AR, ia.MOT_NON_TRADUIT, "remplacée"): 7, (AR, ia.MAUVAISE_LANGUE, "remplacée"): 4,
+    }
 
 
 def test_une_reponse_coupee_est_refusee(base):

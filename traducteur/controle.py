@@ -70,8 +70,6 @@ AFFICHAGES_SANS_ECRAN = ("offscreen", "minimal")
 DELAI = 60_000
 #: Intervalle entre deux coups d'œil à la fenêtre pendant l'écran de démarrage, en millisecondes.
 PAS = 50
-#: Nom sous lequel le contrôle essaie le coffre de Windows : ce n'est pas celui de la clé de l'utilisateur.
-CIBLE_DU_COFFRE = "TraducteurJuridique/controle"
 #: Le service de comédie : le nom de son modèle, et la phrase qu'il rend à la place d'une traduction.
 MODELE_DE_COMEDIE = "controle/modele-de-comedie"
 REPONSE_DE_COMEDIE = "العقد شريعة المتعاقدين."
@@ -477,7 +475,7 @@ class Controle(QObject):
         """Le coffre où la clé est rangée, essayé sous un nom réservé au contrôle : écrire, relire, effacer."""
         from .ia import coffre
 
-        essai = coffre.ouvrir(CIBLE_DU_COFFRE)
+        essai = coffre.ouvrir(coffre.CIBLE_DU_CONTROLE)
         if sys.platform == "win32":
             self._exiger(essai.durable,
                          "le coffre de Windows ne s'est pas ouvert : la clé ne serait gardée qu'en mémoire")
@@ -485,7 +483,7 @@ class Controle(QObject):
         try:
             essai.ecrire("controle.example", cle)
             # Le coffre de Windows est relu par une autre ouverture, comme au prochain lancement de l'application.
-            relu = (coffre.ouvrir(CIBLE_DU_COFFRE) if essai.durable else essai).lire()
+            relu = (coffre.ouvrir(coffre.CIBLE_DU_CONTROLE) if essai.durable else essai).lire()
             self._exiger(relu == coffre.Secret("controle.example", cle),
                          "la clé relue dans le coffre n'est pas celle qui y a été rangée")
         finally:
