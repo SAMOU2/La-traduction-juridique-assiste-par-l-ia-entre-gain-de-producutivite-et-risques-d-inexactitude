@@ -3,3 +3,6 @@
 pytest>=7.4
 # Un test relit, avec cette bibliothèque, un fichier Word écrit par l'application. L'application ne s'en sert pas.
 python-docx>=1.1
+# Trois tests fabriquent, avec cette bibliothèque, le certificat d'un faux service d'IA : ils vérifient que
+# l'application refuse un certificat inconnu. L'application ne s'en sert pas.
+cryptography>=42

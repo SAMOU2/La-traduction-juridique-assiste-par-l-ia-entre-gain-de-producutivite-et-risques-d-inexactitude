@@ -38,6 +38,7 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QApplication,
+    QButtonGroup,
     QFileDialog,
     QFrame,
     QHBoxLayout,
@@ -65,6 +66,7 @@ from ..langues import (
 from ..segmentation import compter
 from ..traduction import SOURCE, TERME, Traducteur, Traduction
 from . import boites, icones, theme
+from . import ia as partie_ia
 from .animation import Allumage
 from .composants import (
     MARQUE_RTL,
@@ -111,6 +113,11 @@ _AUCUN_GLOSSAIRE = "Aucun glossaire n’est chargé : choisissez un fichier CSV 
 _TEXTE_MODIFIE = "Le texte source a changé : cliquez sur « Traduire » pour mettre la traduction à jour."
 #: Rappelé sous les états « Traduction terminée » et « Traduction partielle ».
 _A_RELIRE = "Le traducteur ne connaît que les termes du glossaire : relisez et complétez la traduction."
+#: Rappelé sous chaque traduction faite par l'IA.
+_IA_A_RELIRE = ("Une IA peut se tromper sur un mot, un nombre ou une négation, sans le signaler : relisez tout le "
+                "texte avant de vous en servir.")
+#: Comment traduire sans l'IA : écrit dans chaque message d'échec.
+_SANS_L_IA = "Pour traduire sans l’IA, choisissez « Glossaire » sous le texte, puis cliquez sur « Traduire »."
 #: Ajouté à l'infobulle de l'état de la traduction : un clic ouvre le détail du traitement.
 _VOIR_LES_ETAPES = "Cliquez pour voir les étapes du traitement."
 
@@ -281,6 +288,8 @@ class Badge(QWidget):
         "attente": (theme.GRIS_100, theme.FILET, theme.TEXTE_3, "information"),
         "partiel": (theme.AMBRE_50, theme.AMBRE_200, theme.AMBRE, "alerte"),
         "termine": (theme.VERT_50, theme.VERT_200, theme.VERT, "coche"),
+        # Une traduction faite par l'IA n'est jamais « terminée » : elle est à relire.
+        "ia": (theme.BLEU_50, theme.BLEU_200, theme.BLEU, "information"),
     })
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -338,6 +347,48 @@ class Badge(QWidget):
         dessiner_ligne(peintre, QRectF(gauche + 30, 0, largeur - 30 - self.CHEVRON, self.height()), texte,
                        police(self.font(), 12, gras=True), couleur, base=16.4)
         peintre.drawPixmap(QPointF(gauche + largeur - self.CHEVRON - 2, 6), icones.image("chevron-b", couleur, 12, 1.7))
+
+
+class ChoixDuMoteur(QFrame):
+    """Les deux façons de traduire, côte à côte : « Glossaire » (rien n'est envoyé) et « IA ».
+
+    L'écran ne montre ce choix que si l'IA est allumée dans « Paramètres » : le voir, c'est savoir qu'elle l'est.
+    """
+
+    #: Une façon de traduire vient d'être choisie : ``partie_ia.GLOSSAIRE`` ou ``partie_ia.IA``.
+    choisi = Signal(str)
+
+    NOMS = MappingProxyType({partie_ia.GLOSSAIRE: "Glossaire", partie_ia.IA: "IA"})
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("choixMoteur")
+        self.setFixedHeight(30)
+        self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+        self.setAccessibleName("Façon de traduire")
+        ligne = QHBoxLayout(self)
+        ligne.setContentsMargins(2, 2, 2, 2)
+        ligne.setSpacing(2)
+        self.groupe = QButtonGroup(self)
+        self.groupe.setExclusive(True)
+        self.boutons: dict[str, QPushButton] = {}
+        for moteur, nom in self.NOMS.items():
+            bouton = QPushButton(nom)
+            bouton.setProperty("classe", "segment")
+            bouton.setCheckable(True)
+            bouton.setFixedHeight(24)
+            bouton.setCursor(Qt.CursorShape.PointingHandCursor)
+            bouton.clicked.connect(lambda _coche=False, moteur=moteur: self.choisi.emit(moteur))
+            self.groupe.addButton(bouton)
+            ligne.addWidget(bouton)
+            self.boutons[moteur] = bouton
+        self.boutons[partie_ia.GLOSSAIRE].setChecked(True)
+
+    def moteur(self) -> str:
+        return next(moteur for moteur, bouton in self.boutons.items() if bouton.isChecked())
+
+    def definir(self, moteur: str) -> None:
+        self.boutons[moteur].setChecked(True)
 
 
 class RappelFichier(QFrame):
@@ -569,6 +620,19 @@ class BandeEtapes(QWidget):
         else:
             recherche.explication = "Tous les mots du texte ont été trouvés dans le glossaire."
 
+        if traduction.ia is not None:
+            # L'IA a écrit le texte : les règles du traducteur n'ont pas servi, et aucune phrase n'est reprise.
+            bilan = traduction.ia
+            regles.resultat, regles.resultat_court = "non employées", "—"
+            regles.explication = "L’IA écrit chaque phrase : les règles du traducteur ne servent pas."
+            reconstruction.resultat = f"{compte(bilan.traduites, 'phrase')} sur {nombre(bilan.a_traduire)} par l’IA"
+            reconstruction.resultat_court = f"{nombre(bilan.traduites)} / {nombre(bilan.a_traduire)}"
+            reconstruction.explication = (
+                f"Chaque phrase a été envoyée à l’IA « {bilan.modele} » avec les termes du glossaire à employer : "
+                f"{compte(bilan.termes_donnes, 'terme donné', 'termes donnés')}, "
+                f"{compte(bilan.termes_repris, 'repris', 'repris')} dans la traduction.")
+            return
+
         appliquees = sum(traduction.regles.values())
         regles.resultat = ("aucune appliquée" if not appliquees
                            else f"{nombre(appliquees)} appliquée{'s' if appliquees > 1 else ''}")
@@ -783,7 +847,7 @@ class VoletEtapes(QFrame):
 
 # ====================================================================== l'écran
 class PageTexte(QWidget):
-    """L'écran de traduction d'un texte."""
+    """L'écran de traduction d'un texte : avec le glossaire seul, ou avec une IA si elle est allumée."""
 
     #: Le sens de traduction a changé ; le signal porte la nouvelle langue source.
     sens_change = Signal(str)
@@ -799,11 +863,19 @@ class PageTexte(QWidget):
     #: Espace entre les panneaux, et marge sous le dernier.
     ECART, MARGE_BASSE = 16, 16
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(self, parent: QWidget | None = None, *, liaison: partie_ia.Liaison | None = None) -> None:
+        """``liaison`` : les réglages de l'IA, partagés avec l'écran « Paramètres ». Sans eux, l'écran ne traduit
+        qu'avec le glossaire, et ne se connecte à rien."""
         super().__init__(parent)
         self.glossaire: Glossaire | None = None
         self.traducteur: Traducteur | None = None
         self.traduction: Traduction | None = None
+        self.liaison = liaison
+        #: La traduction que l'IA est en train de faire, dans son fil d'exécution ; ``None`` le reste du temps.
+        self._tache: partie_ia.Tache | None = None
+        #: Les phrases déjà traduites par l'IA, gardées tant que l'application est ouverte : une traduction
+        #: arrêtée reprend où elle s'est arrêtée. Rien n'est écrit dans un fichier.
+        self._memoire: dict = {}
         self.source = FR
         self.etat = ""
         #: Fichier d'où vient le texte source, s'il a été importé.
@@ -834,7 +906,12 @@ class PageTexte(QWidget):
         self.decompte_source = self.panneau_source.decompte
         self.bouton_effacer = _bouton("Effacer", "contour", 84, 30, info="Effacer le texte et sa traduction")
         self.bouton_effacer.clicked.connect(self.effacer)
+        self.choix_du_moteur = ChoixDuMoteur()
+        self.choix_du_moteur.choisi.connect(self._moteur_choisi)
+        self.panneau_source.pied.addWidget(self.choix_du_moteur)
         self.panneau_source.pied.addWidget(self.bouton_effacer)
+        if self.liaison is not None:
+            self.liaison.changee.connect(self._actualiser_le_moteur)
 
         # ---------------------------------------------------------- traduction
         self.panneau_cible = ZoneTexte("cible")
@@ -919,6 +996,7 @@ class PageTexte(QWidget):
 
         self._appliquer_sens()
         self._afficher(None)
+        self._actualiser_le_moteur()
 
     @staticmethod
     def _encadrer(zone: ZoneTexte) -> Panneau:
@@ -966,9 +1044,10 @@ class PageTexte(QWidget):
         """Change de glossaire ; la traduction affichée est refaite avec le nouveau glossaire."""
         self.glossaire = glossaire
         self.traducteur = Traducteur(glossaire) if glossaire is not None and len(glossaire) else None
-        if self.traduction is not None and self.traducteur is not None:
-            self.traduire(deviner=False)
+        if self.traduction is not None and self.traduction.ia is None and self.traducteur is not None:
+            self.traduire(deviner=False, glossaire_seul=True)
         else:
+            # Une traduction de l'IA n'est pas refaite d'elle-même : rien n'est envoyé sans un clic sur « Traduire ».
             self._afficher(None)
 
     def definir_sens(self, source: str) -> None:
@@ -1047,15 +1126,23 @@ class PageTexte(QWidget):
         self.decompte_source.definir_texte(*_decompte(*compter(self.texte())))
 
     # ------------------------------------------------------------------ traduction
-    def traduire(self, *, deviner: bool = True) -> None:
+    def traduire(self, *, deviner: bool = True, glossaire_seul: bool = False) -> None:
         """Traduit le texte source et affiche le résultat.
 
         Si le texte est écrit dans l'autre langue, le sens de traduction est
         d'abord inversé (comme sur l'écran « Terme »).
 
+        Avec le glossaire seul, la traduction est faite aussitôt, sans rien envoyer. Avec l'IA (allumée dans
+        « Paramètres » et choisie sous le texte), chaque phrase est envoyée au service réglé : la traduction se
+        fait dans un fil d'exécution à part, et le bouton « Traduire » devient « Arrêter ». ``glossaire_seul``
+        impose le glossaire, quel que soit le choix affiché.
+
         ``deviner`` ne peut être donné que par son nom : un bouton relié à cette
         méthode lui passerait sinon son état (« coché » ou non) à la place.
         """
+        if self._tache is not None:  # l'IA est en train de traduire : le bouton « Traduire » est devenu « Arrêter »
+            self.arreter()
+            return
         texte = self.texte()
         if not texte.strip():
             self._afficher(None)
@@ -1071,10 +1158,142 @@ class PageTexte(QWidget):
                 self.definir_sens(langue)
                 self.message.emit(f"Texte écrit en {NOM_EN_FRANCAIS[langue]} : le sens de traduction a été inversé.")
         with sablier():
-            self._afficher(self.traducteur.traduire(texte, self.source))
+            base = self.traducteur.traduire(texte, self.source)
+        if glossaire_seul or self.moteur() != partie_ia.IA:
+            self._afficher(base)
+        else:
+            self._traduire_avec_l_ia(base)
+
+    # ------------------------------------------------------------------ traduction par l'IA
+    def moteur(self) -> str:
+        """La façon de traduire : ``partie_ia.IA`` si l'IA est allumée et choisie, ``partie_ia.GLOSSAIRE`` sinon."""
+        return self.liaison.moteur if self.liaison is not None else partie_ia.GLOSSAIRE
+
+    def traduction_en_cours(self) -> bool:
+        """Vrai tant que l'IA traduit le texte."""
+        return self._tache is not None
+
+    def _moteur_choisi(self, moteur: str) -> None:
+        if self.liaison is not None:
+            self.liaison.definir_moteur(moteur)
+        self._actualiser_le_moteur()
+
+    def _actualiser_le_moteur(self) -> None:
+        """Montre le choix « Glossaire » ou « IA » si l'IA est allumée, et dit où le bouton « Traduire » envoie."""
+        allumee = self.liaison is not None and self.liaison.active
+        en_cours = self._tache is not None
+        self.choix_du_moteur.setVisible(allumee)
+        self.choix_du_moteur.setEnabled(not en_cours)
+        self.choix_du_moteur.definir(self.moteur())
+        self.zone_source.setReadOnly(en_cours)
+        self.bouton_traduire.setText("Arrêter" if en_cours else "Traduire")
+        if en_cours:
+            info = "Arrêter la traduction : les phrases déjà traduites sont gardées"
+        elif self.moteur() == partie_ia.IA:
+            info = f"Traduire avec l’IA : le texte est envoyé {self._destination()} (Ctrl+Entrée)"
+        else:
+            info = "Traduire le texte (Ctrl+Entrée)"
+        self.bouton_traduire.setToolTip(info)
+        if allumee:
+            self.choix_du_moteur.boutons[partie_ia.GLOSSAIRE].setToolTip(
+                "Traduire avec le glossaire seul : rien n’est envoyé")
+            self.choix_du_moteur.boutons[partie_ia.IA].setToolTip(
+                f"Traduire avec l’IA : le texte est envoyé {self._destination()}")
+
+    def _destination(self) -> str:
+        """Où part le texte : « au logiciel d'IA de cet ordinateur », ou « à « nom », un service en ligne »."""
+        hote, local = self.liaison.lieu if self.liaison is not None else ("", False)
+        if local:
+            return "au logiciel d’IA de cet ordinateur"
+        return f"à « {hote} », un service en ligne" if hote else "au service réglé dans « Paramètres »"
+
+    def _traduire_avec_l_ia(self, base: Traduction) -> None:
+        """Demande l'accord de l'utilisateur s'il ne l'a pas encore donné pour ce service, puis lance la traduction."""
+        hote, local = self.liaison.lieu
+        # Une adresse non valable n'a pas de nom de machine : rien ne peut lui être envoyé (le message le dira).
+        if hote and not self.liaison.accord_donne():
+            if not partie_ia.demander_l_accord(self.window(), hote, local):
+                self.message.emit("Rien n’a été envoyé.")
+                return
+            self.liaison.donner_l_accord()
+        self._afficher(None)
+        self._tache = partie_ia.Tache(base, self.liaison.service(), self._memoire, self)
+        self._tache.avancee.connect(self._avancement)
+        self._tache.termine.connect(self._tache_finie)
+        self._actualiser_le_moteur()
+        self._avancement(self._tache, 0, self._tache.bilan.a_traduire)
+        self._tache.demarrer()
+
+    def _avancement(self, tache: partie_ia.Tache, faites: int, total: int) -> None:
+        """L'IA avance : les phrases déjà traduites s'affichent ; les autres attendent, en gris, dans leur langue."""
+        if tache is not self._tache:  # une traduction abandonnée : son avancement n'intéresse plus personne
+            return
+        barre = self.zone_cible.verticalScrollBar()
+        position = barre.value()
+        self.zone_cible.setHtml(self._html(tache.resultat()))
+        self.zone_cible.appliquer_l_interligne()
+        self.zone_cible.orienter_les_paragraphes()
+        barre.setValue(position)
+        self.badge.definir("attente", f"L’IA traduit · {nombre(faites)} / {compte(total, 'phrase')}",
+                           f"L’IA traduit · {nombre(faites)} / {nombre(total)}", "L’IA traduit…",
+                           explication=f"Chaque phrase est envoyée {self._destination()}, l’une après l’autre. "
+                                       "« Arrêter » garde les phrases déjà traduites.")
+        self._definir_etat(f"L’IA traduit : {compte(faites, 'phrase')} sur {nombre(total)}. "
+                           "« Arrêter » garde les phrases déjà traduites.")
+
+    def _tache_finie(self, tache: partie_ia.Tache) -> None:
+        """L'IA a fini, ou s'est arrêtée sur une panne : le résultat est affiché, avec un message simple."""
+        tache.deleteLater()
+        if tache is not self._tache:
+            return
+        self._tache = None
+        self._actualiser_le_moteur()
+        self._montrer_le_resultat(tache.resultat())
+
+    def arreter(self) -> None:
+        """Arrête la traduction que l'IA est en train de faire : les phrases déjà traduites sont affichées.
+
+        L'écran n'attend pas la réponse en cours : elle peut tarder. Si elle arrive, elle n'est pas affichée ;
+        elle est gardée en mémoire pour une reprise.
+        """
+        tache = self._abandonner()
+        if tache is not None:
+            self._montrer_le_resultat(tache.resultat(arretee=True))
+
+    def abandonner(self) -> None:
+        """Arrête la traduction en cours sans rien afficher (l'écran change de texte, ou l'application se ferme)."""
+        self._abandonner()
+
+    def _abandonner(self) -> partie_ia.Tache | None:
+        tache, self._tache = self._tache, None
+        if tache is not None:
+            tache.arreter()
+            self._actualiser_le_moteur()
+        return tache
+
+    def _montrer_le_resultat(self, traduction: Traduction) -> None:
+        """Affiche ce que l'IA a traduit. Une panne est dite dans une boîte, avec le moyen de traduire sans l'IA."""
+        bilan = traduction.ia
+        if bilan.traduites or not bilan.arret:
+            self._afficher(traduction)
+        else:
+            self._afficher(None)  # rien n'a été traduit : il n'y a rien à montrer
+        if bilan.arretee_par_l_utilisateur:
+            self.message.emit(f"Traduction arrêtée : {compte(bilan.traduites, 'phrase traduite', 'phrases traduites')} "
+                              f"sur {nombre(bilan.a_traduire)}.")
+        elif bilan.en_panne and bilan.traduites:
+            self._avertir("La traduction par l’IA s’est arrêtée", (
+                f"{bilan.arret}\n\n{compte(bilan.traduites, 'phrase est traduite', 'phrases sont traduites')} sur "
+                f"{nombre(bilan.a_traduire)}. Les autres sont restées en {NOM_EN_FRANCAIS[traduction.source]}, en "
+                "gris.\n\nPour reprendre, cliquez sur « Traduire » : les phrases déjà traduites ne sont pas "
+                f"envoyées de nouveau. {_SANS_L_IA}"))
+        elif bilan.en_panne:
+            self._avertir("L’IA n’a pas traduit le texte", f"{bilan.arret}\n\nRien n’a été traduit. {_SANS_L_IA}")
 
     def _afficher(self, traduction: Traduction | None) -> None:
         """Affiche une traduction, ou l'état initial si ``traduction`` est vide."""
+        # L'écran change de texte, de sens ou de glossaire pendant que l'IA traduit : sa traduction est abandonnée.
+        self._abandonner()
         self.traduction = traduction
         self._terme_allume = None  # la liste des termes est refaite : toutes ses cases sont éteintes
         self._afficher_le_decompte_source()
@@ -1107,6 +1326,9 @@ class PageTexte(QWidget):
 
     def _afficher_le_bilan(self, traduction: Traduction) -> None:
         """État de la traduction (pastille de l'en-tête), légende du pied et barre d'état."""
+        if traduction.ia is not None:
+            self._afficher_le_bilan_de_l_ia(traduction)
+            return
         mots, trouves = traduction.mots, traduction.mots_reconnus
         restants = mots - trouves
         decompte = f"{compte(trouves, 'mot')} sur {nombre(mots)} {'trouvé' if trouves < 2 else 'trouvés'}"
@@ -1138,6 +1360,39 @@ class PageTexte(QWidget):
             reperes.append(("point", COULEUR_ABSENT, "mot absent, à traduire", 0))
         self.legende.definir(reperes)
         self._definir_etat(f"Traduction : {decompte} dans le glossaire.")
+
+    def _afficher_le_bilan_de_l_ia(self, traduction: Traduction) -> None:
+        """État d'une traduction faite par l'IA : elle est toujours « à relire », et dit ce qui n'est pas traduit."""
+        bilan = traduction.ia
+        total, traduites, restantes = bilan.a_traduire, bilan.traduites, bilan.non_traduites
+        lieu = "sur cet ordinateur" if bilan.local else f"par le service « {bilan.hote} »"
+        termes = (f"Le glossaire lui a donné {compte(bilan.termes_donnes, 'terme')} à employer ; "
+                  f"{compte(bilan.termes_repris, 'est repris', 'sont repris')} dans la traduction."
+                  if bilan.termes_donnes else "Le glossaire n’avait aucun terme attesté à lui donner pour ce texte.")
+        reperes = []
+        if any(morceau.nature == TERME for morceau in traduction.morceaux):
+            reperes.append(("point", COULEUR_TERME, "terme du glossaire", 1))
+        if not restantes:
+            self.badge.definir(
+                "ia", "Traduction par l’IA · à relire", "IA · à relire",
+                explication=f"L’IA « {bilan.modele} » a traduit {compte(total, 'phrase')}, {lieu}. {termes} "
+                            f"{_IA_A_RELIRE}")
+            etat = f"Traduction par l’IA : {compte(total, 'phrase')}. À relire."
+        else:
+            decompte = f"{compte(traduites, 'phrase')} sur {nombre(total)}"
+            raisons = [bilan.arret] if bilan.arret else list(dict.fromkeys(
+                detail.raison for detail in bilan.details if detail.raison))
+            self.badge.definir(
+                "partiel", f"IA · {decompte} · à relire", f"IA · {nombre(traduites)} / {nombre(total)} · à relire",
+                "IA · à relire",
+                explication=f"L’IA « {bilan.modele} » a traduit {decompte}, {lieu}. "
+                            f"{compte(restantes, 'phrase est restée', 'phrases sont restées')} en "
+                            f"{NOM_EN_FRANCAIS[traduction.source]}, en gris : {' '.join(raisons)} {termes} "
+                            f"{_IA_A_RELIRE}")
+            reperes.append(("point", COULEUR_ABSENT, "phrase non traduite", 0))
+            etat = f"Traduction par l’IA : {decompte}. À relire."
+        self.legende.definir(reperes)
+        self._definir_etat(etat)
 
     def _definir_etat(self, texte: str) -> None:
         self.etat = texte
@@ -1347,7 +1602,11 @@ class PageTexte(QWidget):
             self._avertir("Import impossible", f"« {Path(chemin).name} » ne contient pas de texte.")
             return False
         self.definir_texte(texte, Path(chemin))
-        self.traduire()
+        if self.moteur() == partie_ia.IA:
+            # Rien n'est envoyé à l'IA sans un clic sur « Traduire » : importer un fichier n'en est pas un.
+            self.message.emit(f"« {Path(chemin).name} » est importé. Cliquez sur « Traduire » pour l’envoyer à l’IA.")
+        else:
+            self.traduire()
         return True
 
     def exporter(self, chemin: str | Path | None = None) -> bool:

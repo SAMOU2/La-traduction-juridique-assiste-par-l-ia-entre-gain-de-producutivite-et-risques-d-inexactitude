@@ -291,6 +291,31 @@ QLabel[classe="tailleGlossaire"] {{ color: {TEXTE_2}; font-size: 13px; font-weig
     padding: 0 12px; font-size: 14px; selection-background-color: {BLEU}; selection-color: {SURFACE};
 }}
 #champAdresse:focus {{ border-color: {BLEU}; }}
+/* La partie « Intelligence artificielle » de l'écran « Paramètres ». */
+QLabel[classe="nomReglage"] {{ color: {TEXTE}; font-size: 14px; }}
+QLabel[classe="nomReglage"]:disabled {{ color: {TEXTE_4}; }}
+QLabel[classe="noteCarte"]:disabled {{ color: {TEXTE_4}; }}
+QLineEdit[classe="champReglage"] {{
+    background: {SURFACE}; color: {TEXTE}; border: 1px solid {FILET}; border-radius: 8px;
+    padding: 0 12px; font-size: 14px; selection-background-color: {BLEU}; selection-color: {SURFACE};
+}}
+QLineEdit[classe="champReglage"]:focus {{ border-color: {BLEU}; }}
+QLineEdit[classe="champReglage"]:disabled {{ background: {GRIS_50}; color: {TEXTE_4}; }}
+#cadreEssai {{ background: {GRIS_50}; border: 1px solid {FILET}; border-radius: 10px; }}
+#pointEssai {{ background: {GRIS_300}; border: none; border-radius: 4px; }}
+#pointEssai[etat="reussi"] {{ background: {VERT_VIF}; }}
+#pointEssai[etat="echec"] {{ background: {AMBRE}; }}
+QLabel[classe="resultatEssai"] {{ color: {TEXTE_2}; font-size: 13px; }}
+/* Écran « Texte » : le choix entre le glossaire seul et l'IA. Il n'est affiché que si l'IA est allumée. */
+#choixMoteur {{ background: {GRIS_100}; border: 1px solid {FILET}; border-radius: 8px; }}
+QPushButton[classe="segment"] {{
+    background: transparent; color: {TEXTE_3}; border: 1px solid transparent; border-radius: 6px;
+    padding: 0 12px; font-size: 13px; font-weight: 600;
+}}
+QPushButton[classe="segment"]:hover {{ color: {TEXTE}; }}
+QPushButton[classe="segment"]:checked {{ background: {SURFACE}; color: {BLEU}; border-color: {BLEU_200}; }}
+QPushButton[classe="segment"]:disabled {{ color: {TEXTE_4}; }}
+QPushButton[classe="segment"]:checked:disabled {{ color: {TEXTE_3}; border-color: {FILET}; }}
 
 /* ---------- Écran « Texte » : zones de texte ---------- */
 #zoneTexte {{

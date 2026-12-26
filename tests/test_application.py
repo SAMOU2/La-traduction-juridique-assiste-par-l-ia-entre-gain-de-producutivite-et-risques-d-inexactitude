@@ -156,8 +156,11 @@ REGLAGES_DE_LA_VERSION_0_6 = {
     "ia/modele": "google/gemma-4-31b-it",
     "ia/avertissement_lu": True,
 }
-#: Des réglages de l'application : ils doivent rester.
-AUTRES_REGLAGES = {"aide/adresse": "service@exemple.dz", "glossaire/chemin": "C:/glossaires/le-mien.csv"}
+#: Des réglages de l'application : ils doivent rester. Parmi eux, ceux de l'IA d'aujourd'hui (version 0.19), qui
+#: sont rangés sous un autre nom que ceux de la version 0.6.
+AUTRES_REGLAGES = {"aide/adresse": "service@exemple.dz", "glossaire/chemin": "C:/glossaires/le-mien.csv",
+                   "intelligence/active": "true", "intelligence/adresse": "https://service.example/v1",
+                   "intelligence/modele": "essai/modele-1", "intelligence/accord": "service.example"}
 
 
 def enregistres(fichier) -> dict:
@@ -209,6 +212,7 @@ def test_l_application_retire_les_reglages_de_l_ia_a_son_ouverture(request, regl
     qt = request.getfixturevalue("application")
     reglages.setValue("affichage/ecran_de_demarrage", False)
     reglages.setValue("aide/adresse", "service@exemple.dz")
+    reglages.setValue("intelligence/adresse", "https://service.example/v1")  # un réglage de l'IA d'aujourd'hui
     for nom, valeur in REGLAGES_DE_LA_VERSION_0_6.items():
         reglages.setValue(nom, valeur)
     reglages.sync()
@@ -221,6 +225,10 @@ def test_l_application_retire_les_reglages_de_l_ia_a_son_ouverture(request, regl
         # L'adresse du service informatique est gardée : l'écran « Paramètres » l'affiche.
         assert fenetre.page_parametres.champ_adresse.text() == "service@exemple.dz"
         assert avertissements == []
+        # L'IA d'aujourd'hui garde ses réglages. Ceux de la version 0.6 ne la rallument pas ; sa clé n'est pas reprise.
+        assert restes["intelligence/adresse"] == "https://service.example/v1"
+        assert fenetre.liaison.adresse == "https://service.example/v1"
+        assert not fenetre.liaison.active and fenetre.liaison.cle() == ""
     finally:
         fenetre.close()
         fenetre.deleteLater()
