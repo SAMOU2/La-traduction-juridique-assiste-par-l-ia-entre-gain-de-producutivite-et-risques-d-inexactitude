@@ -32,7 +32,10 @@ from ..glossaire import (
     Entree,
     Glossaire,
     definition_a_verifier,
+    equivalent_atteste,
     equivalents_a_verifier,
+    lieu_de_l_attestation,
+    lieux_abreges,
     source_de_l_equivalent,
     synonymes_a_verifier,
 )
@@ -44,6 +47,7 @@ from .composants import (
     DispositionColonnes,
     DispositionFluide,
     EtiquetteCourte,
+    MentionAttestee,
     Panneau,
     TermeAjuste,
     ZoneDefilante,
@@ -562,9 +566,12 @@ class ColonneDefinition(Colonne):
 class ColonneEquivalent(Colonne):
     """L'équivalent du terme dans la langue cible, et ses autres équivalents.
 
-    Au pied : la mention « À vérifier » quand le glossaire la porte sur l'équivalent, ou la source
-    qu'il cite pour lui ; puis le lien qui copie l'équivalent. La mention vaut aussi pour les autres
-    équivalents : elle s'écrit alors au pluriel (« équivalents d'exemple »).
+    Au pied : la mention « À vérifier » quand le glossaire la porte sur l'équivalent, la mention
+    « Attesté » avec le texte officiel et l'article quand l'équivalent y a été lu (version 0.18), ou la
+    source que le glossaire cite pour lui ; puis le lien qui copie l'équivalent. La mention « À vérifier »
+    vaut aussi pour les autres équivalents : elle s'écrit alors au pluriel (« équivalents d'exemple »).
+    L'attestation ne vaut que pour l'équivalent : le titre des autres équivalents dit qu'ils sont à vérifier
+    (« AUTRES · À VÉRIFIER »).
     """
 
     #: Infobulles de la mention « À vérifier » : pour l'équivalent seul, et quand d'autres équivalents le suivent.
@@ -572,6 +579,15 @@ class ColonneEquivalent(Colonne):
                    "vérifiez-le avant de l’employer.")
     EXPLICATION_AVEC_D_AUTRES = ("Ces équivalents ne sont repris d’aucun texte officiel ni d’aucun dictionnaire : "
                                  "vérifiez-les avant de les employer.")
+    #: Infobulle de la mention « Attesté » : le texte officiel et l'article, puis ce que la mention ne dit pas.
+    EXPLICATION_ATTESTE = "Le terme et cet équivalent se lisent dans le même passage d’un texte officiel : {}."
+    RESERVE_ATTESTE = ("C’est une indication, pas une preuve : un programme a rapproché le texte français et le "
+                       "texte arabe, personne ne l’a relu.")
+    #: Titre des autres équivalents, quand seul l'équivalent est attesté, et son infobulle.
+    TITRE_DES_AUTRES = "Autres · à vérifier"
+    TITRE_D_UN_AUTRE = "Autre · à vérifier"
+    EXPLICATION_DES_AUTRES = ("Seul l’équivalent écrit en grand est attesté. Les autres ne sont repris d’aucun texte "
+                              "officiel ni d’aucun dictionnaire : vérifiez-les avant de les employer.")
 
     def remplir(self, entree: Entree, source: str, cible: str) -> None:
         corps = self.disposition
@@ -593,10 +609,22 @@ class ColonneEquivalent(Colonne):
             label.setAlignment(centre)
             corps.addWidget(label)
         autres = entree.synonymes(cible)
+        atteste = equivalent_atteste(entree)
+        #: Le titre des autres équivalents (``None`` sans autre équivalent).
+        self.titre_des_autres: QLabel | None = None
         if autres:
-            # Sur une ligne : le titre, puis les autres équivalents.
+            # Sur une ligne : le titre, puis les autres équivalents. Sous un équivalent attesté, le titre dit que
+            # les autres ne le sont pas. Il est écrit en court (« Autres · à vérifier ») : il ne prend pas plus de
+            # place que « Autres équivalents », et la rangée ne passe pas plus tôt à la ligne dans une petite fenêtre.
             corps.addSpacing(10)
-            titre = capitales("Autre équivalent" if len(autres) == 1 else "Autres équivalents")
+            if atteste is None:
+                titre = capitales("Autre équivalent" if len(autres) == 1 else "Autres équivalents")
+            else:
+                titre = capitales(self.TITRE_D_UN_AUTRE if len(autres) == 1 else self.TITRE_DES_AUTRES)
+                titre.setAccessibleName("Autre équivalent, à vérifier" if len(autres) == 1
+                                        else "Autres équivalents, à vérifier")
+                titre.setToolTip(infobulle(self.EXPLICATION_DES_AUTRES))
+            self.titre_des_autres = titre
             titre.setFixedHeight(26)
             titre.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self._rangee_de_puces([titre, *(self._puce_d_equivalent(autre, cible) for autre in autres)], centre=True,
@@ -611,11 +639,18 @@ class ColonneEquivalent(Colonne):
         self.mention: QWidget | None = None
         #: La source que le glossaire cite pour l'équivalent (``None`` s'il n'en cite pas).
         self.source_de_l_equivalent: EtiquetteCourte | None = None
+        #: La mention « Attesté », quand l'équivalent a été lu dans un texte officiel (``None`` sinon).
+        self.attestation: MentionAttestee | None = None
         detail = equivalents_a_verifier(entree, cible)
         source_citee = source_de_l_equivalent(entree)
         if detail is not None:
             self.mention = mention_a_controler(self.EXPLICATION_AVEC_D_AUTRES if autres else self.EXPLICATION, detail)
             self.ligne_du_pied.addWidget(self.mention, 1)
+        elif atteste is not None:
+            lieu = lieu_de_l_attestation(atteste)
+            self.attestation = MentionAttestee(lieu, lieux_abreges(lieu), (
+                self.EXPLICATION_ATTESTE.format(atteste), self.RESERVE_ATTESTE))
+            self.ligne_du_pied.addWidget(self.attestation, 1)
         elif source_citee:
             self.source_de_l_equivalent = self._source_au_pied(source_citee)
         else:

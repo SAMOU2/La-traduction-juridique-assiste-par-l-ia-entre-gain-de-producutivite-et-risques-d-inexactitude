@@ -265,6 +265,37 @@ def mention_a_controler(explication: str = "", detail: str = "") -> QWidget:
     return mention
 
 
+class MentionAttestee(QWidget):
+    """La mention « Attesté » : une icône de document et le mot, en bleu, puis le texte officiel et l'article.
+
+    ``lieu`` (« Constitution, art. 34 ») suit en gris, dans l'étiquette ``self.lieu``. Quand la place manque,
+    une des ``formes_courtes`` le remplace (« Code…, art. 939 », puis « art. 939 ») : le numéro de l'article
+    reste lisible, et l'infobulle de l'étiquette donne le lieu entier. ``explications`` : les paragraphes de
+    l'infobulle de la mention.
+
+    Le bleu n'est ni l'ambre de « À vérifier » ni le vert d'une vérification : un équivalent attesté a été
+    rapproché d'un texte officiel par un programme, personne ne l'a relu.
+    """
+
+    def __init__(self, lieu: str, formes_courtes: Sequence[str] = (), explications: Sequence[str] = (),
+                 parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setFixedHeight(20)
+        ligne = QHBoxLayout(self)
+        ligne.setContentsMargins(0, 0, 0, 0)
+        ligne.setSpacing(5)
+        icone, mot = icone_fixe("document", theme.BLEU, 14, 1.6), etiquette("Attesté", "piedAtteste")
+        ligne.addWidget(icone)
+        ligne.addWidget(mot)
+        #: Le texte officiel et l'article, abrégés quand la place manque.
+        self.lieu = EtiquetteCourte("", "pied")
+        self.lieu.definir_texte(f"· {lieu}", *(f"· {forme}" for forme in formes_courtes))
+        ligne.addWidget(self.lieu, 1)
+        if explications:
+            for element in (self, icone, mot):
+                element.setToolTip(infobulle(*explications))
+
+
 def rond(nom_objet: str, diametre: int, nom_icone: str, couleur: str, taille_icone: int,
          epaisseur: float = 1.5) -> QLabel:
     """Icône au centre d'un disque (la couleur du disque est donnée par la feuille de style)."""

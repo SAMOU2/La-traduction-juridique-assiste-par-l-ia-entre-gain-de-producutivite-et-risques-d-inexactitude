@@ -288,6 +288,32 @@ def test_les_informations_d_un_terme_du_texte_sont_sur_sa_fiche(fenetre, page):
         "Définition de « acheteur »", "Définition de « vendeur »"]
 
 
+def test_un_equivalent_atteste_est_signale(fenetre, page, tmp_path):
+    """Version 0.18 : la case d'un terme attesté nomme le texte officiel et l'article ; sa fiche aussi."""
+    fichier = tmp_path / "attestes.csv"
+    fichier.write_text(
+        "terme_fr;terme_ar;source_equivalent;categorie_fr\n"
+        "cédant;محيل;attesté : Code d’essai, art. 7 — Journal officiel n° 1 du 2 janvier 2020;nom masculin\n"
+        "bail;إيجار;à vérifier (équivalent d’exemple);nom masculin\n"
+        "loyer;بدل الإيجار;Lexique d’essai, p. 12;nom masculin\n",
+        encoding="utf-8")
+    assert fenetre.charger_glossaire(fichier)
+
+    traduire(page, "Le cédant signe le bail et paie le loyer.")
+    cedant, bail, loyer = page.termes.cellules
+    # L'infobulle donne le texte et l'article, sans le numéro du Journal officiel : la fiche le donne.
+    assert (cedant.a_verifier, cedant.atteste) == (False, "Code d’essai, art. 7")
+    assert "Équivalent attesté : Code d’essai, art. 7." in cedant.toolTip() and "à vérifier" not in cedant.toolTip()
+    assert cedant.accessibleDescription() == "1 occurrence. Équivalent attesté"
+    assert (bail.a_verifier, bail.atteste) == (True, "") and "Équivalent à vérifier" in bail.toolTip()
+    # Une source écrite à la main n'est ni une mention ni une attestation : la case ne dit rien de plus.
+    assert (loyer.a_verifier, loyer.atteste) == (False, "") and loyer.accessibleDescription() == "1 occurrence"
+    # Sur la fiche, la mention est écrite au pied de l'équivalent.
+    cedant.click()
+    assert fenetre.mode == MODE_TERME and fenetre.page.entree.terme_fr == "cédant"
+    assert textes(fenetre.page.fiche.colonne_equivalent.pied) == ["Attesté", "· Code d’essai, art. 7"]
+
+
 def test_un_equivalent_a_verifier_est_signale(fenetre, page, tmp_path):
     """Un terme sans définition, donné comme « à vérifier » par le glossaire : sa case et sa fiche le disent."""
     fichier = tmp_path / "seuls.csv"
@@ -302,8 +328,10 @@ def test_un_equivalent_a_verifier_est_signale(fenetre, page, tmp_path):
     cedant, bail = page.termes.cellules
     assert cedant.a_verifier and "Équivalent à vérifier : il n’est repris d’aucune source citée." in cedant.toolTip()
     assert cedant.accessibleDescription() == "1 occurrence. Équivalent à vérifier"
+    assert cedant.atteste == "" and "attesté" not in cedant.toolTip()
     # Un terme sans définition et sans mention : le glossaire ne dit rien de lui.
     assert not bail.a_verifier and "vérifier" not in bail.toolTip()
+    assert bail.atteste == "" and "attesté" not in bail.toolTip()
     # Sur la fiche, la mention est écrite au pied de l'équivalent.
     cedant.click()
     assert fenetre.mode == MODE_TERME and fenetre.page.entree.terme_fr == "cédant"

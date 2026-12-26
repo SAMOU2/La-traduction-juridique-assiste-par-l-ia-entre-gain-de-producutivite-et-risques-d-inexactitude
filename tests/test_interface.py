@@ -616,6 +616,94 @@ def test_la_colonne_source_equivalent_porte_la_mention_de_l_equivalent(fenetre, 
     assert bords(puce)[2] == haut_de_la_mention + 2
 
 
+def test_un_equivalent_atteste_cite_le_texte_officiel(fenetre, application, tmp_path):
+    """Version 0.18 : la mention « Attesté », avec le texte officiel et l'article. Elle ne dit rien des synonymes."""
+    fenetre.charger_glossaire(ecrire(tmp_path / "attestes.csv", (
+        "terme_fr;terme_ar;source_equivalent;synonymes_fr;synonymes_ar\n"
+        "huissier de justice;محضر قضائي;attesté : Code d’essai sur la procédure civile et administrative, "
+        "art. 939 bis — article modifié ou ajouté par la loi n° 20-01, Journal officiel n° 1 du 2 janvier 2020;"
+        "huissier;"
+        "مفوض قضائي | عدل منفذ\n"
+        "vente;بيع;attesté : Constitution, art. 34 — Journal officiel n° 82 du 30 décembre 2020;;\n"
+        "testament;وصية;à vérifier (équivalent d’exemple);;\n"
+        "bail;إيجار;Lexique d’essai, p. 12;;\n")))
+    page = fenetre.page
+    details = page.details
+    colonne, synonymes = page.fiche.colonne_equivalent, details.colonne_synonymes
+    lieu_entier = "· Code d’essai sur la procédure civile et administrative, art. 939 bis"
+
+    # « huissier de justice » : au pied de l'équivalent, « Attesté », puis le texte et l'article. Ce n'est ni la
+    # mention « À vérifier », ni une source ordinaire ; le lien « Copier l'équivalent » reste à côté.
+    page.rechercher("huissier de justice")
+    application.processEvents()
+    assert colonne.mention is None and colonne.source_de_l_equivalent is None
+    assert colonne.attestation is not None and colonne.attestation.isVisible() and colonne.bouton_copier.isVisible()
+    assert textes(colonne.pied) == ["Attesté", lieu_entier]
+    # L'infobulle : la référence entière, jusqu'au numéro du Journal officiel, puis la réserve.
+    mot, = (label for label in colonne.pied.findChildren(QLabel) if label.text() == "Attesté")
+    assert mot.toolTip() == colonne.attestation.toolTip()
+    assert ("Le terme et cet équivalent se lisent dans le même passage d’un texte officiel : Code d’essai sur la "
+            "procédure civile et administrative, art. 939 bis — article modifié ou ajouté par la loi n° 20-01, "
+            "Journal officiel n° 1 du 2 janvier 2020.") in mot.toolTip()
+    assert "C’est une indication, pas une preuve" in mot.toolTip() and "personne ne l’a relu" in mot.toolTip()
+    # Le mot est écrit en bleu : ni l'ambre de « À vérifier », ni le vert d'une vérification.
+    assert mot.property("classe") == "piedAtteste"
+    assert f'QLabel[classe="piedAtteste"] {{ color: {theme.BLEU};' in theme.FEUILLE_DE_STYLE
+    assert theme.BLEU not in (theme.AMBRE, theme.VERT)
+    # Les deux autres équivalents ne sont pas attestés : leur titre le dit, et son infobulle l'explique.
+    # Le titre est court : il ne prend pas plus de place que « AUTRES ÉQUIVALENTS », titre d'une fiche à vérifier.
+    assert textes(colonne.corps)[-3:] == ["AUTRES · À VÉRIFIER", "مفوض قضائي", "عدل منفذ"]
+    titre = colonne.titre_des_autres
+    assert titre.text() == "AUTRES · À VÉRIFIER" and titre.accessibleName() == "Autres équivalents, à vérifier"
+    assert "Seul l’équivalent écrit en grand est attesté" in titre.toolTip()
+    mesure = titre.fontMetrics()
+    assert mesure.horizontalAdvance("AUTRES · À VÉRIFIER") <= mesure.horizontalAdvance("AUTRES ÉQUIVALENTS")
+    assert mesure.horizontalAdvance("AUTRE · À VÉRIFIER") <= mesure.horizontalAdvance("AUTRE ÉQUIVALENT")
+    # Le synonyme non plus : la mention « À vérifier » le précède, avec le détail « synonyme non attesté ».
+    details.choisir("synonymes")
+    application.processEvents()
+    assert textes(synonymes.corps) == ["À vérifier", "· synonyme non attesté", "huissier"]
+    assert synonymes.mention is not None and synonymes.mention.isVisible()
+
+    # Quand la place manque, le nom du texte est abrégé et le numéro de l'article reste ; l'infobulle de
+    # l'étiquette donne alors le lieu entier.
+    lieu = colonne.attestation.lieu
+    fenetre.resize(900, 600)
+    application.processEvents()
+    assert lieu.texte_complet() == lieu_entier and lieu.text() != lieu_entier
+    assert lieu.text() in ("· Code d’essai sur la procédure civile…, art. 939 bis",
+                           "· Code d’essai sur la procédure…, art. 939 bis", "· Code d’essai…, art. 939 bis",
+                           "· Code…, art. 939 bis", "· art. 939 bis")
+    assert "Code d’essai sur la procédure civile et administrative, art. 939 bis" in lieu.toolTip()
+    fenetre.resize(1440, 860)
+    application.processEvents()
+
+    # De l'arabe vers le français : la même attestation. « huissier » devient l'autre équivalent, à vérifier, et
+    # les deux synonymes arabes portent la mention, au pluriel.
+    page.rechercher("محضر قضائي")
+    application.processEvents()
+    assert page.source == AR and details.detail == "synonymes"
+    assert textes(colonne.pied) == ["Attesté", lieu_entier]
+    assert textes(colonne.corps)[-2:] == ["AUTRE · À VÉRIFIER", "huissier"]
+    assert colonne.titre_des_autres.accessibleName() == "Autre équivalent, à vérifier"
+    assert textes(synonymes.corps) == ["À vérifier", "· synonymes non attestés", "مفوض قضائي", "عدل منفذ"]
+
+    # « vente » : ni autre équivalent, ni synonyme. Le lieu est court : il s'affiche en entier, sans infobulle
+    # à lui (celle de la mention s'affiche à sa place).
+    page.rechercher("vente")
+    application.processEvents()
+    assert page.source == FR and textes(colonne.pied) == ["Attesté", "· Constitution, art. 34"]
+    assert colonne.attestation.lieu.text() == "· Constitution, art. 34" and colonne.attestation.lieu.toolTip() == ""
+    assert colonne.titre_des_autres is None and details.etats()["synonymes"] == (False, 0)
+    # Les autres entrées ne changent pas : la mention « À vérifier », ou la source que le glossaire cite.
+    page.rechercher("testament")
+    application.processEvents()
+    assert colonne.attestation is None and textes(colonne.pied) == ["À vérifier", "· équivalent d’exemple"]
+    page.rechercher("bail")
+    application.processEvents()
+    assert colonne.attestation is None and textes(colonne.pied) == ["Source :", "Lexique d’essai, p. 12"]
+
+
 def test_une_phrase_d_exemple_a_verifier_est_signalee(fenetre, application, tmp_path):
     """Contextualisation : la mention « À vérifier » précède une phrase que le glossaire ne reprend d'aucun texte."""
     fenetre.charger_glossaire(ecrire(tmp_path / "exemples.csv", (

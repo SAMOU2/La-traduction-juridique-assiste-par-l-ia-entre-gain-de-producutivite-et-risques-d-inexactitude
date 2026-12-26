@@ -40,6 +40,10 @@ TERMES_SEULS_AVEC_EXEMPLE = 4000
 #: Termes seuls qui ont leur définition, dans les deux langues. Version 0.13 : tous, c'est-à-dire le vocabulaire
 #: général (noms, adjectifs, verbes et locutions : 928), puis les treize domaines du droit (3 072).
 TERMES_SEULS_AVEC_DEFINITION = 4000
+#: Nombre d'équivalents attestés dans un texte officiel (version 0.18) : le terme et son équivalent se lisent dans
+#: le même passage. Les autres portent la mention « à vérifier ». Ce nombre change quand un texte officiel est
+#: ajouté, ou quand un terme est corrigé (``outils/glossaire/attester.py``).
+EQUIVALENTS_ATTESTES = 946
 #: Petit glossaire réservé aux tests : 40 entrées de droit civil. La plupart des tests l'utilisent,
 #: pour que leurs résultats ne changent pas quand le glossaire fourni est enrichi ou remplacé.
 GLOSSAIRE_D_ESSAI = RACINE / "tests" / "donnees" / "glossaire_essai.csv"

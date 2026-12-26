@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import difflib
 import io
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -115,6 +116,49 @@ def mention_a_verifier(source: str) -> str | None:
     return source[len(_A_VERIFIER):].strip(" :·,;-–—()")
 
 
+#: Premier mot de la source d'un équivalent « attesté » (à partir de la version 0.18) : il a été lu, avec le terme,
+#: dans le même passage d'un texte officiel publié dans les deux langues. La suite nomme le texte et l'article :
+#: « attesté : Constitution, art. 34 — Journal officiel n° 82 du 30 décembre 2020 ». Dans le glossaire fourni,
+#: cette source est écrite par ``outils/glossaire/attester.py`` : personne n'a relu le rapprochement.
+_ATTESTE = "atteste"
+
+
+def mention_attestee(source: str) -> str | None:
+    """Ce qui suit « attesté » dans une source : le texte officiel et l'article ; ``None`` pour une autre source.
+
+    « attesté : Constitution, art. 34 — Journal officiel n° 82 du 30 décembre 2020 » rend « Constitution,
+    art. 34 — Journal officiel n° 82 du 30 décembre 2020 ». Le mot doit être entier : « attestée par… » ou
+    « attestation de… » sont des sources écrites à la main, affichées telles quelles.
+    """
+    # Sous sa forme composée, « attesté » compte autant de lettres que la clé « atteste ».
+    source = unicodedata.normalize("NFC", source).strip()
+    cle = cle_souple(source)
+    if not cle.startswith(_ATTESTE) or cle[len(_ATTESTE):len(_ATTESTE) + 1].isalnum():
+        return None
+    return source[len(_ATTESTE):].strip(" :·,;-–—()")
+
+
+def lieu_de_l_attestation(detail: str) -> str:
+    """Le début d'une attestation, jusqu'au tiret long : le texte officiel et l'article (« Constitution, art. 34 »)."""
+    return detail.split(" — ", 1)[0].strip()
+
+
+def lieux_abreges(lieu: str) -> list[str]:
+    """Des formes plus courtes du lieu d'une attestation, de la plus longue à la plus courte.
+
+    « Code de procédure civile et administrative, art. 939 » donne « Code de procédure civile…, art. 939 »,
+    « Code de procédure…, art. 939 », « Code…, art. 939 », puis « art. 939 » : quand la place manque, le nom du
+    texte est abrégé et le numéro de l'article reste lisible. Le nom n'est pas coupé après un petit mot
+    (« et », « de », « n° »). Sans « art. » dans le lieu, il n'y a pas de forme courte.
+    """
+    nom, separateur, article = lieu.rpartition(", art. ")
+    if not separateur:
+        return []
+    mots = nom.split()
+    return [f"{' '.join(mots[:nombre])}…, art. {article}" for nombre in range(len(mots) - 1, 0, -1)
+            if len(mots[nombre - 1]) > 3] + [f"art. {article}"]
+
+
 #: Détail d'une mention « à vérifier » qui porte à la fois sur l'équivalent et sur la définition :
 #: « équivalent et définition d'exemple ». Chaque champ de l'écran en affiche sa part.
 _DEUX_MENTIONS = regex.compile(r"(?P<equivalent>[ée]quivalent)\s+et\s+(?P<definition>d[ée]finition)\s+(?P<suite>.+)",
@@ -155,13 +199,26 @@ def equivalent_a_verifier(entree: Entree) -> str | None:
     return partage[0] if partage is not None else None
 
 
+def equivalent_atteste(entree: Entree) -> str | None:
+    """Le texte officiel et l'article où l'équivalent d'une entrée est attesté ; ``None`` s'il ne l'est pas.
+
+    C'est ce qui suit « attesté » dans la colonne « source_equivalent » (voir ``mention_attestee``).
+    L'attestation ne vaut que pour le terme et son équivalent : les autres équivalents et les synonymes
+    restent à vérifier (voir ``synonymes_a_verifier``).
+    """
+    return mention_attestee(entree.source_equivalent) if entree.source_equivalent else None
+
+
 def source_de_l_equivalent(entree: Entree) -> str:
     """La source que le glossaire cite pour l'équivalent (colonne « source_equivalent ») ; vide sans source.
 
-    Une mention « à vérifier » n'est pas une source : elle n'est pas rendue ici.
+    Une mention « à vérifier » n'est pas une source, une attestation non plus (voir ``equivalent_atteste``) :
+    elles ne sont pas rendues ici.
     """
     source = entree.source_equivalent
-    return source if source and mention_a_verifier(source) is None else ""
+    if not source or mention_a_verifier(source) is not None or mention_attestee(source) is not None:
+        return ""
+    return source
 
 
 #: Premier mot d'un détail qui nomme l'équivalent : « équivalent d'exemple », « Equivalents à relire ».
@@ -201,11 +258,18 @@ def synonymes_a_verifier(entree: Entree, langue: str) -> str | None:
     ou « synonyme d'exemple » quand l'entrée n'a qu'un synonyme dans cette langue. Il est vide quand le
     détail de l'équivalent ne commence pas par « équivalent ». Sans synonyme dans cette langue, il n'y a
     rien à signaler.
+
+    Quand l'équivalent est attesté, les synonymes ne le sont pas : l'attestation ne porte que sur le terme
+    et son équivalent. Le détail est alors « synonyme non attesté » ou « synonymes non attestés ».
     """
     detail = equivalent_a_verifier(entree)
     synonymes = entree.synonymes(langue)
-    if detail is None or not synonymes:
+    if not synonymes:
         return None
+    if detail is None:
+        if equivalent_atteste(entree) is None:
+            return None
+        return "synonyme non attesté" if len(synonymes) == 1 else "synonymes non attestés"
     return _detail_pour(detail, "synonyme" if len(synonymes) == 1 else "synonymes") or ""
 
 

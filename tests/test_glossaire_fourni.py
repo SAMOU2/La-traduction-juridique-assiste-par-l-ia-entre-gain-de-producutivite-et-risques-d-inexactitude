@@ -15,14 +15,18 @@ dernière est faite dans la version 0.14, et chaque terme seul a sa phrase. Depu
 seul a aussi sa définition, dans les deux langues, et des synonymes quand il en existe : le vocabulaire général,
 puis les treize domaines du droit. La version 0.15 complète les synonymes des 1 000 entrées complètes. La
 version 0.16 écrit la mention « à vérifier » de l'équivalent dans une colonne à elle, « source_equivalent », pour
-les 5 000 entrées : jusque-là, seuls les termes seuls la portaient.
+les 5 000 entrées : jusque-là, seuls les termes seuls la portaient. La version 0.18 remplace cette mention par
+« attesté », suivi du texte officiel et de l'article, pour les équivalents lus dans un texte officiel publié dans
+les deux langues (``outils/glossaire/attester.py``) : le nombre attendu est écrit dans ``conftest.py``.
 """
 
 from collections import Counter
 
 import pytest
+import regex
 from conftest import (
     ENTREES_COMPLETES,
+    EQUIVALENTS_ATTESTES,
     GLOSSAIRE_FOURNI,
     NOMBRE_D_ENTREES,
     TERMES_SEULS_AVEC_DEFINITION,
@@ -33,7 +37,9 @@ from traducteur.glossaire import (
     COLONNES,
     definition_a_verifier,
     equivalent_a_verifier,
+    equivalent_atteste,
     equivalents_a_verifier,
+    lieu_de_l_attestation,
     mention_a_verifier,
     source_de_l_equivalent,
     synonymes_a_verifier,
@@ -103,8 +109,10 @@ def test_chaque_entree_est_complete(glossaire_fourni):
         assert not contient_arabe(entree.definition_fr), nom
         assert entree.source_definition and entree.ressources, nom
         # Depuis la version 0.16, l'équivalent d'une entrée complète porte la mention « à vérifier », comme celui
-        # d'un terme seul. Sa définition a sa propre mention, ou sa source.
-        assert equivalent_a_verifier(entree) == "équivalent d’exemple", nom
+        # d'un terme seul. Depuis la version 0.18, il porte à la place le texte officiel où il est attesté, quand
+        # il y en a un. Sa définition a sa propre mention, ou sa source.
+        a_verifier = equivalent_a_verifier(entree) == "équivalent d’exemple"
+        assert a_verifier != (equivalent_atteste(entree) is not None), nom
         assert definition_a_verifier(entree) in (None, "définition d’exemple"), nom
         assert entree.pluriel_fr or not entree.pluriel_ar, nom  # un pluriel arabe a son pluriel français
         assert entree.contextes, nom  # chaque entrée a sa phrase d'exemple
@@ -134,11 +142,12 @@ def test_les_termes_seuls(glossaire_fourni):
         assert entree.terme_fr and not contient_arabe(entree.terme_fr) and contient_arabe(entree.terme_ar), nom
         assert entree.categorie_fr in NOMS | AUTRES_MOTS and contient_arabe(entree.categorie_ar), nom
         assert entree.domaines and entree.ressources, nom
-        # L'équivalent porte toujours la mention « à vérifier » : la fiche l'affiche à son pied. Quand le terme a
-        # sa définition (dans les deux langues, ou pas du tout), elle a sa propre mention, dans la colonne
-        # « source_definition ». Avant la version 0.16, cette colonne portait les deux mentions : « à vérifier
-        # (équivalent et définition d'exemple) ».
-        assert equivalent_a_verifier(entree) == "équivalent d’exemple", nom
+        # L'équivalent porte la mention « à vérifier », ou le texte officiel où il est attesté (version 0.18) : la
+        # fiche l'affiche à son pied. Quand le terme a sa définition (dans les deux langues, ou pas du tout), elle
+        # a sa propre mention, dans la colonne « source_definition ». Avant la version 0.16, cette colonne portait
+        # les deux mentions : « à vérifier (équivalent et définition d'exemple) ».
+        a_verifier = equivalent_a_verifier(entree) == "équivalent d’exemple"
+        assert a_verifier != (equivalent_atteste(entree) is not None), nom
         assert bool(entree.definition_fr) == bool(entree.definition_ar), nom
         if entree.definition_fr:
             assert contient_arabe(entree.definition_ar) and not contient_arabe(entree.definition_fr), nom
@@ -170,26 +179,50 @@ def test_les_termes_seuls(glossaire_fourni):
     assert sum(1 for entree in seuls if entree.definition_fr) == len(seuls) == TERMES_SEULS_AVEC_DEFINITION
 
 
-def test_chaque_equivalent_est_a_verifier(glossaire_fourni):
-    """Version 0.16 : la colonne « source_equivalent » porte la mention « à vérifier » des 5 000 entrées.
+#: La source d'un équivalent attesté : le texte officiel, l'article, puis le numéro du Journal officiel et sa date.
+SOURCE_ATTESTEE = regex.compile(
+    r"attesté : (?:Constitution|Code [^,]+|Loi (?:organique )?n° \d\d-\d\d [^,]+), art\. \d+(?: (?:bis|ter))?(?: \d+)?"
+    r" — (?:article modifié ou ajouté par la loi (?:organique )?n° \d\d-\d\d, )?"
+    r"Journal officiel n° \d+ du \d+ \p{L}+ 20\d\d")
 
-    Aucun équivalent du glossaire fourni n'est repris d'une source citée : la mention s'affiche sous chacun.
-    Elle vaut pour les autres équivalents (elle s'écrit alors au pluriel) et pour les synonymes. Les mentions
-    des définitions ne changent pas : sept définitions citent le Code civil, les autres sont à vérifier.
+
+def test_chaque_equivalent_est_a_verifier_ou_atteste(glossaire_fourni):
+    """La colonne « source_equivalent » porte la mention « à vérifier » (version 0.16) ou une attestation (0.18).
+
+    Aucun équivalent du glossaire fourni n'est repris d'une source écrite à la main. La mention « à vérifier »
+    s'affiche sous quatre équivalents sur cinq : elle vaut pour les autres équivalents (elle s'écrit alors au
+    pluriel) et pour les synonymes. Les autres équivalents sont attestés : la colonne nomme le texte officiel et
+    l'article où le terme et son équivalent se lisent ; leurs autres équivalents et leurs synonymes ne le sont pas.
+    Les mentions des définitions ne changent pas : sept définitions citent le Code civil, les autres sont à
+    vérifier.
     """
     assert glossaire_fourni.colonnes[:3] == ["terme_fr", "terme_ar", "source_equivalent"]
     avec_d_autres_equivalents = avec_des_synonymes = 0
+    attestes = []
     for entree in glossaire_fourni.entrees:
         nom = f"n° {entree.numero} : {entree.terme_fr}"
-        assert entree.source_equivalent == "à vérifier (équivalent d’exemple)", nom
-        assert equivalent_a_verifier(entree) == "équivalent d’exemple" and source_de_l_equivalent(entree) == "", nom
+        assert source_de_l_equivalent(entree) == "", nom
+        atteste = equivalent_atteste(entree)
+        if atteste is None:
+            assert entree.source_equivalent == "à vérifier (équivalent d’exemple)", nom
+            assert equivalent_a_verifier(entree) == "équivalent d’exemple", nom
+        else:
+            attestes.append(entree)
+            assert SOURCE_ATTESTEE.fullmatch(entree.source_equivalent), (nom, entree.source_equivalent)
+            assert entree.source_equivalent == f"attesté : {atteste}" and equivalent_a_verifier(entree) is None, nom
+            assert " — " not in lieu_de_l_attestation(atteste) and ", art. " in lieu_de_l_attestation(atteste), nom
         for langue in (FR, AR):
             # Dans chaque sens de traduction : les synonymes de la langue cible sont les « autres équivalents ».
             synonymes = len(entree.synonymes(langue))
-            assert equivalents_a_verifier(entree, langue) == (
-                "équivalents d’exemple" if synonymes else "équivalent d’exemple"), nom
-            assert synonymes_a_verifier(entree, langue) == (
-                None, "synonyme d’exemple", "synonymes d’exemple")[min(synonymes, 2)], nom
+            if atteste is None:
+                assert equivalents_a_verifier(entree, langue) == (
+                    "équivalents d’exemple" if synonymes else "équivalent d’exemple"), nom
+                assert synonymes_a_verifier(entree, langue) == (
+                    None, "synonyme d’exemple", "synonymes d’exemple")[min(synonymes, 2)], nom
+            else:
+                assert equivalents_a_verifier(entree, langue) is None, nom
+                assert synonymes_a_verifier(entree, langue) == (
+                    None, "synonyme non attesté", "synonymes non attestés")[min(synonymes, 2)], nom
         avec_d_autres_equivalents += bool(entree.synonymes_ar)
         avec_des_synonymes += bool(entree.synonymes_fr)
     completes = glossaire_fourni.entrees[:ENTREES_COMPLETES]
@@ -198,6 +231,16 @@ def test_chaque_equivalent_est_a_verifier(glossaire_fourni):
     assert sum(1 for entree in completes if entree.synonymes_ar) == 358
     assert sum(1 for entree in completes if entree.synonymes_fr) == 223
     assert (avec_d_autres_equivalents, avec_des_synonymes) == (358 + 296, 223 + 546)
+    # Les équivalents attestés : 391 entrées complètes et 555 termes seuls. Du français vers l'arabe, 213 ont
+    # d'autres équivalents, qui restent à vérifier, et 199 ont des synonymes, qui le restent aussi.
+    assert len(attestes) == EQUIVALENTS_ATTESTES == 391 + 555
+    assert sum(1 for entree in attestes if entree.numero <= ENTREES_COMPLETES) == 391
+    assert sum(1 for entree in attestes if entree.synonymes_ar) == 213
+    assert sum(1 for entree in attestes if entree.synonymes_fr) == 199
+    # Chaque terme attesté cite un des quatorze textes lus ; quatre sur dix citent la Constitution.
+    textes_cites = Counter(lieu_de_l_attestation(equivalent_atteste(entree)).rsplit(", art. ", 1)[0]
+                           for entree in attestes)
+    assert len(textes_cites) == 14 and textes_cites.most_common(1) == [("Constitution", 384)]
     sources = Counter(entree.source_definition for entree in glossaire_fourni.entrees)
     assert sources["à vérifier (définition d’exemple)"] == NOMBRE_D_ENTREES - 7 and len(sources) == 6
     assert all(mention_a_verifier(source) is None for source in sources if not source.startswith("à vérifier"))
@@ -556,12 +599,15 @@ def test_ecran_terme_avec_le_glossaire_fourni(fenetre_fournie, application, aver
 
     page = fenetre_fournie.page
     details = page.details
-    # Les termes proposés à l'accueil sont pris à intervalles réguliers dans tout le glossaire : chaque entrée
-    # a sa définition, et tous les équivalents sont à vérifier (avant la version 0.16, ceux des entrées
-    # complètes ne portaient pas la mention : les cinq termes étaient pris parmi elles).
+    # Les termes proposés à l'accueil sont pris à intervalles réguliers parmi les entrées dont l'équivalent n'est
+    # pas « à vérifier » : depuis la version 0.18, ce sont les équivalents attestés dans un texte officiel. (Dans
+    # les versions 0.16 et 0.17, tous les équivalents étaient à vérifier : les cinq termes étaient pris dans
+    # tout le glossaire.)
     assert len(page.accueil.puces) == 5
-    assert [entree.numero for entree in page._exemples()] == [1, 1001, 2001, 3001, 4001]
-    assert [puce.text() for puce in page.accueil.puces] == [entree.terme_fr for entree in page._exemples()]
+    assert [entree.numero for entree in page._exemples()] == [1, 290, 963, 1623, 3194]
+    assert all(equivalent_atteste(entree) is not None for entree in page._exemples())
+    assert [puce.text() for puce in page.accueil.puces] == [entree.terme_fr for entree in page._exemples()] == [
+        "contrat", "mémoire", "convention internationale", "démissionner", "emblème national"]
     page.rechercher("contrat")
     expressions = EXPRESSIONS_AVEC_CONTRAT
     assert page.barre.texte_du_resume() == f"1 terme · {expressions} expressions"
@@ -634,43 +680,104 @@ def test_les_mentions_d_une_entree_complete_avec_le_glossaire_fourni(fenetre_fou
         mots = next(label for label in colonne.corps.findChildren(QLabel) if label.text() == "À vérifier")
         return mots.parentWidget().mapTo(details, QPoint(0, 0)).y()
 
-    page.rechercher("huissier")
+    page.rechercher("préjudice corporel")  # un synonyme : la fiche ouverte est celle de « dommage corporel »
     application.processEvents()
     entree = page.entree
-    assert (entree.numero, entree.terme_fr, entree.terme_ar) == (261, "huissier de justice", "محضر قضائي")
-    assert entree.numero <= ENTREES_COMPLETES
-    assert (entree.synonymes_fr, entree.synonymes_ar) == (["huissier"], ["مفوض قضائي", "عدل منفذ"])
+    assert (entree.numero, entree.terme_fr, entree.terme_ar) == (491, "dommage corporel", "ضرر جسماني")
+    assert entree.numero <= ENTREES_COMPLETES and equivalent_atteste(entree) is None
+    assert (entree.synonymes_fr, entree.synonymes_ar) == (["préjudice corporel"], ["ضرر جسدي", "ضرر بدني"])
     # Sous l'équivalent et ses deux autres équivalents : la mention, au pluriel. Avant la version 0.16, rien
     # n'était écrit ici pour une entrée complète.
     equivalent = page.fiche.colonne_equivalent
-    assert textes(equivalent.corps)[-3:] == ["AUTRES ÉQUIVALENTS", "مفوض قضائي", "عدل منفذ"]
-    assert equivalent.mention is not None and equivalent.mention.isVisible()
+    assert textes(equivalent.corps)[-3:] == ["AUTRES ÉQUIVALENTS", "ضرر جسدي", "ضرر بدني"]
+    assert equivalent.mention is not None and equivalent.mention.isVisible() and equivalent.attestation is None
     assert textes(equivalent.pied) == ["À vérifier", "· équivalents d’exemple"]
-    # Dans le cercle « Synonymes » : la mention au-dessus de la puce « huissier », à la hauteur de la mention
-    # d'une phrase d'exemple.
+    # Dans le cercle « Synonymes » : la mention au-dessus de la puce « préjudice corporel », à la hauteur de la
+    # mention d'une phrase d'exemple.
     details.choisir("synonymes")
     application.processEvents()
-    assert textes(details.colonne_synonymes.corps) == ["À vérifier", "· synonyme d’exemple", "huissier"]
+    assert textes(details.colonne_synonymes.corps) == ["À vérifier", "· synonyme d’exemple", "préjudice corporel"]
     hauteur = haut_de_la_mention(details.colonne_synonymes)
     details.choisir("contexte")
     application.processEvents()
     assert details.colonne_contexte.emplois[0].a_verifier
     assert haut_de_la_mention(details.colonne_contexte) == hauteur
-    # « contrat » : sa définition cite le Code civil ; son équivalent, lui, reste à vérifier.
+
+
+def test_un_equivalent_atteste_avec_le_glossaire_fourni(fenetre_fournie, application):
+    """Version 0.18 : la fiche d'un terme attesté cite le texte officiel et l'article, au pied de l'équivalent."""
+    page = fenetre_fournie.page
+    details = page.details
+    equivalent = page.fiche.colonne_equivalent
+
+    def infobulle_de(texte: str) -> str:
+        """L'infobulle de l'étiquette qui porte ce texte, dans la colonne « équivalent » ou à son pied."""
+        etiquette, = (label for partie in (equivalent.corps, equivalent.pied)
+                      for label in partie.findChildren(QLabel) if label.text() == texte)
+        return etiquette.toolTip()
+
+    # « huissier de justice », trouvé par son synonyme : attesté dans le Code de procédure civile et administrative.
+    page.rechercher("huissier")
+    application.processEvents()
+    entree = page.entree
+    assert (entree.numero, entree.terme_fr, entree.terme_ar) == (261, "huissier de justice", "محضر قضائي")
+    assert (entree.synonymes_fr, entree.synonymes_ar) == (["huissier"], ["مفوض قضائي", "عدل منفذ"])
+    assert entree.source_equivalent == (
+        "attesté : Code de procédure civile et administrative, art. 939 — article modifié ou ajouté par la loi "
+        "n° 22-13, Journal officiel n° 48 du 17 juillet 2022")
+    # Au pied de l'équivalent : « Attesté », le texte et l'article. La mention « À vérifier » n'y est plus.
+    assert equivalent.mention is None and equivalent.source_de_l_equivalent is None
+    assert equivalent.attestation is not None and equivalent.attestation.isVisible()
+    assert textes(equivalent.pied) == ["Attesté", "· Code de procédure civile et administrative, art. 939"]
+    assert equivalent.bouton_copier.isVisible()
+    # L'infobulle donne la référence entière, et dit ce que la mention ne prouve pas.
+    assert ("art. 939 — article modifié ou ajouté par la loi n° 22-13, Journal officiel n° 48 du 17 juillet 2022."
+            in infobulle_de("Attesté"))
+    assert "pas une preuve" in infobulle_de("Attesté") and "personne ne l’a relu" in infobulle_de("Attesté")
+    # Les deux autres équivalents ne sont pas attestés : leur titre le dit.
+    assert textes(equivalent.corps)[-3:] == ["AUTRES · À VÉRIFIER", "مفوض قضائي", "عدل منفذ"]
+    assert "Seul l’équivalent écrit en grand est attesté" in infobulle_de("AUTRES · À VÉRIFIER")
+    # Le synonyme non plus : il garde la mention « À vérifier », avec un autre détail.
+    details.choisir("synonymes")
+    application.processEvents()
+    assert textes(details.colonne_synonymes.corps) == ["À vérifier", "· synonyme non attesté", "huissier"]
+
+    # « contrat » : son équivalent est attesté dans la loi sur les marchés publics ; sa définition cite le Code
+    # civil ; son autre équivalent et ses deux synonymes restent à vérifier.
     page.rechercher("contrat")
     application.processEvents()
     assert page.entree.numero == 1 and page.entree.synonymes_ar == ["اتفاق"]
-    assert textes(equivalent.pied) == ["À vérifier", "· équivalents d’exemple"]
+    assert textes(equivalent.pied) == ["Attesté", "· Loi n° 23-12 sur les marchés publics, art. 31"]
+    assert "AUTRE · À VÉRIFIER" in textes(equivalent.corps)
+    assert textes(details.colonne_synonymes.corps)[:2] == ["À vérifier", "· synonymes non attestés"]
+    assert page.entree.synonymes_fr == ["convention", "accord"]
     details.choisir("definition")
     assert textes(details.colonne_definition.pied) == ["Source :", "Code civil, art. 54"]
-    details.choisir("synonymes")
+    # « loi organique » : ni autre équivalent, ni synonyme. Seule la mention du pied est écrite.
+    page.rechercher("loi organique")
     application.processEvents()
-    assert textes(details.colonne_synonymes.corps)[:2] == ["À vérifier", "· synonymes d’exemple"]
-    assert page.entree.synonymes_fr == ["convention", "accord"]
+    assert textes(equivalent.pied) == ["Attesté", "· Loi organique n° 22-10 sur l’organisation judiciaire, art. 1"]
+    assert equivalent.titre_des_autres is None and details.etats()["synonymes"] == (False, 0)
+    # De l'arabe vers le français, la même attestation : elle porte sur le couple, pas sur un sens de traduction.
+    page.rechercher("محضر قضائي")
+    application.processEvents()
+    assert page.source == AR and page.entree.numero == 261
+    assert textes(equivalent.pied) == ["Attesté", "· Code de procédure civile et administrative, art. 939"]
+    assert textes(equivalent.corps)[-2:] == ["AUTRE · À VÉRIFIER", "huissier"]
+
+    # Fenêtre étroite : le nom du texte est abrégé, le numéro de l'article reste lisible, et l'infobulle de
+    # l'étiquette donne le lieu entier.
+    lieu = equivalent.attestation.lieu
+    assert lieu.texte_complet() == "· Code de procédure civile et administrative, art. 939"
+    fenetre_fournie.resize(900, 600)
+    application.processEvents()
+    assert lieu.text() in ("· Code de procédure civile…, art. 939", "· Code de procédure…, art. 939",
+                           "· Code…, art. 939", "· art. 939")
+    assert "Code de procédure civile et administrative, art. 939" in lieu.toolTip()
 
 
 def test_la_fiche_d_un_terme_seul_avec_le_glossaire_fourni(fenetre_fournie, application):
-    """Un des 4 000 termes seuls : la fiche donne l'équivalent, « à vérifier » ; le menu donne le reste."""
+    """Un des 4 000 termes seuls : la fiche donne l'équivalent, attesté ou « à vérifier » ; le menu donne le reste."""
     page = fenetre_fournie.page
     details = page.details
     page.rechercher("protege")  # saisi sans accent
@@ -678,11 +785,13 @@ def test_la_fiche_d_un_terme_seul_avec_le_glossaire_fourni(fenetre_fournie, appl
     entree = page.entree
     assert entree.terme_fr == "protégé" and entree.numero > ENTREES_COMPLETES
     assert entree.definition_fr and entree.definition_ar and len(entree.contextes) == 1
-    # La fiche : le terme, son équivalent et, au pied de l'équivalent, la mention « À vérifier ».
+    # La fiche : le terme, son équivalent et, au pied de l'équivalent, sa mention. Depuis la version 0.18,
+    # « protégé = محمي » est attesté : l'article 71 de la Constitution écrit « protégés » et « محمية ».
     assert textes(page.fiche.colonne_terme.corps)[:2] == ["FRANÇAIS · SOURCE", "protégé"]
     assert page.fiche.colonne_equivalent.terme.terme == entree.terme_ar
-    # L'arabe « مصون » est donné à côté de l'équivalent : la mention s'écrit au pluriel, elle vaut pour les deux.
-    assert textes(page.fiche.colonne_equivalent.pied) == ["À vérifier", "· équivalents d’exemple"]
+    assert textes(page.fiche.colonne_equivalent.pied) == ["Attesté", "· Constitution, art. 71"]
+    # L'arabe « مصون » est donné à côté de l'équivalent : il n'est pas attesté, son titre le dit.
+    assert textes(page.fiche.colonne_equivalent.corps)[-2:] == ["AUTRE · À VÉRIFIER", "مصون"]
     # Depuis la version 0.13, le terme a sa définition : le cercle « Définition » est coloré, et la définition
     # s'affiche dans les deux langues. Au pied, la mention « À vérifier » dit que c'est une définition d'exemple.
     etats = details.etats()
@@ -693,10 +802,11 @@ def test_la_fiche_d_un_terme_seul_avec_le_glossaire_fourni(fenetre_fournie, appl
     assert textes(details.colonne_definition.pied) == ["À vérifier", "· définition d’exemple"]
     # Ses synonymes : deux en français ; l'arabe « مصون » est donné à côté de l'équivalent. « préservé » n'a pas
     # d'entrée : sa puce est grise. « sauvegardé » s'écrit, aux accents près, comme le nom « sauvegarde » : sa
-    # puce est bleue, et un clic ouvre cette entrée. Au-dessus des puces, la mention « À vérifier » (version 0.16).
+    # puce est bleue, et un clic ouvre cette entrée. Au-dessus des puces, la mention « À vérifier » (version 0.16) :
+    # les synonymes d'un terme attesté ne sont pas attestés (version 0.18).
     assert etats["synonymes"] == (True, 2) and entree.synonymes_fr == ["préservé", "sauvegardé"]
     details.roue.boutons["synonymes"].click()
-    assert textes(details.colonne_synonymes.corps) == ["À vérifier", "· synonymes d’exemple", "préservé"]
+    assert textes(details.colonne_synonymes.corps) == ["À vérifier", "· synonymes non attestés", "préservé"]
     assert puces(details.colonne_synonymes.corps) == ["sauvegardé"]
     assert "مصون" in textes(page.fiche.colonne_equivalent.corps)
     # Chaque terme seul a sa définition, y compris les noms des domaines du droit. Un nom se trouve aussi par son
@@ -769,9 +879,16 @@ def test_ecran_texte_avec_le_glossaire_fourni(fenetre_fournie, application):
     assert [case.entree for case in cases] == [terme.entree for terme in traduction.termes]
     assert cases[0].text() == "contrat — عقد"
     # Ces treize termes sont des entrées complètes. Depuis la version 0.16, leur équivalent est signalé « à
-    # vérifier », comme celui d'un terme seul : l'infobulle de chaque case le dit.
-    assert all(case.a_verifier for case in cases)
-    assert all("Équivalent à vérifier : il n’est repris d’aucune source citée." in case.toolTip() for case in cases)
+    # vérifier », comme celui d'un terme seul. Depuis la version 0.18, neuf d'entre eux sont attestés : l'infobulle
+    # de chaque case dit l'un ou l'autre, avec le texte officiel et l'article.
+    for case in cases:
+        assert case.a_verifier != bool(case.atteste), case.text()
+        assert ("Équivalent à vérifier : il n’est repris d’aucune source citée." in case.toolTip()) == case.a_verifier
+        assert (f"Équivalent attesté : {case.atteste}." in case.toolTip()) == bool(case.atteste)
+    assert [case.entree.terme_fr for case in cases if case.a_verifier] == [
+        "consentement", "usage", "équité", "contrat de vente"]
+    assert cases[0].atteste == "Loi n° 23-12 sur les marchés publics, art. 31"
+    assert cases[0].accessibleDescription().endswith("Équivalent attesté")
     assert fenetre_fournie.barre_etat.etat() == "Traduction : 83 mots sur 84 trouvés dans le glossaire."
     # Un clic sur une case ouvre la fiche du terme : sa définition, ses exemples et ses références y sont.
     for case in (cases[0], cases[4], cases[-1]):

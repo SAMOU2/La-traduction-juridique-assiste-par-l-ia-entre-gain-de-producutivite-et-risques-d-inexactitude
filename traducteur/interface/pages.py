@@ -103,12 +103,21 @@ QUESTIONS = (
      ("Le glossaire ne cite pas de source pour cet équivalent, ces synonymes, cette définition ou cette phrase "
       "d’exemple : le texte n’est pas repris d’un texte officiel. Contrôlez-le dans un texte de loi ou un "
       "dictionnaire juridique avant de l’employer.",
-      "Dans le glossaire fourni, tous les équivalents et presque toutes les définitions et les phrases d’exemple "
-      "portent cette mention : ils ont été rédigés par un assistant d’intelligence artificielle et n’ont pas été "
-      "relus par un juriste.",
+      "Dans le glossaire fourni, quatre équivalents sur cinq et presque toutes les définitions et les phrases "
+      "d’exemple portent cette mention : ils ont été rédigés par un assistant d’intelligence artificielle et "
+      "n’ont pas été relus par un juriste. Les autres équivalents portent la mention « Attesté ».",
       "Après le contrôle, remplacez la mention par la source, dans la colonne source_equivalent, "
       "source_definition ou source_contexte du glossaire : la mention ne s’affiche plus. Les synonymes suivent "
       "la mention de l’équivalent.")),
+    ("Que signifie la mention « Attesté » ?",
+     ("Le terme et son équivalent se lisent dans le même passage d’un texte officiel publié en français et en "
+      "arabe : la Constitution ou une loi du Journal officiel. La mention nomme le texte et l’article ; "
+      "laissez le pointeur dessus pour lire la référence entière.",
+      "C’est une indication, pas une preuve. Un programme a rapproché le texte français et le texte arabe : "
+      "personne n’a relu ce rapprochement, et un mot peut avoir un autre sens ailleurs. Lisez l’article cité "
+      "avant d’employer l’équivalent dans un acte.",
+      "La mention ne vaut que pour l’équivalent écrit en grand. Les autres équivalents et les synonymes d’un "
+      "terme attesté restent « à vérifier ».")),
     ("Comment compléter le glossaire ?",
      ("Le glossaire fourni est le fichier glossaire_juridique.csv, dans le dossier « donnees » de "
       "l’application. Faites-en une copie et ouvrez la copie dans un tableur (Excel, LibreOffice).",
@@ -528,7 +537,9 @@ class PageDescription(PageInformation):
                 "Un mot courant qui s’écrit comme un terme juridique est traduit comme ce terme. Chaque terme "
                 "traduit est donc à relire.",
                 "Les équivalents, les synonymes, les définitions et les phrases d’exemple marqués « À vérifier » "
-                "ne citent pas de source. Ils viennent du glossaire : l’application ne les vérifie pas.")):
+                "ne citent pas de source. Ils viennent du glossaire : l’application ne les vérifie pas.",
+                "Un équivalent marqué « Attesté » se lit, avec le terme, dans un texte officiel publié en français "
+                "et en arabe. Un programme l’y a trouvé, personne ne l’a relu : lisez l’article cité.")):
             carte.ajouter(self._puce(texte), 12 if rang == 0 else 8)
 
         self.terminer()
